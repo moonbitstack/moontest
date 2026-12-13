@@ -1,0 +1,99 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moontest/diff"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moontest",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Cassette {
+  name : String
+  mode : CassetteMode
+  // private fields
+}
+pub fn Cassette::lookup(Self, String) -> @json.Json?
+pub fn Cassette::new(String, mode? : CassetteMode) -> Self
+pub fn Cassette::record(Self, String, @json.Json) -> Unit
+pub impl Subject for Cassette
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CassetteMode {
+  Record
+  Replay
+  Auto
+  Verify
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CompareTopology {
+  OracleVsCandidates(oracle~ : String)
+  QuorumVoting(min_quorum~ : Int32)
+  PairwiseMatrix(capability_tags~ : Map[String, Array[String]])
+  Metamorphic(relations~ : Array[String])
+}
+
+pub struct CovGroup {
+  name : String
+  // private fields
+}
+pub fn CovGroup::hit_ratio(Self, Array[String]) -> Double
+pub fn CovGroup::new(String) -> Self
+pub fn CovGroup::sample(Self, String) -> Unit
+
+pub(all) struct DeviationEntry {
+  id : String
+  subject : String
+  reason : String
+  resolved : Bool
+}
+
+pub struct DeviationRegistry {
+  // private fields
+}
+pub fn DeviationRegistry::entries(Self) -> Array[DeviationEntry]
+pub fn DeviationRegistry::from_toml(StringView) -> Self raise
+pub fn DeviationRegistry::is_known(Self, String) -> Bool
+
+pub(all) struct DiffOutcome {
+  passed : Bool
+  consensus : @json.Json?
+  mismatches : Array[String]
+  waived : Array[String]
+}
+
+pub struct DiffRunner {
+  topology : CompareTopology
+  normalizer : &@moontest.Normalizer?
+  deviations : DeviationRegistry?
+}
+pub fn DiffRunner::new(CompareTopology, normalizer? : &@moontest.Normalizer, deviations? : DeviationRegistry) -> Self
+pub fn DiffRunner::run(Self, Array[&Subject], @json.Json) -> DiffOutcome raise
+
+pub struct Scoreboard {
+  // private fields
+}
+pub fn Scoreboard::check_tx(Self, @json.Json, @json.Json) -> Bool raise
+pub fn Scoreboard::mismatches(Self) -> Array[String]
+pub fn Scoreboard::new(&RefModel) -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait RefModel : Subject {
+  fn step_model(Self, @json.Json) -> @json.Json raise
+}
+
+#must_implement_one(invoke, invoke_async)
+pub(open) trait Subject {
+  fn name(Self) -> String
+  fn capabilities(Self) -> Array[String] = _
+  fn reset(Self) -> Unit = _
+  fn invoke(Self, @json.Json) -> @json.Json raise = _
+  fn invoke_async(Self, @json.Json) -> @json.Json raise = _
+}

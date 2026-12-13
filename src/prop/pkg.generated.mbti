@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moontest/prop"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/quickcheck",
+}
+
+// Values
+pub fn[T : @debug.Debug] check_prop(Gen[T], (T) -> Bool raise, runs? : Int32, seed? : UInt64, target? : (T) -> Double) -> PropReport[T]
+
+pub fn for_each_fault_point(Int32, (Int32) -> Bool raise) -> Int32? raise
+
+pub fn[T : Eq] law_associative((T, T) -> T, T, T, T) -> Bool
+
+pub fn[T : Eq] law_commutative((T, T) -> T, T, T) -> Bool
+
+pub fn[T : Eq] law_idempotent((T) -> T, T) -> Bool
+
+pub fn[A : Eq, B] law_roundtrip((A) -> B, (B) -> A, A) -> Bool
+
+pub fn[S : StateMachineSpec] run_state_machine(() -> S, Int32, steps_per_run? : Int32, runs? : Int32, seed? : UInt64) -> Bool
+
+// Errors
+
+// Types and methods
+pub struct ChoiceStream {
+  // private fields
+}
+pub fn ChoiceStream::draw_range(Self, Int32, Int32) -> Int32
+pub fn ChoiceStream::from_seed(UInt64) -> Self
+pub fn ChoiceStream::recorded(Self) -> Array[Int32]
+
+pub struct Gen[T] {
+  draw : (ChoiceStream) -> T
+}
+pub fn[T] Gen::array(Self[T], max_len? : Int32) -> Self[Array[T]]
+pub fn Gen::bool() -> Self[Bool]
+pub fn[T : @quickcheck.Arbitrary] Gen::from_arbitrary(size? : Int32) -> Self[T]
+pub fn Gen::int_range(Int32, Int32) -> Self[Int32]
+pub fn[T] Gen::new((ChoiceStream) -> T) -> Self[T]
+
+pub(all) struct PropReport[T] {
+  passed : Bool
+  runs : Int32
+  seed : UInt64
+  counterexample : T?
+  failure_msg : String?
+  best_target : Double?
+}
+
+pub struct SimClock {
+  // private fields
+}
+pub fn SimClock::advance(Self, Int64) -> Unit
+pub fn SimClock::new() -> Self
+pub fn SimClock::now(Self) -> Int64
+pub fn SimClock::set_pending(Self, Int32) -> Unit
+pub fn SimClock::sometimes(Self, String, Bool) -> Unit
+pub fn SimClock::wait_idle(Self, max_steps? : Int32) -> Bool
+pub fn SimClock::was_reached(Self, String) -> Bool
+
+// Type aliases
+
+// Traits
+pub(open) trait StateMachineSpec {
+  fn step(Self, Int32) -> Unit raise
+  fn invariant(Self) -> Bool
+}

@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moondi",
+  "moonbitstack/moonjson",
+  "moonbitstack/moonglob",
+}
+
+import {
+  "moonbitlang/async",
+} for "test"

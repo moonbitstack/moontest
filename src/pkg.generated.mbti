@@ -1,0 +1,267 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moontest"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moondi",
+}
+
+// Values
+pub fn chain_normalizers(Array[&Normalizer]) -> &Normalizer
+
+#callsite(autofill(loc))
+pub async fn continually(async () -> Bool, duration_ms? : Int32, interval_ms? : Int32, clock? : FakeClock, loc~ : SourceLoc) -> Unit
+
+#callsite(autofill(args_loc, loc))
+pub fn[T] expect(T, loc~ : SourceLoc, args_loc~ : ArgsLoc) -> Assertion[T]
+
+#callsite(autofill(loc))
+pub fn expect_all(Array[() -> Unit raise], loc~ : SourceLoc) -> Unit raise TestError
+
+#callsite(autofill(loc))
+pub fn[T : Eq + @debug.Debug] expect_eq(T, T, clue? : String, loc~ : SourceLoc) -> Unit raise TestError
+
+#callsite(autofill(loc))
+pub async fn[T : Eq + @debug.Debug] expect_poll(async () -> T, T, timeout_ms? : Int32, interval_ms? : Int32, clock? : FakeClock, loc~ : SourceLoc) -> Unit
+
+pub fn[T] fixture(String, scope? : FixtureScope, () -> T raise, teardown? : (T, Error?) -> Unit) -> Fixture[T]
+
+pub fn float_tol(ulp? : Int64, abs_tol? : Double, rel_tol? : Double, nan_eq? : Bool) -> &Normalizer
+
+pub fn[T] matcher(String, (T) -> Bool) -> Matcher[T]
+
+#callsite(autofill(args_loc, loc))
+pub fn[T] require(T, loc~ : SourceLoc, args_loc~ : ArgsLoc) -> Assertion[T]
+
+pub fn scrub_dynamic(uuids? : Bool, timestamps? : Bool, paths? : Bool) -> &Normalizer
+
+pub fn test_spec(String) -> TestSpec
+
+pub fn unordered_bag(json_pointer? : String) -> &Normalizer
+
+// Errors
+pub(all) suberror TestError {
+  AssertionFailed(msg~ : String, loc~ : String)
+  PreconditionFailed(msg~ : String, loc~ : String)
+  TimeoutExceeded(msg~ : String)
+  FixtureError(msg~ : String)
+}
+
+// Types and methods
+pub struct Assertion[T] {
+  actual : T
+  fatal : Bool
+  loc : String
+}
+pub fn Assertion::to_be_false(Self[Bool], clue? : String) -> Unit raise TestError
+pub fn Assertion::to_be_true(Self[Bool], clue? : String) -> Unit raise TestError
+pub fn[T : Eq + @debug.Debug] Assertion::to_eq(Self[T], T, clue? : String) -> Unit raise TestError
+pub fn[T : @debug.Debug] Assertion::to_match(Self[T], Matcher[T]) -> Unit raise TestError
+pub fn[T : Eq + @debug.Debug] Assertion::to_ne(Self[T], T, clue? : String) -> Unit raise TestError
+pub fn[T : @debug.Debug] Assertion::to_satisfy(Self[T], (T) -> Bool, desc? : String) -> Unit raise TestError
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct CaseReport {
+  id : String
+  passed : Bool
+  duration_ms : Double
+  message : String
+  repro_cmd : String
+}
+
+pub struct CtrfReporter {
+}
+pub fn CtrfReporter::new() -> Self
+pub impl Reporter for CtrfReporter
+
+pub struct FakeClock {
+  // private fields
+}
+pub fn FakeClock::advance_ms(Self, Int64) -> Unit
+pub fn FakeClock::new(start_ms? : Int64) -> Self
+pub fn FakeClock::now_ms(Self) -> Int64
+
+pub(all) struct Fixture[T] {
+  name : String
+  scope : FixtureScope
+  setup : () -> T raise
+  teardown : (T, Error?) -> Unit
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FixtureScope {
+  Case
+  Suite
+  Module
+  Session
+}
+
+pub struct JsonlDiagReporter {
+}
+pub fn JsonlDiagReporter::new() -> Self
+pub impl Reporter for JsonlDiagReporter
+
+pub struct JunitXmlReporter {
+}
+pub fn JunitXmlReporter::new() -> Self
+pub impl Reporter for JunitXmlReporter
+
+pub struct LeakGuard {
+  // private fields
+}
+pub fn LeakGuard::acquire(Self, String) -> Unit
+pub fn LeakGuard::assert_clean(Self) -> Unit raise TestError
+pub fn LeakGuard::new() -> Self
+pub fn LeakGuard::release(Self, String) -> Unit
+
+#non_exhaustive
+#derive(@debug.Debug, @json.ToJson)
+pub(all) enum LtpEvent {
+  CaseStarted(id~ : String, file~ : String, line~ : Int32)
+  StepEntered(id~ : String, step_path~ : Array[String], tick~ : Int64)
+  StepExited(id~ : String, step_path~ : Array[String], ok~ : Bool, elapsed_us~ : Double)
+  DiffFailed(id~ : String, summary~ : String, repro_cmd~ : String, trace_path~ : String?)
+  CaseFinished(id~ : String, status~ : String, elapsed_us~ : Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Mark {
+  Slow
+  Live
+  Flaky
+  XFail(reason~ : String)
+  Quarantine(reason~ : String)
+  Tag(String)
+}
+
+pub struct Matcher[T] {
+  // private fields
+}
+pub fn[T] Matcher::and_(Self[T], Self[T]) -> Self[T]
+pub fn[T] Matcher::matches(Self[T], T) -> Bool
+pub fn[T] Matcher::not_(Self[T]) -> Self[T]
+
+pub(all) struct Rubric {
+  name : String
+  min_score : Double
+}
+
+pub struct SarifReporter {
+}
+pub fn SarifReporter::new() -> Self
+pub impl Reporter for SarifReporter
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Score {
+  name : String
+  value : Double
+  passed : Bool
+  reason : String?
+}
+
+pub struct Spy[Call, Ret] {
+  // private fields
+}
+pub fn[Call, Ret] Spy::call_count(Self[Call, Ret]) -> Int32
+pub fn[Call, Ret] Spy::calls(Self[Call, Ret]) -> Array[Call]
+pub fn[Call, Ret] Spy::invoke(Self[Call, Ret], Call) -> Ret
+pub fn[Call, Ret] Spy::new((Call) -> Ret) -> Self[Call, Ret]
+pub fn[Call, Ret] Spy::reset(Self[Call, Ret]) -> Unit
+
+pub struct StreamProbe[T] {
+  // private fields
+}
+pub fn[T] StreamProbe::await_item(Self[T]) -> T raise TestError
+pub fn[T] StreamProbe::complete(Self[T]) -> Unit
+pub fn[T] StreamProbe::expect_complete(Self[T]) -> Unit raise TestError
+pub fn[T] StreamProbe::new() -> Self[T]
+pub fn[T] StreamProbe::push(Self[T], T) -> Unit
+
+pub struct Tap14Reporter {
+}
+pub fn Tap14Reporter::new() -> Self
+pub impl Reporter for Tap14Reporter
+
+pub struct TestCtx {
+  name : String
+  // private fields
+}
+pub fn TestCtx::add_step_hook(Self, &StepHook) -> Unit
+#alias("_[_]")
+pub fn[T] TestCtx::at(Self, @moondi.Key[T]) -> T raise
+pub fn TestCtx::capture_log(Self, String) -> Unit
+pub fn TestCtx::close(Self, failure? : Error?) -> Unit
+pub fn TestCtx::clue(Self, String) -> Unit
+pub fn TestCtx::clues(Self) -> Array[String]
+pub fn TestCtx::defer_(Self, (Error?) -> Unit) -> Unit
+pub fn TestCtx::di_scope(Self) -> @moondi.Scope?
+#callsite(autofill(loc))
+pub fn[T] TestCtx::get(Self, @moondi.Key[T], loc~ : SourceLoc) -> T raise
+pub fn TestCtx::logs(Self) -> Array[String]
+pub fn TestCtx::ltp_events(Self) -> Array[LtpEvent]
+pub fn TestCtx::new(name? : String, container? : @moondi.Container) -> Self
+#callsite(autofill(loc))
+pub fn[R] TestCtx::step(Self, String, (Self) -> R raise, loc~ : SourceLoc) -> R raise
+#callsite(autofill(loc))
+pub async fn[R] TestCtx::step_async(Self, String, async (Self) -> R, loc~ : SourceLoc) -> R
+pub fn TestCtx::sub_test(Self, String, (Self) -> Unit raise) -> Unit raise
+pub fn TestCtx::trace_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TestSpec {
+  name : String
+  tags : Array[String]
+  marks : Array[Mark]
+  timeout_ms : Int32
+  retries : Int32
+}
+pub fn TestSpec::matches(Self, pattern? : String, shard_idx? : Int32, shard_total? : Int32) -> Bool
+pub fn TestSpec::quarantine(Self, String) -> Self
+pub fn TestSpec::with_retry(Self, Int32) -> Self
+pub fn TestSpec::with_tag(Self, String) -> Self
+pub fn TestSpec::with_timeout(Self, Int32) -> Self
+pub fn TestSpec::xfail(Self, String) -> Self
+
+pub struct TraceRecorder {
+  // private fields
+}
+pub fn TraceRecorder::new() -> Self
+pub fn TraceRecorder::record(Self, String, Array[String], Int64, Int64, Bool, String) -> Unit
+pub fn TraceRecorder::spans(Self) -> Array[TraceSpan]
+pub fn TraceRecorder::to_json_string(Self) -> String
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct TraceSpan {
+  name : String
+  path : Array[String]
+  start_tick : Int64
+  end_tick : Int64
+  ok : Bool
+  clue : String
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait FixtureResolver {
+  fn resolve_scoped(Self, Int32, SourceLoc) -> Bool raise
+  fn close_scoped(Self, Error?) -> Unit
+}
+pub impl FixtureResolver for @moondi.Container
+
+#must_implement_one(normalize_json, normalize_text)
+pub(open) trait Normalizer {
+  fn normalize_json(Self, @json.Json) -> @json.Json = _
+  fn normalize_text(Self, StringView) -> String = _
+  fn equivalent(Self, @json.Json, @json.Json) -> Bool = _
+}
+
+pub(open) trait Reporter {
+  fn format_report(Self, Array[CaseReport]) -> String
+}
+
+pub(open) trait StepHook {
+  fn on_step_ris(Self, String, Int64) -> Unit
+  fn on_step_fail(Self, String, Int64) -> Unit
+}

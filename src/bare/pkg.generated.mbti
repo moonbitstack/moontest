@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moontest/bare"
+
+import {
+  "moonbitstack/moontest",
+}
+
+// Values
+pub fn run_bare_suite(Array[BareCase], &ConsoleSink) -> Int32
+
+// Errors
+
+// Types and methods
+pub(all) struct BareCase {
+  name : String
+  run : () -> Bool
+}
+
+pub struct RingConsoleSink {
+  // private fields
+}
+pub fn RingConsoleSink::new() -> Self
+pub fn RingConsoleSink::snapshot(Self) -> Array[String]
+pub impl @moontest.Reporter for RingConsoleSink
+pub impl ConsoleSink for RingConsoleSink
+
+// Type aliases
+
+// Traits
+pub(open) trait ConsoleSink : @moontest.Reporter {
+  fn write_line(Self, String) -> Unit
+}

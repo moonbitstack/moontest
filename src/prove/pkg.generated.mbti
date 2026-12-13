@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moontest/prove"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bench_regression_ok(Double, Double, max_regression_ratio? : Double) -> Bool
+
+pub fn check_compile_fail(StringView, StringView) -> Bool
+
+pub fn check_mutation_gate(Int32, Int32, min_ratio? : Double) -> Bool
+
+pub fn check_unsat(StringView) -> Bool raise
+
+pub fn find_counterexample(StringView) -> Bool raise
+
+pub fn parse_prove_json(StringView) -> ProveReport raise
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ProveReport {
+  total : Int32
+  proved : Int32
+  failed : Int32
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,246 @@
+///|
+pub struct Assertion[T] {
+  actual : T
+  fatal : Bool
+  loc : String
+}
+
+///|
+#callsite(autofill(args_loc, loc))
+pub fn[T] expect(
+  actual : T,
+  loc~ : SourceLoc,
+  args_loc~ : ArgsLoc,
+) -> Assertion[T] {
+  let _ = args_loc
+  { actual, fatal: false, loc: loc.to_string(), }
+}
+
+///|
+#callsite(autofill(args_loc, loc))
+pub fn[T] require(
+  actual : T,
+  loc~ : SourceLoc,
+  args_loc~ : ArgsLoc,
+) -> Assertion[T] {
+  let _ = args_loc
+  { actual, fatal: true, loc: loc.to_string(), }
+}
+
+///|
+fn raise_assertion(
+  fatal : Bool,
+  msg : String,
+  loc : String,
+) -> Unit raise TestError {
+  if fatal {
+    raise PreconditionFailed(msg~, loc~)
+  } else {
+    raise AssertionFailed(msg~, loc~)
+  }
+}
+
+///|
+pub fn[T : Eq + @debug.Debug] Assertion::to_eq(
+  self : Assertion[T],
+  expected : T,
+  clue~ : String = "",
+) -> Unit raise TestError {
+  if self.actual != expected {
+    let act_s = @debug.to_string(self.actual)
+    let exp_s = @debug.to_string(expected)
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise_assertion(
+      self.fatal,
+      "expected \{exp_s}, got \{act_s}\{extra}",
+      self.loc,
+    )
+  }
+}
+
+///|
+pub fn[T : Eq + @debug.Debug] Assertion::to_ne(
+  self : Assertion[T],
+  unexpected : T,
+  clue~ : String = "",
+) -> Unit raise TestError {
+  if self.actual == unexpected {
+    let act_s = @debug.to_string(self.actual)
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise_assertion(self.fatal, "expected value != \{act_s}\{extra}", self.loc)
+  }
+}
+
+///|
+pub fn Assertion::to_be_true(
+  self : Assertion[Bool],
+  clue~ : String = "",
+) -> Unit raise TestError {
+  if !self.actual {
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise_assertion(self.fatal, "expected true, got false\{extra}", self.loc)
+  }
+}
+
+///|
+pub fn Assertion::to_be_false(
+  self : Assertion[Bool],
+  clue~ : String = "",
+) -> Unit raise TestError {
+  if self.actual {
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise_assertion(self.fatal, "expected false, got true\{extra}", self.loc)
+  }
+}
+
+///|
+pub fn[T : @debug.Debug] Assertion::to_satisfy(
+  self : Assertion[T],
+  pred : (T) -> Bool,
+  desc~ : String = "predicate",
+) -> Unit raise TestError {
+  if !pred(self.actual) {
+    let act_s = @debug.to_string(self.actual)
+    raise_assertion(self.fatal, "value \{act_s} failed \{desc}", self.loc)
+  }
+}
+
+///|
+pub fn[T : @debug.Debug] Assertion::to_match(
+  self : Assertion[T],
+  m : Matcher[T],
+) -> Unit raise TestError {
+  if !(m.pred)(self.actual) {
+    let act_s = @debug.to_string(self.actual)
+    raise_assertion(
+      self.fatal,
+      "matcher failed: \{m.desc}, got \{act_s}",
+      self.loc,
+    )
+  }
+}
+
+///|
+#callsite(autofill(loc))
+pub fn[T : Eq + @debug.Debug] expect_eq(
+  actual : T,
+  expected : T,
+  clue~ : String = "",
+  loc~ : SourceLoc,
+) -> Unit raise TestError {
+  if actual != expected {
+    let act_s = @debug.to_string(actual)
+    let exp_s = @debug.to_string(expected)
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise AssertionFailed(
+      msg="expected \{exp_s}, got \{act_s}\{extra}",
+      loc=loc.to_string(),
+    )
+  }
+}
+
+///|
+#callsite(autofill(loc))
+pub fn expect_all(
+  checks : Array[() -> Unit raise],
+  loc~ : SourceLoc,
+) -> Unit raise TestError {
+  let failures : Array[String] = []
+  for chk in checks {
+    chk() catch {
+      e => failures.push("\{e}")
+    }
+  }
+  if failures.length() > 0 {
+    let joined = failures.join("; ")
+    raise AssertionFailed(
+      msg="expect_all collected \{failures.length()} failure(s): \{joined}",
+      loc=loc.to_string(),
+    )
+  }
+}
+
+///|
+#callsite(autofill(loc))
+pub async fn[T : Eq + @debug.Debug] expect_poll(
+  probe : async () -> T,
+  expected : T,
+  timeout_ms~ : Int32 = 1000,
+  interval_ms~ : Int32 = 10,
+  clock? : FakeClock,
+  loc~ : SourceLoc,
+) -> Unit {
+  let mut elapsed = 0
+  let step_ms = if interval_ms <= 0 { 1 } else { interval_ms }
+  for ;; {
+    let cur = probe()
+    if cur == expected {
+      return
+    }
+    if elapsed >= timeout_ms {
+      let act_s = @debug.to_string(cur)
+      let exp_s = @debug.to_string(expected)
+      raise TimeoutExceeded(
+        msg="expect_poll timed out after \{timeout_ms}ms at \{loc}: expected \{exp_s}, got \{act_s}",
+      )
+    }
+    if clock is Some(c) {
+      c.advance_ms(step_ms.to_int64())
+    }
+    elapsed = elapsed + step_ms
+  }
+}
+
+///|
+#callsite(autofill(loc))
+pub async fn continually(
+  check : async () -> Bool,
+  duration_ms~ : Int32 = 100,
+  interval_ms~ : Int32 = 10,
+  clock? : FakeClock,
+  loc~ : SourceLoc,
+) -> Unit {
+  let mut elapsed = 0
+  let step_ms = if interval_ms <= 0 { 1 } else { interval_ms }
+  while elapsed <= duration_ms {
+    if !check() {
+      raise AssertionFailed(
+        msg="continually invariant failed at \{elapsed}ms",
+        loc=loc.to_string(),
+      )
+    }
+    if clock is Some(c) {
+      c.advance_ms(step_ms.to_int64())
+    }
+    elapsed = elapsed + step_ms
+  }
+}
+
+///|
+pub struct Matcher[T] {
+  priv pred : (T) -> Bool
+  priv desc : String
+}
+
+///|
+pub fn[T] matcher(desc : String, pred : (T) -> Bool) -> Matcher[T] {
+  { pred, desc, }
+}
+
+///|
+pub fn[T] Matcher::matches(self : Matcher[T], value : T) -> Bool {
+  (self.pred)(value)
+}
+
+///|
+pub fn[T] Matcher::and_(self : Matcher[T], other : Matcher[T]) -> Matcher[T] {
+  {
+    pred: v => (self.pred)(v) && (other.pred)(v),
+    desc: "(\{self.desc} && \{other.desc})",
+  }
+}
+
+///|
+pub fn[T] Matcher::not_(self : Matcher[T]) -> Matcher[T] {
+  { pred: v => !(self.pred)(v), desc: "not(\{self.desc})", }
+}
