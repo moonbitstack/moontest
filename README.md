@@ -25,6 +25,19 @@ ctx.close()
 | `moontest/bare` | Zero-OS / QEMU `BareCase` runner & `ConsoleSink` |
 | `moontest/cmd/test` | Native `moonast` `#test.*` annotation codegen |
 
+## Examples
+
+| Example | Topic |
+|:--|:--|
+| `src/examples/01_assertions` | Fluent `expect` / `require` assertions |
+| `src/examples/02_fake_clock` | Deterministic `FakeClock` time control |
+| `src/examples/03_fixtures` | Fixture scopes and teardown |
+| `src/examples/04_normalizers` | `scrub_dynamic`, `float_tol`, `unordered_bag` |
+| `src/examples/05_step_spy_di` | `TestCtx`, `Spy`, `@moondi.Container`, `Step`, LTP & JSONL reporter |
+| `src/examples/06_prop_dst` | `Gen` shrinking, `StateMachineSpec`, `SimClock` DST, fault injection |
+| `src/examples/07_diff_4d` | 4D `CompareTopology`, `DeviationRegistry`, `Cassette`, `RefModel`/`Scoreboard`/`CovGroup` |
+| `src/examples/08_prove_and_bare` | `moonsmt` `prove` checks, `MutationGate`, and `bare` QEMU console runner |
+
 ## Conformance
 
-All non-`prove` packages (`moontest`, `prop`, `diff`, `bare`, `cmd/test`) have zero `moonsmt` dependency. Cross-target checks (`wasm`, `wasm-gc`, `js`, `native`) and doc snippets are verified in CI.
+All non-`prove` packages (`moontest`, `prop`, `diff`, `bare`, `cmd/test`) have zero `moonsmt` dependency. Cross-target checks (`wasm`, `wasm-gc`, `js`, `native`), all 8 runnable examples, and doc snippets are verified in CI.

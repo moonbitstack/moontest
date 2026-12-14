@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/moontest/prop",
+}
+
+pkgtype(kind: "executable")

@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moontest/prove",
+  "moonbitstack/moontest/bare",
+}
+
+pkgtype(kind: "executable")

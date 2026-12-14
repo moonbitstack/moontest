@@ -98,3 +98,6 @@ jobs:
           sudo apt-get update && sudo apt-get install -y z3
           moon test src/diff src/prop src/prove src/bare --target all
           moon prove src/laws
+          for ex in 01_assertions 02_fake_clock 03_fixtures 04_normalizers 05_step_spy_di 06_prop_dst 07_diff_4d 08_prove_and_bare; do
+            moon run "src/examples/$ex" --target native
+          done
