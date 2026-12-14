@@ -191,7 +191,7 @@ pub fn TestCtx::add_step_hook(Self, &StepHook) -> Unit
 #alias("_[_]")
 pub fn[T] TestCtx::at(Self, @moondi.Key[T]) -> T raise
 pub fn TestCtx::capture_log(Self, String) -> Unit
-pub fn TestCtx::close(Self, failure? : Error?) -> Unit
+pub fn TestCtx::close(Self, failure? : Error) -> Unit
 pub fn TestCtx::clue(Self, String) -> Unit
 pub fn TestCtx::clues(Self) -> Array[String]
 pub fn TestCtx::defer_(Self, (Error?) -> Unit) -> Unit

@@ -240,7 +240,7 @@ pub fn TestCtx::trace_json(self : TestCtx) -> String {
 }
 
 ///|
-pub fn TestCtx::close(self : TestCtx, failure~ : Error? = None) -> Unit {
+pub fn TestCtx::close(self : TestCtx, failure? : Error) -> Unit {
   while self.cleanups.length() > 0 {
     let f = self.cleanups.pop().unwrap()
     f(failure)
@@ -360,7 +360,7 @@ pub fn TestCtx::sub_test(
   match res {
     Ok(_) => child.close()
     Err(e) => {
-      child.close(failure=Some(e))
+      child.close(failure=e)
       raise e
     }
   }

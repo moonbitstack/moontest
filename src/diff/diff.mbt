@@ -80,7 +80,7 @@ pub impl Subject for Cassette with fn name(self) {
 
 ///|
 pub impl Subject for Cassette with fn invoke(self, input) {
-  let key = input.stringify()
+  let key = @moonjson.dumps(input)
   match self.entries.get(key) {
     Some(v) => v
     None => raise @moontest.AssertionFailed(msg="Cassette miss", loc=self.name)
@@ -188,7 +188,7 @@ fn norm_val(norm : &@moontest.Normalizer?, j : Json) -> Json {
 fn same_val(norm : &@moontest.Normalizer?, a : Json, b : Json) -> Bool {
   match norm {
     Some(n) => n.equivalent(a, b)
-    None => a.stringify() == b.stringify()
+    None => @moonjson.dumps(a) == @moonjson.dumps(b)
   }
 }
 
@@ -354,9 +354,9 @@ pub fn Scoreboard::check_tx(
 ) -> Bool raise {
   let expected = self.ref_model.step_model(stimulus)
   self.checked = self.checked + 1
-  if expected.stringify() != dut_out.stringify() {
+  if @moonjson.dumps(expected) != @moonjson.dumps(dut_out) {
     self.mismatches.push(
-      "tx #\{self.checked}: expected \{expected.stringify()}, got \{dut_out.stringify()}",
+      "tx #\{self.checked}: expected \{@moonjson.dumps(expected)}, got \{@moonjson.dumps(dut_out)}",
     )
     return false
   }
