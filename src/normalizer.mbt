@@ -248,3 +248,92 @@ impl Normalizer for ChainNormalizer with fn normalize_json(self, j) {
 pub fn chain_normalizers(steps : Array[&Normalizer]) -> &Normalizer {
   ({ steps, } : ChainNormalizer)
 }
+
+///|
+priv struct Dd128TolNormalizer {
+  abs_tol : Double
+  rel_tol : Double
+  nan_eq : Bool
+}
+
+///|
+fn dd128_approx_eq(
+  a : Json,
+  b : Json,
+  abs_tol : Double,
+  rel_tol : Double,
+  nan_eq : Bool,
+) -> Bool {
+  match (a, b) {
+    (Number(x, ..), Number(y, ..)) => {
+      if x.is_nan() && y.is_nan() {
+        return nan_eq
+      }
+      let ax = @fp.DD128::of_f64(x)
+      let ay = @fp.DD128::of_f64(y)
+      let diff = ax.sub(ay).abs().to_f64()
+      if diff <= abs_tol {
+        return true
+      }
+      let scale = if x.abs() > y.abs() { x.abs() } else { y.abs() }
+      diff <= rel_tol * scale
+    }
+    (Array(xs), Array(ys)) => {
+      if xs.length() != ys.length() {
+        return false
+      }
+      for i = 0; i < xs.length(); i = i + 1 {
+        if !dd128_approx_eq(xs[i], ys[i], abs_tol, rel_tol, nan_eq) {
+          return false
+        }
+      }
+      true
+    }
+    (Object(mx), Object(my)) => {
+      if mx.length() != my.length() {
+        return false
+      }
+      for k, vx in mx {
+        guard my.get(k) is Some(vy) else { return false }
+        if !dd128_approx_eq(vx, vy, abs_tol, rel_tol, nan_eq) {
+          return false
+        }
+      }
+      true
+    }
+    _ => @moonjson.dumps(a, sort=true) == @moonjson.dumps(b, sort=true)
+  }
+}
+
+///|
+impl Normalizer for Dd128TolNormalizer with fn normalize_json(self, j) {
+  let _ = self
+  j
+}
+
+///|
+impl Normalizer for Dd128TolNormalizer with fn equivalent(self, a, b) {
+  dd128_approx_eq(a, b, self.abs_tol, self.rel_tol, self.nan_eq)
+}
+
+///|
+/// High-precision numerical tolerance normalizer backed by `@fp.DD128` compensated arithmetic.
+pub fn dd128_tol(
+  abs_tol~ : Double = 1.0e-12,
+  rel_tol~ : Double = 1.0e-12,
+  nan_eq~ : Bool = true,
+) -> &Normalizer {
+  ({ abs_tol, rel_tol, nan_eq, } : Dd128TolNormalizer)
+}
+
+///|
+/// Exact rational equivalence over string-encoded fractions via `@moonnum.parse_fraction`.
+pub fn exact_fraction_eq(a : StringView, b : StringView) -> Bool {
+  try {
+    let fa = @moonnum.parse_fraction(a)
+    let fb = @moonnum.parse_fraction(b)
+    fa == fb
+  } catch {
+    _ => false
+  }
+}

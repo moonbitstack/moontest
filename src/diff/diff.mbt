@@ -401,3 +401,74 @@ pub fn CovGroup::hit_ratio(
   }
   hit.to_double() / expected_bins.length().to_double()
 }
+
+///|
+#derive(Eq, @debug.Debug)
+pub(all) struct SubjectFault {
+  subject : String
+  kind : @moonward.ErrorClass
+  detail : String
+}
+
+///|
+/// Map a subject execution error onto `moonward`'s tri-state `ErrorClass`.
+pub fn classify_subject_error(err : Error) -> @moonward.ErrorClass {
+  match err {
+    @moontest.AssertionFailed(_) => @moonward.Refused
+    @moonward.Unavailable => @moonward.Broken
+    _ => @moonward.Broken
+  }
+}
+
+///|
+/// Run differential comparison while classifying per-subject execution errors via `@moonward.ErrorClass`.
+pub fn DiffRunner::run_classified(
+  self : DiffRunner,
+  subjects : Array[&Subject],
+  input : Json,
+  classify~ : (Error) -> @moonward.ErrorClass = classify_subject_error,
+) -> (DiffOutcome, Array[SubjectFault]) raise {
+  let ok_subjects : Array[&Subject] = []
+  let faults : Array[SubjectFault] = []
+  let mismatches : Array[String] = []
+  let waived : Array[String] = []
+  let is_waived = (name : String) => {
+    match self.deviations {
+      Some(reg) => reg.is_known(name)
+      None => false
+    }
+  }
+  for s in subjects {
+    try {
+      let _ = s.invoke(input)
+      ok_subjects.push(s)
+    } catch {
+      err => {
+        let kind = classify(err)
+        faults.push({ subject: s.name(), kind, detail: "\{err}", })
+        if is_waived(s.name()) {
+          waived.push(s.name())
+        } else {
+          mismatches.push("\{s.name()} fault(\{kind})")
+        }
+      }
+    }
+  }
+  if ok_subjects.length() == 0 {
+    return ({ passed: false, consensus: None, mismatches, waived, }, faults)
+  }
+  let base_res = self.run(ok_subjects, input)
+  for m in base_res.mismatches {
+    mismatches.push(m)
+  }
+  for w in base_res.waived {
+    waived.push(w)
+  }
+  let outcome : DiffOutcome = {
+    passed: mismatches.length() == 0 && base_res.passed,
+    consensus: base_res.consensus,
+    mismatches,
+    waived,
+  }
+  (outcome, faults)
+}

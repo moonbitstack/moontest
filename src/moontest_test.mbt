@@ -64,3 +64,18 @@ async test "expect_poll and FakeClock" {
   )
   assert_eq(clk.now_ms(), 20L)
 }
+
+///|
+test "moonnum DD128 tolerance normalizer and exact_fraction_eq" {
+  let norm = @moontest.dd128_tol(abs_tol=1.0e-12)
+  assert_true(
+    norm.equivalent(
+      Json::array([Json::number(1.0000000000001)]),
+      Json::array([Json::number(1.0)]),
+    ),
+  )
+  assert_false(norm.equivalent(Json::number(1.0), Json::number(1.001)))
+  assert_true(@moontest.exact_fraction_eq("2/4", "1/2"))
+  assert_false(@moontest.exact_fraction_eq("1/3", "1/2"))
+  assert_false(@moontest.exact_fraction_eq("bad", "1/2"))
+}

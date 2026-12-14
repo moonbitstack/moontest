@@ -13,6 +13,10 @@ pub fn chain_normalizers(Array[&Normalizer]) -> &Normalizer
 #callsite(autofill(loc))
 pub async fn continually(async () -> Bool, duration_ms? : Int32, interval_ms? : Int32, clock? : FakeClock, loc~ : SourceLoc) -> Unit
 
+pub fn dd128_tol(abs_tol? : Double, rel_tol? : Double, nan_eq? : Bool) -> &Normalizer
+
+pub fn exact_fraction_eq(StringView, StringView) -> Bool
+
 #callsite(autofill(args_loc, loc))
 pub fn[T] expect(T, loc~ : SourceLoc, args_loc~ : ArgsLoc) -> Assertion[T]
 

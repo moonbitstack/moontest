@@ -3,4 +3,5 @@ import {
   "moonbitstack/moonjson",
   "moonbitstack/moontoml",
   "moonbitstack/moontest",
+  "moonbitstack/moonward",
 }

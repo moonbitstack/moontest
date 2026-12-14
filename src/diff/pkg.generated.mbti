@@ -5,9 +5,11 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitstack/moontest",
+  "moonbitstack/moonward",
 }
 
 // Values
+pub fn classify_subject_error(Error) -> @moonward.ErrorClass
 
 // Errors
 
@@ -74,6 +76,7 @@ pub struct DiffRunner {
 }
 pub fn DiffRunner::new(CompareTopology, normalizer? : &@moontest.Normalizer, deviations? : DeviationRegistry) -> Self
 pub fn DiffRunner::run(Self, Array[&Subject], @json.Json) -> DiffOutcome raise
+pub fn DiffRunner::run_classified(Self, Array[&Subject], @json.Json, classify? : (Error) -> @moonward.ErrorClass) -> (DiffOutcome, Array[SubjectFault]) raise
 
 pub struct Scoreboard {
   // private fields
@@ -81,6 +84,13 @@ pub struct Scoreboard {
 pub fn Scoreboard::check_tx(Self, @json.Json, @json.Json) -> Bool raise
 pub fn Scoreboard::mismatches(Self) -> Array[String]
 pub fn Scoreboard::new(&RefModel) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SubjectFault {
+  subject : String
+  kind : @moonward.ErrorClass
+  detail : String
+}
 
 // Type aliases
 
