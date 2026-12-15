@@ -22,13 +22,29 @@ test "moontest smoke" {
 }
 ```
 
-## 4D Differential Testing
+## 4D Differential Testing & Fault Classification
 
 ```moonbit
 test "moontest diff smoke" {
   let reg = @diff.DeviationRegistry::from_toml("")
   let runner = @diff.DiffRunner::new(@diff.QuorumVoting(min_quorum=2), deviations=reg)
   ignore(runner)
+  assert_eq(
+    @diff.classify_subject_error(@moontest.AssertionFailed(msg="x", loc="t")),
+    @moonward.Refused,
+  )
+}
+```
+
+## Numeric Normalizers
+
+`dd128_tol` and `exact_fraction_eq` compare high-precision `moonnum` decimals and rational strings:
+
+```moonbit
+test "moontest numeric normalizers" {
+  let norm = @moontest.dd128_tol(abs_tol=1.0e-12)
+  assert_true(norm.equivalent(Json::number(1.0000000000001), Json::number(1.0)))
+  assert_true(@moontest.exact_fraction_eq("2/4", "1/2"))
 }
 ```
 

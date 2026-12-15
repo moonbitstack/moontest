@@ -1,0 +1,7 @@
+import {
+  "moonbitstack/moontest",
+  "moonbitstack/moontest/diff",
+  "moonbitstack/moonward",
+}
+
+pkgtype(kind: "executable")

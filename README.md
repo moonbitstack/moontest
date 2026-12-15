@@ -37,7 +37,22 @@ ctx.close()
 | `src/examples/06_prop_dst` | `Gen` shrinking, `StateMachineSpec`, `SimClock` DST, fault injection |
 | `src/examples/07_diff_4d` | 4D `CompareTopology`, `DeviationRegistry`, `Cassette`, `RefModel`/`Scoreboard`/`CovGroup` |
 | `src/examples/08_prove_and_bare` | `moonsmt` `prove` checks, `MutationGate`, and `bare` QEMU console runner |
+| `src/examples/09_numeric_and_faults` | `dd128_tol`, `exact_fraction_eq`, and `run_classified` with `@moonward.ErrorClass` |
 
 ## Conformance
 
-All non-`prove` packages (`moontest`, `prop`, `diff`, `bare`, `cmd/test`) have zero `moonsmt` dependency. Cross-target checks (`wasm`, `wasm-gc`, `js`, `native`), all 8 runnable examples, and doc snippets are verified in CI.
+All non-`prove` packages (`moontest`, `prop`, `diff`, `bare`, `cmd/test`) have zero `moonsmt` dependency. Cross-target checks (`wasm`, `wasm-gc`, `js`, `native`), all 9 runnable examples, and doc snippets are verified in CI.
+
+## Numeric normalizers & fault classification
+
+`dd128_tol` compares JSON numbers with `moonnum` DD128 tolerance, `exact_fraction_eq` checks exact rational string equality, and `@diff.DiffRunner::run_classified` classifies subject errors via `@moonward.ErrorClass`:
+
+```mbt
+let norm = @moontest.dd128_tol(abs_tol=1.0e-12)
+assert_true(norm.equivalent(Json::number(1.0000000000001), Json::number(1.0)))
+assert_true(@moontest.exact_fraction_eq("2/4", "1/2"))
+assert_eq(
+  @diff.classify_subject_error(@moontest.AssertionFailed(msg="x", loc="t")),
+  @moonward.Refused,
+)
+```
