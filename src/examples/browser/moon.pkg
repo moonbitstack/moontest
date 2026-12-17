@@ -1,0 +1,11 @@
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"
+
+import {
+  "moonbitstack/moonjson",
+  "moonbitstack/moonward",
+  "moonbitstack/moontest",
+  "moonbitstack/moontest/diff",
+  "moonbitstack/moontest/prop",
+}
