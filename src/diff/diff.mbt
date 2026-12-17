@@ -1,4 +1,5 @@
 ///|
+/// Four differential comparison topologies over candidate subjects.
 #derive(Eq, @debug.Debug)
 pub(all) enum CompareTopology {
   OracleVsCandidates(oracle~ : String)
@@ -8,12 +9,18 @@ pub(all) enum CompareTopology {
 }
 
 ///|
+/// A named implementation under differential test.
 #must_implement_one(invoke, invoke_async)
 pub(open) trait Subject {
+  /// Stable name used in outcomes and deviation entries.
   fn name(Self) -> String
+  /// Capability tags used by `PairwiseMatrix`.
   fn capabilities(Self) -> Array[String] = _
+  /// Reset any per-run state before a fresh comparison.
   fn reset(Self) -> Unit = _
+  /// Run the subject synchronously on one JSON input.
   fn invoke(Self, Json) -> Json raise = _
+  /// Run the subject asynchronously on one JSON input.
   fn invoke_async(Self, Json) -> Json raise = _
 }
 
@@ -38,11 +45,14 @@ impl Subject with fn invoke_async(self, input) {
 }
 
 ///|
+/// Stateful authoritative reference model stepped per stimulus.
 pub(open) trait RefModel: Subject {
+  /// Advance the reference model by one stimulus and return its expected output.
   fn step_model(Self, Json) -> Json raise
 }
 
 ///|
+/// Recording or replay policy for a cassette.
 #derive(Eq, @debug.Debug)
 pub(all) enum CassetteMode {
   Record
@@ -52,6 +62,7 @@ pub(all) enum CassetteMode {
 }
 
 ///|
+/// Recorded input-output table usable as a replayable `Subject`.
 pub struct Cassette {
   name : String
   mode : CassetteMode
@@ -59,16 +70,19 @@ pub struct Cassette {
 }
 
 ///|
+/// Create an empty cassette with a name and mode.
 pub fn Cassette::new(name : String, mode~ : CassetteMode = Auto) -> Cassette {
   { name, mode, entries: Map([]), }
 }
 
 ///|
+/// Store `val` under the serialised `key`.
 pub fn Cassette::record(self : Cassette, key : String, val : Json) -> Unit {
   self.entries[key] = val
 }
 
 ///|
+/// Look up a previously recorded value by key.
 pub fn Cassette::lookup(self : Cassette, key : String) -> Json? {
   self.entries.get(key)
 }
@@ -88,6 +102,7 @@ pub impl Subject for Cassette with fn invoke(self, input) {
 }
 
 ///|
+/// Known deviation entry loaded from `deviations.toml`.
 pub(all) struct DeviationEntry {
   id : String
   subject : String
@@ -96,11 +111,13 @@ pub(all) struct DeviationEntry {
 }
 
 ///|
+/// Ledger of known subject deviations used to waive expected mismatches.
 pub struct DeviationRegistry {
   priv entries : Array[DeviationEntry]
 }
 
 ///|
+/// Parse a `deviations.toml` document into a registry.
 pub fn DeviationRegistry::from_toml(
   src : StringView,
 ) -> DeviationRegistry raise {
@@ -133,6 +150,7 @@ pub fn DeviationRegistry::from_toml(
 }
 
 ///|
+/// Return whether `subject` has an unresolved known deviation entry.
 pub fn DeviationRegistry::is_known(
   self : DeviationRegistry,
   subject : String,
@@ -146,6 +164,7 @@ pub fn DeviationRegistry::is_known(
 }
 
 ///|
+/// Return a copy of all registered deviation entries.
 pub fn DeviationRegistry::entries(
   self : DeviationRegistry,
 ) -> Array[DeviationEntry] {
@@ -153,6 +172,7 @@ pub fn DeviationRegistry::entries(
 }
 
 ///|
+/// Result of a differential run including consensus, mismatches, and waivers.
 pub(all) struct DiffOutcome {
   passed : Bool
   consensus : Json?
@@ -161,6 +181,7 @@ pub(all) struct DiffOutcome {
 }
 
 ///|
+/// Runs subjects under a topology with optional normalizer and deviation registry.
 pub struct DiffRunner {
   topology : CompareTopology
   normalizer : &@moontest.Normalizer?
@@ -168,6 +189,7 @@ pub struct DiffRunner {
 }
 
 ///|
+/// Build a differential runner for `topology`.
 pub fn DiffRunner::new(
   topology : CompareTopology,
   normalizer? : &@moontest.Normalizer,
@@ -193,6 +215,7 @@ fn same_val(norm : &@moontest.Normalizer?, a : Json, b : Json) -> Bool {
 }
 
 ///|
+/// Invoke every subject on `input` and arbitrate according to the topology.
 pub fn DiffRunner::run(
   self : DiffRunner,
   subjects : Array[&Subject],
@@ -335,6 +358,9 @@ pub fn DiffRunner::run(
 
 ///|
 /// pytoffee/UVM transaction-level scoreboard & functional coverage primitives.
+
+///|
+/// Transaction scoreboard comparing device output against a `RefModel`.
 pub struct Scoreboard {
   priv ref_model : &RefModel
   priv mut checked : Int32
@@ -342,11 +368,13 @@ pub struct Scoreboard {
 }
 
 ///|
+/// Create a scoreboard bound to `ref_model`.
 pub fn Scoreboard::new(ref_model : &RefModel) -> Scoreboard {
   { ref_model, checked: 0, mismatches: [], }
 }
 
 ///|
+/// Step the reference model on `stimulus` and compare its output with `dut_out`.
 pub fn Scoreboard::check_tx(
   self : Scoreboard,
   stimulus : Json,
@@ -364,28 +392,33 @@ pub fn Scoreboard::check_tx(
 }
 
 ///|
+/// Return a copy of recorded mismatch descriptions.
 pub fn Scoreboard::mismatches(self : Scoreboard) -> Array[String] {
   self.mismatches.copy()
 }
 
 ///|
+/// Functional coverage group counting samples per named bin.
 pub struct CovGroup {
   name : String
   priv bins : Map[String, Int32]
 }
 
 ///|
+/// Create an empty coverage group.
 pub fn CovGroup::new(name : String) -> CovGroup {
   { name, bins: Map([]), }
 }
 
 ///|
+/// Record one hit for `bin_name`.
 pub fn CovGroup::sample(self : CovGroup, bin_name : String) -> Unit {
   let prev = self.bins.get(bin_name).unwrap_or(0)
   self.bins[bin_name] = prev + 1
 }
 
 ///|
+/// Fraction of `expected_bins` that have at least one sample.
 pub fn CovGroup::hit_ratio(
   self : CovGroup,
   expected_bins : Array[String],
@@ -403,6 +436,7 @@ pub fn CovGroup::hit_ratio(
 }
 
 ///|
+/// Typed execution fault attributed to one subject.
 #derive(Eq, @debug.Debug)
 pub(all) struct SubjectFault {
   subject : String
@@ -412,6 +446,9 @@ pub(all) struct SubjectFault {
 
 ///|
 /// Map a subject execution error onto `moonward`'s tri-state `ErrorClass`.
+
+///|
+/// Map a subject execution error onto `moonward` error classes.
 pub fn classify_subject_error(err : Error) -> @moonward.ErrorClass {
   match err {
     @moontest.AssertionFailed(_) => @moonward.Refused
@@ -422,6 +459,9 @@ pub fn classify_subject_error(err : Error) -> @moonward.ErrorClass {
 
 ///|
 /// Run differential comparison while classifying per-subject execution errors via `@moonward.ErrorClass`.
+
+///|
+/// Run subjects while classifying and waiving per-subject faults.
 pub fn DiffRunner::run_classified(
   self : DiffRunner,
   subjects : Array[&Subject],

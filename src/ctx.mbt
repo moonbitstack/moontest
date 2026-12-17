@@ -1,4 +1,5 @@
 ///|
+/// Failure modes raised by assertions, fixtures, and polling helpers.
 pub(all) suberror TestError {
   AssertionFailed(msg~ : String, loc~ : String)
   PreconditionFailed(msg~ : String, loc~ : String)
@@ -7,6 +8,7 @@ pub(all) suberror TestError {
 }
 
 ///|
+/// Lifetime scope at which a fixture is created and torn down.
 #derive(Eq, @debug.Debug)
 pub(all) enum FixtureScope {
   Case
@@ -16,6 +18,7 @@ pub(all) enum FixtureScope {
 }
 
 ///|
+/// Named setup/teardown pair parameterised by its resource type.
 pub(all) struct Fixture[T] {
   name : String
   scope : FixtureScope
@@ -24,6 +27,7 @@ pub(all) struct Fixture[T] {
 }
 
 ///|
+/// Build a fixture from setup and optional teardown callbacks.
 pub fn[T] fixture(
   name : String,
   scope~ : FixtureScope = Case,
@@ -34,8 +38,11 @@ pub fn[T] fixture(
 }
 
 ///|
+/// Resolves and closes scoped fixture keys for a context.
 pub(open) trait FixtureResolver {
+  /// Resolve the fixture registered for a key id, raising on failure.
   fn resolve_scoped(Self, Int32, SourceLoc) -> Bool raise
+  /// Close the current scope with an optional failure.
   fn close_scoped(Self, Error?) -> Unit
 }
 
@@ -55,6 +62,7 @@ pub impl FixtureResolver for @moondi.Container with fn close_scoped(self, _err) 
 }
 
 ///|
+/// Declarative test marks used for filtering and reporting.
 #derive(Eq, @debug.Debug)
 pub(all) enum Mark {
   Slow
@@ -66,6 +74,7 @@ pub(all) enum Mark {
 }
 
 ///|
+/// Composable description of a test case: tags, marks, timeout, and retries.
 #derive(Eq, @debug.Debug)
 pub(all) struct TestSpec {
   name : String
@@ -76,11 +85,13 @@ pub(all) struct TestSpec {
 }
 
 ///|
+/// Create a spec with default timeout and no tags, marks, or retries.
 pub fn test_spec(name : String) -> TestSpec {
   { name, tags: [], marks: [], timeout_ms: 30_000, retries: 0, }
 }
 
 ///|
+/// Return a copy with `tag` added to both tags and marks.
 pub fn TestSpec::with_tag(self : TestSpec, tag : String) -> TestSpec {
   let tags = self.tags.copy()
   tags.push(tag)
@@ -90,16 +101,19 @@ pub fn TestSpec::with_tag(self : TestSpec, tag : String) -> TestSpec {
 }
 
 ///|
+/// Return a copy with the timeout set to `timeout_ms`.
 pub fn TestSpec::with_timeout(self : TestSpec, timeout_ms : Int32) -> TestSpec {
   { ..self, timeout_ms, }
 }
 
 ///|
+/// Return a copy with the retry count set to `retries`.
 pub fn TestSpec::with_retry(self : TestSpec, retries : Int32) -> TestSpec {
   { ..self, retries, }
 }
 
 ///|
+/// Return a copy marked as quarantined for `reason`.
 pub fn TestSpec::quarantine(self : TestSpec, reason : String) -> TestSpec {
   let marks = self.marks.copy()
   marks.push(Quarantine(reason~))
@@ -107,6 +121,7 @@ pub fn TestSpec::quarantine(self : TestSpec, reason : String) -> TestSpec {
 }
 
 ///|
+/// Return a copy marked as expected to fail for `reason`.
 pub fn TestSpec::xfail(self : TestSpec, reason : String) -> TestSpec {
   let marks = self.marks.copy()
   marks.push(XFail(reason~))
@@ -114,6 +129,7 @@ pub fn TestSpec::xfail(self : TestSpec, reason : String) -> TestSpec {
 }
 
 ///|
+/// Test whether the spec matches a glob pattern and optional shard partition.
 pub fn TestSpec::matches(
   self : TestSpec,
   pattern~ : String = "*",
@@ -135,6 +151,7 @@ pub fn TestSpec::matches(
 }
 
 ///|
+/// Per-case context carrying fixture scope, cleanup stack, steps, logs, and trace events.
 pub struct TestCtx {
   name : String
   priv scope_opt : @moondi.Scope?
@@ -149,6 +166,7 @@ pub struct TestCtx {
 }
 
 ///|
+/// Create a context, optionally opening a fixture scope on a `moondi` container.
 pub fn TestCtx::new(
   name~ : String = "root",
   container? : @moondi.Container,
@@ -172,11 +190,13 @@ pub fn TestCtx::new(
 }
 
 ///|
+/// Return the underlying `moondi` scope when a container was bound.
 pub fn TestCtx::di_scope(self : TestCtx) -> @moondi.Scope? {
   self.scope_opt
 }
 
 ///|
+/// Resolve key `key` from the bound fixture scope.
 #alias("_[_]")
 pub fn[T] TestCtx::at(self : TestCtx, key : @moondi.Key[T]) -> T raise {
   match self.scope_opt {
@@ -186,6 +206,7 @@ pub fn[T] TestCtx::at(self : TestCtx, key : @moondi.Key[T]) -> T raise {
 }
 
 ///|
+/// Resolve key `key` at the callsite with its source location.
 #callsite(autofill(loc))
 pub fn[T] TestCtx::get(
   self : TestCtx,
@@ -200,46 +221,55 @@ pub fn[T] TestCtx::get(
 }
 
 ///|
+/// Push a LIFO cleanup callback invoked by `close`.
 pub fn TestCtx::defer_(self : TestCtx, cleanup : (Error?) -> Unit) -> Unit {
   self.cleanups.push(cleanup)
 }
 
 ///|
+/// Attach an explanatory clue to subsequent failure reports and traces.
 pub fn TestCtx::clue(self : TestCtx, msg : String) -> Unit {
   self.clues.push(msg)
 }
 
 ///|
+/// Capture one diagnostic log line for the context.
 pub fn TestCtx::capture_log(self : TestCtx, line : String) -> Unit {
   self.logs.push(line)
 }
 
 ///|
+/// Register a hook notified on step entry and failure.
 pub fn TestCtx::add_step_hook(self : TestCtx, hook : &StepHook) -> Unit {
   self.hooks.push(hook)
 }
 
 ///|
+/// Return a copy of captured log lines.
 pub fn TestCtx::logs(self : TestCtx) -> Array[String] {
   self.logs.copy()
 }
 
 ///|
+/// Return a copy of recorded clauses and clues.
 pub fn TestCtx::clues(self : TestCtx) -> Array[String] {
   self.clues.copy()
 }
 
 ///|
+/// Return a copy of recorded LTP lifecycle events.
 pub fn TestCtx::ltp_events(self : TestCtx) -> Array[LtpEvent] {
   self.events.copy()
 }
 
 ///|
+/// Render the recorded step trace as pretty-printed JSON.
 pub fn TestCtx::trace_json(self : TestCtx) -> String {
   self.recorder.to_json_string()
 }
 
 ///|
+/// Run cleanups in LIFO order and close the bound fixture scope.
 pub fn TestCtx::close(self : TestCtx, failure? : Error) -> Unit {
   while self.cleanups.length() > 0 {
     let f = self.cleanups.pop().unwrap()
@@ -254,6 +284,7 @@ pub fn TestCtx::close(self : TestCtx, failure? : Error) -> Unit {
 }
 
 ///|
+/// Run `body` as a named traced step, recording entry, exit, and failure hook events.
 #callsite(autofill(loc))
 pub fn[R] TestCtx::step(
   self : TestCtx,
@@ -300,6 +331,7 @@ pub fn[R] TestCtx::step(
 }
 
 ///|
+/// Async variant of `step` for awaited traced steps.
 #callsite(autofill(loc))
 pub async fn[R] TestCtx::step_async(
   self : TestCtx,
@@ -346,6 +378,7 @@ pub async fn[R] TestCtx::step_async(
 }
 
 ///|
+/// Run an isolated child context and close it whether the body passes or raises.
 pub fn TestCtx::sub_test(
   self : TestCtx,
   name : String,

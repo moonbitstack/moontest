@@ -1,4 +1,5 @@
 ///|
+/// Deferred assertion value produced by `expect` or `require`.
 pub struct Assertion[T] {
   actual : T
   fatal : Bool
@@ -6,6 +7,7 @@ pub struct Assertion[T] {
 }
 
 ///|
+/// Wrap a value as a non-fatal assertion.
 #callsite(autofill(args_loc, loc))
 pub fn[T] expect(
   actual : T,
@@ -17,6 +19,7 @@ pub fn[T] expect(
 }
 
 ///|
+/// Wrap a value as a fatal precondition assertion.
 #callsite(autofill(args_loc, loc))
 pub fn[T] require(
   actual : T,
@@ -41,6 +44,7 @@ fn raise_assertion(
 }
 
 ///|
+/// Assert equality with `expected`, raising `AssertionFailed` or `PreconditionFailed`.
 pub fn[T : Eq + @debug.Debug] Assertion::to_eq(
   self : Assertion[T],
   expected : T,
@@ -59,6 +63,7 @@ pub fn[T : Eq + @debug.Debug] Assertion::to_eq(
 }
 
 ///|
+/// Assert inequality with `unexpected`.
 pub fn[T : Eq + @debug.Debug] Assertion::to_ne(
   self : Assertion[T],
   unexpected : T,
@@ -72,6 +77,7 @@ pub fn[T : Eq + @debug.Debug] Assertion::to_ne(
 }
 
 ///|
+/// Assert that a boolean assertion is true.
 pub fn Assertion::to_be_true(
   self : Assertion[Bool],
   clue~ : String = "",
@@ -83,6 +89,7 @@ pub fn Assertion::to_be_true(
 }
 
 ///|
+/// Assert that a boolean assertion is false.
 pub fn Assertion::to_be_false(
   self : Assertion[Bool],
   clue~ : String = "",
@@ -94,6 +101,7 @@ pub fn Assertion::to_be_false(
 }
 
 ///|
+/// Assert that a predicate holds for the asserted value.
 pub fn[T : @debug.Debug] Assertion::to_satisfy(
   self : Assertion[T],
   pred : (T) -> Bool,
@@ -106,6 +114,7 @@ pub fn[T : @debug.Debug] Assertion::to_satisfy(
 }
 
 ///|
+/// Assert that a matcher accepts the asserted value.
 pub fn[T : @debug.Debug] Assertion::to_match(
   self : Assertion[T],
   m : Matcher[T],
@@ -121,6 +130,7 @@ pub fn[T : @debug.Debug] Assertion::to_match(
 }
 
 ///|
+/// Assert equality directly without building an `Assertion`.
 #callsite(autofill(loc))
 pub fn[T : Eq + @debug.Debug] expect_eq(
   actual : T,
@@ -140,6 +150,7 @@ pub fn[T : Eq + @debug.Debug] expect_eq(
 }
 
 ///|
+/// Run all checks, collect their failures, and raise one combined `AssertionFailed`.
 #callsite(autofill(loc))
 pub fn expect_all(
   checks : Array[() -> Unit raise],
@@ -161,6 +172,7 @@ pub fn expect_all(
 }
 
 ///|
+/// Poll an async probe until it equals `expected`, raising `TimeoutExceeded` on expiry.
 #callsite(autofill(loc))
 pub async fn[T : Eq + @debug.Debug] expect_poll(
   probe : async () -> T,
@@ -192,6 +204,7 @@ pub async fn[T : Eq + @debug.Debug] expect_poll(
 }
 
 ///|
+/// Check an invariant repeatedly for `duration_ms` virtual milliseconds.
 #callsite(autofill(loc))
 pub async fn continually(
   check : async () -> Bool,
@@ -217,22 +230,26 @@ pub async fn continually(
 }
 
 ///|
+/// Composable predicate with a human-readable description for assertion failures.
 pub struct Matcher[T] {
   priv pred : (T) -> Bool
   priv desc : String
 }
 
 ///|
+/// Build a matcher from a description and predicate.
 pub fn[T] matcher(desc : String, pred : (T) -> Bool) -> Matcher[T] {
   { pred, desc, }
 }
 
 ///|
+/// Evaluate the matcher on `value`.
 pub fn[T] Matcher::matches(self : Matcher[T], value : T) -> Bool {
   (self.pred)(value)
 }
 
 ///|
+/// Return a matcher requiring both this matcher and `other` to accept.
 pub fn[T] Matcher::and_(self : Matcher[T], other : Matcher[T]) -> Matcher[T] {
   {
     pred: v => (self.pred)(v) && (other.pred)(v),
@@ -241,6 +258,7 @@ pub fn[T] Matcher::and_(self : Matcher[T], other : Matcher[T]) -> Matcher[T] {
 }
 
 ///|
+/// Return a matcher that negates this matcher.
 pub fn[T] Matcher::not_(self : Matcher[T]) -> Matcher[T] {
   { pred: v => !(self.pred)(v), desc: "not(\{self.desc})", }
 }

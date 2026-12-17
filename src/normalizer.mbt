@@ -1,8 +1,12 @@
 ///|
+/// Algebraic normalizer and equivalence relation over JSON values.
 #must_implement_one(normalize_json, normalize_text)
 pub(open) trait Normalizer {
+  /// Return a normalised copy of a JSON value.
   fn normalize_json(Self, Json) -> Json = _
+  /// Return a normalised text rendering of a string.
   fn normalize_text(Self, StringView) -> String = _
+  /// Decide whether two JSON values are equivalent under this normaliser.
   fn equivalent(Self, Json, Json) -> Bool = _
 }
 
@@ -94,6 +98,7 @@ impl Normalizer for DynamicScrubber with fn normalize_json(self, j) {
 }
 
 ///|
+/// Mask UUIDs, ISO timestamps, and path separators with stable placeholders.
 pub fn scrub_dynamic(
   uuids~ : Bool = true,
   timestamps~ : Bool = true,
@@ -197,6 +202,7 @@ impl Normalizer for FloatTolNormalizer with fn equivalent(self, a, b) {
 }
 
 ///|
+/// Compare JSON numbers with ULP, absolute, and relative tolerances.
 pub fn float_tol(
   ulp? : Int64,
   abs_tol? : Double,
@@ -226,6 +232,7 @@ impl Normalizer for UnorderedBagNormalizer with fn normalize_json(self, j) {
 }
 
 ///|
+/// Sort array elements at `json_pointer` into a canonical order.
 pub fn unordered_bag(json_pointer~ : String = "/") -> &Normalizer {
   ({ json_pointer, } : UnorderedBagNormalizer)
 }
@@ -245,6 +252,7 @@ impl Normalizer for ChainNormalizer with fn normalize_json(self, j) {
 }
 
 ///|
+/// Compose normalizers so each step receives the previous output.
 pub fn chain_normalizers(steps : Array[&Normalizer]) -> &Normalizer {
   ({ steps, } : ChainNormalizer)
 }
@@ -318,6 +326,9 @@ impl Normalizer for Dd128TolNormalizer with fn equivalent(self, a, b) {
 
 ///|
 /// High-precision numerical tolerance normalizer backed by `@fp.DD128` compensated arithmetic.
+
+///|
+/// Compare JSON numbers using DD128 compensated arithmetic tolerances.
 pub fn dd128_tol(
   abs_tol~ : Double = 1.0e-12,
   rel_tol~ : Double = 1.0e-12,
@@ -328,6 +339,9 @@ pub fn dd128_tol(
 
 ///|
 /// Exact rational equivalence over string-encoded fractions via `@moonnum.parse_fraction`.
+
+///|
+/// Compare two rational strings by exact value.
 pub fn exact_fraction_eq(a : StringView, b : StringView) -> Bool {
   try {
     let fa = @moonnum.parse_fraction(a)

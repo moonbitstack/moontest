@@ -1,4 +1,5 @@
 ///|
+/// Expand a supported `#test.*` annotation name into the source comment emitted for a function.
 pub fn expand_test_attr(attr : String, fn_name : String) -> String {
   match attr {
     "test.fixture" => "// fixture hook generated for \{fn_name}"

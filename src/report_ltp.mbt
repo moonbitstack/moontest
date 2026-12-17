@@ -1,4 +1,5 @@
 ///|
+/// Machine-readable score entry for rubric and evaluator pipelines.
 #derive(Eq, @debug.Debug, ToJson, FromJson)
 pub(all) struct Score {
   name : String
@@ -8,12 +9,14 @@ pub(all) struct Score {
 }
 
 ///|
+/// Named threshold rule for passing a score.
 pub(all) struct Rubric {
   name : String
   min_score : Double
 }
 
 ///|
+/// Streaming lifecycle and diagnostic events in the LTP wire format.
 #non_exhaustive
 #derive(@debug.Debug, ToJson)
 pub(all) enum LtpEvent {
@@ -35,6 +38,7 @@ pub(all) enum LtpEvent {
 }
 
 ///|
+/// Outcome record for a single test case.
 #derive(Eq, @debug.Debug, ToJson)
 pub(all) struct CaseReport {
   id : String
@@ -45,14 +49,18 @@ pub(all) struct CaseReport {
 }
 
 ///|
+/// Formats case reports in an output protocol such as TAP, JUnit, CTRF, JSONL, or SARIF.
 pub(open) trait Reporter {
+  /// Render case reports in this reporter's protocol.
   fn format_report(Self, Array[CaseReport]) -> String
 }
 
 ///|
+/// TAP version 14 reporter.
 pub struct Tap14Reporter {}
 
 ///|
+/// Create a TAP 14 reporter.
 pub fn Tap14Reporter::new() -> Tap14Reporter {
   Tap14Reporter::{ }
 }
@@ -75,9 +83,11 @@ pub impl Reporter for Tap14Reporter with fn format_report(_self, cases) {
 }
 
 ///|
+/// JUnit XML reporter.
 pub struct JunitXmlReporter {}
 
 ///|
+/// Create a JUnit XML reporter.
 pub fn JunitXmlReporter::new() -> JunitXmlReporter {
   JunitXmlReporter::{ }
 }
@@ -106,9 +116,11 @@ pub impl Reporter for JunitXmlReporter with fn format_report(_self, cases) {
 }
 
 ///|
+/// Common Test Report Format JSON reporter.
 pub struct CtrfReporter {}
 
 ///|
+/// Create a CTRF reporter.
 pub fn CtrfReporter::new() -> CtrfReporter {
   CtrfReporter::{ }
 }
@@ -130,9 +142,11 @@ pub impl Reporter for CtrfReporter with fn format_report(_self, cases) {
 }
 
 ///|
+/// One JSON object per line reporter for human and machine readers.
 pub struct JsonlDiagReporter {}
 
 ///|
+/// Create a JSONL diagnostic reporter.
 pub fn JsonlDiagReporter::new() -> JsonlDiagReporter {
   JsonlDiagReporter::{ }
 }
@@ -144,9 +158,11 @@ pub impl Reporter for JsonlDiagReporter with fn format_report(_self, cases) {
 }
 
 ///|
+/// SARIF 2.1.0 reporter for failed cases.
 pub struct SarifReporter {}
 
 ///|
+/// Create a SARIF reporter.
 pub fn SarifReporter::new() -> SarifReporter {
   SarifReporter::{ }
 }

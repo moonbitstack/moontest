@@ -1,14 +1,18 @@
 ///|
+/// Line-oriented console sink for bare-metal test output.
 pub(open) trait ConsoleSink: @moontest.Reporter {
+  /// Write one line to the console sink.
   fn write_line(Self, String) -> Unit
 }
 
 ///|
+/// In-memory console sink retaining written lines for inspection.
 pub struct RingConsoleSink {
   priv lines : Array[String]
 }
 
 ///|
+/// Create an empty ring console sink.
 pub fn RingConsoleSink::new() -> RingConsoleSink {
   { lines: [], }
 }
@@ -28,17 +32,20 @@ pub impl ConsoleSink for RingConsoleSink with fn write_line(self, line) {
 }
 
 ///|
+/// Return a copy of all lines written to the sink.
 pub fn RingConsoleSink::snapshot(self : RingConsoleSink) -> Array[String] {
   self.lines.copy()
 }
 
 ///|
+/// Single bare-metal test case returning success as a boolean.
 pub(all) struct BareCase {
   name : String
   run : () -> Bool
 }
 
 ///|
+/// Run bare cases, write a TAP report to `sink`, and return a process exit code.
 pub fn run_bare_suite(cases : Array[BareCase], sink : &ConsoleSink) -> Int32 {
   let reports : Array[@moontest.CaseReport] = []
   let mut any_fail = false

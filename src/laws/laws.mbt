@@ -1,10 +1,12 @@
 ///|
+/// Minimum majority threshold for `total` voters: `total / 2 + 1`.
 #proof_pure
 pub fn quorum_threshold(total : Int32) -> Int32 {
   total / 2 + 1
 }
 
 ///|
+/// Return whether `agree` of `total` votes reaches quorum.
 pub fn has_quorum(
   agree : Int32,
   total : Int32,
@@ -18,6 +20,7 @@ pub fn has_quorum(
 }
 
 ///|
+/// Bisect `current` toward `target`, never crossing below `target`.
 pub fn shrink_step(
   current : Int32,
   target : Int32,
