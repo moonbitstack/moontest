@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="system" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide — moontest</title>
+<meta name="description" content="Eight steps through moontest: assertions, fixtures and DI, matchers, normalizers, probes, property shrinking, 4D differential arbitration, and proof gates.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%20role='img'%20aria-label='moontest%20metrology%20seal'%3E%20%3Cdefs%3E%20%3ClinearGradient%20id='seal-ribbon'%20x1='14'%20y1='12'%20x2='82'%20y2='86'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%232f86b0'/%3E%20%3Cstop%20offset='0.55'%20stop-color='%2358a9c9'/%3E%20%3Cstop%20offset='1'%20stop-color='%23d8b067'/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id='seal-mark'%20x1='24'%20y1='70'%20x2='72'%20y2='24'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%231f6a8e'/%3E%20%3Cstop%20offset='0.6'%20stop-color='%233e98be'/%3E%20%3Cstop%20offset='1'%20stop-color='%23ddb76f'/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3C%21--%20outer%20silk%20ribbon:%20three%20of%20four%20arcs%20close%20the%20ring,%20the%20lower-right%20arc%20opens%20for%20the%20dissenting%20vote%20--%3E%20%3Cpath%20d='M%2075.6%2078.4%20C%2086.2%2067.4%2090.8%2052.2%2086.4%2037.8%20C%2080.9%2020.4%2062.9%209.6%2044.2%2011.2%20C%2025.5%2012.8%2010.6%2028.1%209.4%2046.6%20C%208.4%2060.4%2015.6%2073.3%2027.4%2080.6'%20fill='none'%20stroke='url(%23seal-ribbon)'%20stroke-width='5.4'%20stroke-linecap='round'/%3E%20%3C%21--%20inner%20fine%20calibration%20arc%20--%3E%20%3Cpath%20d='M%2030.6%2072.8%20C%2021.4%2066.2%2016.6%2055.1%2017.6%2044.2%20C%2019.2%2027.9%2033.1%2015.9%2049.4%2016.9%20C%2062.7%2017.8%2074.1%2026.7%2078.2%2039.4'%20fill='none'%20stroke='%238fbdd2'%20stroke-width='1.1'%20stroke-linecap='round'%20opacity='0.75'/%3E%20%3C%21--%20stylised%20measuring%20M:%20two%20caliper%20jaws%20meeting%20in%20a%20guarded%20valley%20--%3E%20%3Cpath%20d='M%2027.2%2066.5%20C%2027.6%2055.8%2028.8%2039.6%2035.4%2033.8%20C%2038.6%2030.9%2042.6%2031.8%2045.2%2036.4%20C%2046.6%2038.9%2047.3%2041.3%2048%2043.8%20C%2048.7%2041.3%2049.4%2038.9%2050.8%2036.4%20C%2053.4%2031.8%2057.4%2030.9%2060.6%2033.8%20C%2067.2%2039.6%2068.4%2055.8%2068.8%2066.5'%20fill='none'%20stroke='url(%23seal-mark)'%20stroke-width='6.1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%20%3C%21--%20three%20agreeing%20quorum%20ticks%20along%20the%20upper%20arc%20--%3E%20%3Cg%20stroke='%233f95b9'%20stroke-width='1.8'%20stroke-linecap='round'%3E%20%3Cpath%20d='M%2048%2020.8%20L%2048%2026.6'/%3E%20%3Cpath%20d='M%2035.2%2023.4%20L%2039.4%2027.6'/%3E%20%3Cpath%20d='M%2060.8%2023.4%20L%2056.6%2027.6'/%3E%20%3C/g%3E%20%3C%21--%20the%20dissenting%20vote%20--%3E%20%3Ccircle%20cx='82.2'%20cy='82.6'%20r='5.6'%20fill='%23c94233'/%3E%20%3Ccircle%20cx='82.2'%20cy='82.6'%20r='2.1'%20fill='%23f7f2e6'/%3E%20%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function () {
+  var d = document.documentElement;
+  try {
+    var m = sessionStorage.getItem("mt-theme") || "system";
+    var tz = sessionStorage.getItem("mt-tz") || "";
+    var dark;
+    if (m === "dark") dark = true;
+    else if (m === "light") dark = false;
+    else if (m === "scheduled") {
+      var h = 9;
+      try {
+        h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: tz || undefined, hour: "numeric", hour12: false }).format(new Date()), 10);
+      } catch (e) { h = new Date().getHours(); }
+      dark = !(h >= 7 && h < 19);
+    } else {
+      dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-mode", m);
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+  }
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="guide" data-title-zh="规程 — moontest">
+<a class="skip-link" href="#main">Skip to the certificate</a>
+<div class="sheet">
+  <i class="reg tl" aria-hidden="true"></i><i class="reg tr" aria-hidden="true"></i><i class="reg bl" aria-hidden="true"></i><i class="reg br" aria-hidden="true"></i>
+  <div class="sheet-inner">
+    <div class="docket">
+      <span>FORM MT-12 · TEST METROLOGY</span>
+      <span>REPORT No. 2026-12 / MT</span>
+      <span>MOONBITSTACK · APACHE-2.0</span>
+    </div>
+    <div class="rule-double"></div>
+    <header class="letterhead">
+      <a class="brand" href="index.html">
+        <img class="seal-logo" src="assets/logo.svg" alt="" width="58" height="58">
+        <span class="brand-plate">
+          <span class="brand-kicker" data-zh="MOONBITSTACK · 测试计量署">MOONBITSTACK · TEST METROLOGY BUREAU</span>
+          <span class="brand-name">moontest</span>
+          <span class="brand-sub" data-zh="行为检定 · 四维差分 · 属性缩减">Verification of behavioural instruments</span>
+        </span>
+      </a>
+      <div class="letterhead-meta">
+        <div data-zh="STANDARD · 原生同层测试底座">STANDARD · NATIVE SAME-LAYER HARNESS</div>
+        <div data-zh="ACCESSION · moonbitstack/moontest">ACCESSION · moonbitstack/moontest</div>
+        <div data-zh="SCOPE · WASM · WASM-GC · JS · NATIVE">SCOPE · WASM · WASM-GC · JS · NATIVE</div>
+      </div>
+    </header>
+    <nav class="docket-nav" aria-label="Primary">
+      <div class="nav-tabs">
+        <a class="nav-tab" href="index.html" data-nav="index"><span class="tab-code">01</span><span data-zh="检定书">Certificate</span></a>
+        <a class="nav-tab" href="guide.html" data-nav="guide" aria-current="page"><span class="tab-code">02</span><span data-zh="规程">Guide</span></a>
+        <a class="nav-tab" href="api.html" data-nav="api"><span class="tab-code">03</span><span data-zh="索引">API</span></a>
+        <a class="nav-tab" href="showcase.html" data-nav="showcase"><span class="tab-code">04</span><span data-zh="试验台">Bench</span></a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="icon-link" href="https://github.com/moonbitstack/moontest" target="_blank" rel="noopener" aria-label="GitHub repository" data-zh-aria="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+        <details class="control">
+          <summary data-zh="仪表">Instrument</summary>
+          <div class="control-panel">
+            <p class="panel-label" data-zh="主题 · 仅本次会话">Theme · this session</p>
+            <div class="theme-options" role="radiogroup" aria-label="Theme mode">
+              <label class="theme-option"><input type="radio" name="mt-theme" value="system"><span data-zh="系统">System</span></label>
+              <label class="theme-option"><input type="radio" name="mt-theme" value="light"><span data-zh="浅色">Light</span></label>
+              <label class="theme-option"><input type="radio" name="mt-theme" value="dark"><span data-zh="深色">Dark</span></label>
+              <label class="theme-option"><input type="radio" name="mt-theme" value="scheduled"><span data-zh="时段">Sched.</span></label>
+            </div>
+            <p class="panel-label" data-zh="IANA 时区 · 用于 07:00–19:00 白班判定">IANA time zone · for the 07:00–19:00 day shift</p>
+            <div class="tz-row">
+              <input id="mt-tz" list="mt-tz-list" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Asia/Shanghai" aria-label="IANA time zone" data-zh-aria="IANA 时区">
+              <datalist id="mt-tz-list">
+                <option value="UTC"></option>
+                <option value="Asia/Shanghai"></option>
+                <option value="Asia/Tokyo"></option>
+                <option value="Asia/Singapore"></option>
+                <option value="Asia/Kolkata"></option>
+                <option value="Europe/London"></option>
+                <option value="Europe/Berlin"></option>
+                <option value="America/New_York"></option>
+                <option value="America/Los_Angeles"></option>
+                <option value="Australia/Sydney"></option>
+                <option value="Pacific/Auckland"></option>
+              </datalist>
+              <button type="button" id="mt-tz-apply" data-zh="校时">Set</button>
+            </div>
+            <p class="control-status" id="mt-status" aria-live="polite"></p>
+          </div>
+        </details>
+      </div>
+    </nav>
+
+  <main id="main">
+    <!-- imports: "moonbitstack/moontest" @moontest, "moonbitstack/moondi" @moondi, "moonbitstack/moontest/prop" @prop, "moonbitstack/moontest/diff" @diff, "moonbitstack/moontest/prove" @prove, "moonbitstack/moontest/bare" @bare, "moonbitstack/moonjson" @moonjson -->
+
+    <section class="page-hero">
+      <span class="eyebrow" data-zh="检定规程 · 由浅入深">PROCEDURE MANUAL · FROM FIRST READING TO FULL ARBITRATION</span>
+      <h1 class="display">
+        <span class="lang-en">Eight steps through the <em>measurement chain</em>.</span>
+        <span class="lang-zh">沿测量链走完<em>八道规程</em>。</span>
+      </h1>
+      <p class="lede" data-zh="从一次断言开始，到夹具注入、归一化、属性缩减、四维差分仲裁，最后接上证明与裸机门禁。每段代码都随站点在 CI 里编译，输出块记录它得到的读数。">
+        Begin with a single assertion, pass through fixture injection, normalizers, property shrinking, and four-dimensional differential arbitration, then land on proof and bare-metal gates. Every block compiles with the site in CI, and each reading records what the snippet yields.
+      </p>
+    </section>
+
+    <div class="guide-layout">
+      <aside class="toc scroll" aria-label="Contents">
+        <div class="toc-title" data-zh="规程目录">Procedure contents</div>
+        <ol>
+          <li><a href="#step-01" data-zh="第一条读数与断言">First reading and assertions</a></li>
+          <li><a href="#step-02" data-zh="夹具注入与测试上下文">Fixtures, DI, and TestCtx</a></li>
+          <li><a href="#step-03" data-zh="匹配器、软硬断言与归并">Matchers, soft/fatal assertions</a></li>
+          <li><a href="#step-04" data-zh="代数归一化器">Algebraic normalizers</a></li>
+          <li><a href="#step-05" data-zh="流探针、间谍与泄漏守卫">Probes, spies, and leak guards</a></li>
+          <li><a href="#step-06" data-zh="属性生成与反例缩减">Property generation and shrinking</a></li>
+          <li><a href="#step-07" data-zh="四维差分与偏差账本">Four-dimensional differential arbitration</a></li>
+          <li><a href="#step-08" data-zh="形式化证明与裸机门禁">Proof bridges and bare-metal gates</a></li>
+        </ol>
+      </aside>
+
+      <div class="guide-body">
+        <article class="step" id="step-01">
+          <div class="step-head"><span class="step-no">01</span><h2 data-zh="第一条读数与断言">First reading and assertions</h2></div>
+          <p data-zh="安装模块后，用 FakeClock 让时间可复现，再把值交给 expect。expect 返回一个延迟判定的 Assertion，to_eq、to_be_true、to_match 等终结方法在失败时带着 clue 与调用位置抛出 TestError。">
+            Add the module, make time reproducible with FakeClock, and hand a value to expect. expect returns a deferred Assertion whose terminal methods such as to_eq, to_be_true, and to_match raise TestError with the clue and callsite attached.
+          </p>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">step_01_first_reading.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>test "guide-01 first reading" {
+  let clock = @moontest.FakeClock::new(start_ms=100L)
+  clock.advance_ms(25L)
+  @moontest.expect(clock.now_ms()).to_eq(125L, clue="virtual clock")
+  @moontest.expect(1 + 1).to_eq(2)
+}</code></pre>
+          </div>
+          <div class="output"><span class="out-label">Reading</span>test passes · clock.now_ms() == 125L · 1 + 1 == 2</div>
+          <div class="note"><strong data-zh="只作用在测试里：">Test-only by construction:</strong> <span data-zh="把导入写在 moon.pkg 的 for &quot;test&quot; 区块中，生产构建不会链接测试底座。">put the import under for &quot;test&quot; in moon.pkg and production builds never link the harness.</span></div>
+        </article>
+
+        <article class="step" id="step-02">
+          <div class="step-head"><span class="step-no">02</span><h2 data-zh="夹具注入与测试上下文">Fixtures, DI, and TestCtx</h2></div>
+          <p data-zh="用 @moondi.Key[T] 声明带类型的夹具键，在容器里提供实现，再把容器交给 TestCtx。TestCtx 支持下标取值、命名 step、LIFO defer、clue 与 LTP 事件；trace_json 记录整条执行轨迹。">
+            Declare a typed fixture key with @moondi.Key[T], provide an implementation to a container, and hand that container to TestCtx. The context supports subscript lookup, named steps, LIFO defer, clues, and LTP events; trace_json records the whole run.
+          </p>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">step_02_fixtures.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>test "guide-02 fixtures and di" {
+  let k_db : @moondi.Key[String] = @moondi.key("db")
+  let m = @moondi.di_module().provide(k_db, _s =&gt; "sqlite://:memory:")
+  let c = @moondi.Container::of([m])
+  let ctx = @moontest.TestCtx::new(name="guide-02", container=c)
+  let closed : Array[String] = []
+  ctx.defer_(_ =&gt; closed.push("closed"))
+  ctx.clue("memory database")
+  let url = ctx.step("resolve-db", sub =&gt; sub[k_db])
+  @moontest.expect(url).to_eq("sqlite://:memory:")
+  let events = ctx.ltp_events().length()
+  let trace = ctx.trace_json()
+  ctx.close()
+  @moontest.expect(closed).to_eq(["closed"])
+  @moontest.expect(events).to_eq(2)
+  @moontest.expect(trace.contains("resolve-db")).to_be_true()
+}</code></pre>
+          </div>
+          <div class="output"><span class="out-label">Reading</span>resolve-db -&gt; "sqlite://:memory:" · ltp_events = 2 (StepEntered, StepExited) · defer closed = ["closed"] · trace contains "resolve-db"</div>
+          <p data-zh="两层隔离靠同一个容器完成：测试切换作用域时清理 LIFO 链也会回放；子测试用 ctx.sub_test 建立独立子上下文，失败时仍会关闭自己。">
+            Isolation happens through the same container: switching scopes replays the LIFO cleanup chain, and ctx.sub_test creates a child context that closes itself even when its body raises.
+          </p>
+        </article>
+
+        <article class="step" id="step-03">
+          <div class="step-head"><span class="step-no">03</span><h2 data-zh="匹配器、软断言与失败的归并">Matchers, soft assertions, and collected failures</h2></div>
+          <p data-zh="matcher 把谓词与可读描述捆在一起，and_ 与 not_ 负责组合；require 与 expect 共享终结方法，但失败时抛出 PreconditionFailed 表示前置条件已破。expect_all 会跑完所有检查，再把失败合并为一次报告。">
+            A matcher pairs a predicate with a readable description; and_ and not_ compose them. require and expect share terminal methods, but a fatal failure raises PreconditionFailed because a precondition broke. expect_all runs every check and merges the failures into one report.
+          </p>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">step_03_matchers.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>test "guide-03 matchers and expect_all" {
+  let even = @moontest.matcher("even", x =&gt; x % 2 == 0)
+  let small = @moontest.matcher("small", x =&gt; x &lt; 10)
+  @moontest.expect(6).to_match(even.and_(small))
+  @moontest.expect(3).to_match(even.not_())
+  let mut collected = 0
+  try {
+    @moontest.expect_all([
+      () =&gt; @moontest.expect(1).to_eq(2, clue="left"),
+      () =&gt; @moontest.expect(3).to_eq(4, clue="right"),
+    ])
+  } catch {
+    e =&gt;
+      match e {
+        @moontest.AssertionFailed(msg~, ..) =&gt; collected = msg.length()
+        _ =&gt; ()
+      }
+  }
+  assert_true(collected &gt; 0)
+}</code></pre>
+          </div>
+          <div class="output"><span class="out-label">Reading</span>matched 6 with even &amp;&amp; small · 3 matches not(even) · expect_all collected 2 failure(s) into one AssertionFailed</div>
+        </article>
+
+        <article class="step" id="step-04">
+          <div class="step-head"><span class="step-no">04</span><h2 data-zh="代数归一化器">Algebraic normalizers</h2></div>
+          <p data-zh="归一化器把易变字段折叠成稳定占位符，或为数值比较引入受控容差。scrub_dynamic 处理 UUID、ISO 时间戳与路径分隔符；unordered_bag 把指定位置的数组排序；float_tol 与 dd128_tol 是数值容差；chain_normalizers 串联多步。">
+            A normalizer collapses volatile fields into stable placeholders or applies a controlled tolerance to numeric comparison. scrub_dynamic handles UUIDs, ISO timestamps, and path separators; unordered_bag sorts arrays at a pointer; float_tol and dd128_tol compare numbers; chain_normalizers sequences steps.
+          </p>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">step_04_normalizers.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>test "guide-04 normalizers" {
+  let scrub = @moontest.scrub_dynamic()
+  let left = Json::object({
+    "id": Json::string("123e4567-e89b-12d3-a456-426614174000"),
+    "at": Json::string("2026-12-18T01:02:03Z"),
+  })
+  let right = Json::object({
+    "id": Json::string("00000000-e89b-12d3-a456-426614174000"),
+    "at": Json::string("2026-12-19T04:05:06Z"),
+  })
+  assert_true(scrub.equivalent(left, right))
+  let bag = @moontest.unordered_bag()
+  let sorted = bag.normalize_json(
+    Json::array([Json::number(3), Json::number(1), Json::number(2)]),
+  )
+  assert_eq(@moonjson.dumps(sorted), "[1,2,3]")
+  let tol = @moontest.float_tol(abs_tol=1.0e-9)
+  assert_true(tol.equivalent(Json::number(1.0), Json::number(1.0 + 1.0e-12)))
+  let chain = @moontest.chain_normalizers([bag, scrub])
+  let path_left = Json::array([
+    Json::string("C:\\tmp\\run"),
+    Json::string("123e4567-e89b-12d3-a456-426614174000"),
+  ])
+  let path_right = Json::array([
+    Json::string("00000000-e89b-12d3-a456-426614174000"),
+    Json::string("C:/tmp/run"),
+  ])
+  assert_true(chain.equivalent(path_left, path_right))
+  assert_true(
+    @moontest.dd128_tol(abs_tol=1.0e-12).equivalent(
+      Json::number(1.0000000000001),
+      Json::number(1.0),
+    ),
+  )
+  assert_true(@moontest.exact_fraction_eq("2/4", "1/2"))
+}</code></pre>
+          </div>
+          <div class="output"><span class="out-label">Reading</span>scrub_dynamic: UUID -&gt; &lt;UUID&gt;, timestamp -&gt; &lt;TIMESTAMP&gt; · unordered_bag: [3,1,2] -&gt; [1,2,3] · float_tol(abs_tol=1e-9) accepts 1e-12 drift · chain_normalizers equates C:\\tmp\\run with C:/tmp/run · dd128_tol accepts 1e-13 · exact_fraction_eq("2/4","1/2") = true</div>
+          <div class="note"><strong data-zh="先归一化再比较：">Normalize before comparing:</strong> <span data-zh="DiffRunner 在进入拓扑判定之前，会对每个 Subject 的原始输出调用 normalizer；因此同一份归一化器可用于差分、快照与 CLI 脱敏。">DiffRunner applies the normalizer to every Subject output before topology arbitration, so the same normalizer serves differential runs, snapshots, and CLI scrubbing.</span></div>
+        </article>
+
+        <article class="step" id="step-05">
+          <div class="step-head"><span class="step-no">05</span><h2 data-zh="流探针、契约间谍、泄漏守卫与轨迹">Probes, spies, leak guards, and traces</h2></div>
+          <p data-zh="StreamProbe 收集流式条目并检查完成信号；Spy 记录调用并转交处理器，用于契约测试；LeakGuard 跟踪具名资源句柄，未归还时 assert_clean 报错；TraceRecorder 把步骤跨度写成结构化 JSON。">
+            StreamProbe buffers streamed items and asserts completion; Spy records calls and delegates to a handler for contract tests; LeakGuard tracks named handles and fails assert_clean when one stays open; TraceRecorder serialises step spans as structured JSON.
+          </p>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">step_05_probes.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>test "guide-05 probes and spies" {
+  let probe : @moontest.StreamProbe[Int32] = @moontest.StreamProbe::new()
+  probe.push(10)
+  probe.push(20)
+  probe.complete()
+  @moontest.expect(probe.await_item()).to_eq(10)
+  probe.expect_complete()
+  let spy : @moontest.Spy[String, Int32] = @moontest.Spy::new(s =&gt; s.length())
+  let _ = spy.invoke("moon")
+  @moontest.expect(spy.calls()).to_eq(["moon"])
+  let guard_ = @moontest.LeakGuard::new()
+  guard_.acquire("socket")
+  guard_.release("socket")
+  guard_.assert_clean()
+  let rec = @moontest.TraceRecorder::new()
+  rec.record("load", ["root"], 0L, 4L, true, "from cache")
+  assert_true(rec.to_json_string().contains("load"))
+}</code></pre>
+          </div>
+          <div class="output"><span class="out-label">Reading</span>first item = 10 · stream completed · spy calls = ["moon"] · LeakGuard clean · trace JSON holds span "load" with clue "from cache"</div>
+        </article>
+
+        <article class="step" id="step-06">
+          <div class="step-head"><span class="step-no">06</span><h2 data-zh="属性生成、反例缩减与确定性仿真">Property generation, shrinking, and deterministic simulation</h2></div>
+          <p data-zh="Gen[int_range] 从一个 64 位种子派生 ChoiceStream；check_prop 记录导致失败的决策流并沿它二分缩减，返回最小反例与种子。for_each_fault_point 穷举故障点；SimClock 在虚拟 tick 上排空待处理任务并记录 sometimes 可达性。">
+            Gen::int_range derives a ChoiceStream from a 64-bit seed; check_prop records the falsifying decision stream and bisects it down to a minimal counterexample with its seed. for_each_fault_point sweeps fault points; SimClock drains pending tasks on virtual ticks and records sometimes reachability.
+          </p>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">step_06_property.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>test "guide-06 shrinking and simulation" {
+  let report = @prop.check_prop(
+    @prop.Gen::int_range(0, 100),
+    x =&gt; x &lt; 10,
+    runs=100,
+  )
+  assert_false(report.passed)
+  assert_eq(report.counterexample, Some(10))
+  let replay = @prop.check_prop(
+    @prop.Gen::int_range(0, 100),
+    x =&gt; x &lt; 10,
+    runs=100,
+    seed=report.seed,
+  )
+  assert_eq(replay.counterexample, Some(10))
+  assert_true(@prop.law_commutative((a, b) =&gt; a + b, 3, 7))
+  assert_eq(@prop.for_each_fault_point(4, i =&gt; i != 2), Some(2))
+  let clock = @prop.SimClock::new()
+  clock.set_pending(3)
+  assert_true(clock.wait_idle())
+  clock.sometimes("drained", clock.now() == 3L)
+  assert_true(clock.was_reached("drained"))
+}</code></pre>
+          </div>
+          <div class="output"><span class="out-label">Reading</span>counterexample = Some(10) · replay with report.seed gives Some(10) again · commutative law holds · fault point = Some(2) · SimClock drains 3 pending tasks to tick 3 and reaches "drained"</div>
+          <p data-zh="有状态协议或并发模型用 StateMachineSpec 实现 step 与 invariant，交给 run_state_machine 在多条随机操作序列上检验；需要穷举每条故障路径时用 for_each_fault_point。">
+            Stateful protocols and concurrency models implement step and invariant on StateMachineSpec and hand it to run_state_machine over many random operation sequences; use for_each_fault_point when every injected fault path must be swept.
+          </p>
+        </article>
+
+        <article class="step" id="step-07">
+          <div class="step-head"><span class="step-no">07</span><h2 data-zh="四维差分仲裁与偏差账本">Four-dimensional differential arbitration</h2></div>
+          <p data-zh="Subject 把任意实现包装成具名、可带能力标签的输入输出体；DiffRunner 在同一输入上用 CompareTopology 仲裁：一主多从、无主多数派、能力标签配对矩阵或蜕变不变性。DeviationRegistry 从 deviations.toml 读出已知偏差，未登记的异见阻断，已登记的被豁免；RefModel、Scoreboard 与 CovGroup 把参考模型和功能覆盖并入同一层。">
+            Subject wraps any implementation as a named input/output body with optional capability tags; DiffRunner arbitrates one input under a CompareTopology: oracle versus candidates, quorum voting, capability-tagged pairwise matrix, or metamorphic invariance. DeviationRegistry reads deviations.toml so unknown dissent blocks while known entries are waived; RefModel, Scoreboard, and CovGroup share the same layer.
+          </p>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">step_07_diff.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>test "guide-07 differential arbitration" {
+  let reference = @diff.Cassette::new("ref")
+  reference.record("null", Json::number(42.0))
+  let kahan = @diff.Cassette::new("kahan")
+  kahan.record("null", Json::number(42.0))
+  let legacy = @diff.Cassette::new("legacy")
+  legacy.record("null", Json::number(41.0))
+  let reg = @diff.DeviationRegistry::from_toml(
+    (
+      #|[[deviations]]
+      #|id = "DEV-1"
+      #|subject = "legacy"
+      #|reason = "known rounding bug"
+      #|resolved = false
+    ),
+  )
+  let runner = @diff.DiffRunner::new(
+    @diff.QuorumVoting(min_quorum=2),
+    deviations=reg,
+  )
+  let subjects : Array[&amp;@diff.Subject] = [reference, kahan, legacy]
+  let outcome = runner.run(subjects, Json::null())
+  assert_true(outcome.passed)
+  assert_eq(outcome.waived, ["legacy"])
+  assert_eq(outcome.consensus, Some(Json::number(42.0)))
+  let cov = @diff.CovGroup::new("arith")
+  cov.sample("add")
+  assert_eq(cov.hit_ratio(["add", "sub"]), 0.5)
+}</code></pre>
+          </div>
+          <div class="output"><span class="out-label">Reading</span>consensus = 42 · waived = ["legacy"] · passed = true · CovGroup hit_ratio = 0.5 · removing the deviation entry turns the same run into passed = false with "legacy dissented from quorum"</div>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">deviations.toml</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="toml"><code>[[deviations]]
+id = "DEV-LEGACY"
+subject = "legacy"
+reason = "tracked legacy rounding offset"
+resolved = false</code></pre>
+          </div>
+          <div class="note vermilion"><strong data-zh="未知回归必须阻断：">Unknown regressions must block:</strong> <span data-zh="只有当 subject 在账本中且 resolved = false 时，异见才进入 waived 列表；已修复的条目按未知回归处理，提醒移除。">a dissenting subject is waived only when it appears in the ledger with resolved = false; an entry marked resolved is no longer waived, so a fixed bug cannot hide a new mismatch.</span></div>
+        </article>
+
+        <article class="step" id="step-08">
+          <div class="step-head"><span class="step-no">08</span><h2 data-zh="形式化证明、负向编译与裸机门禁">Proof bridges, negative compilation, and bare-metal gates</h2></div>
+          <p data-zh="moontest/prove 把 moonsmt 重依赖隔离在子包里：check_unsat 与 find_counterexample 读取 SMT-LIB 脚本；parse_prove_json 解析 moon prove 输出；check_compile_fail 核对编译失败诊断、check_mutation_gate 把关变异杀伤率、bench_regression_ok 判定性能回归。moontest/bare 用 ConsoleSink 与 BareCase 在无 OS 目标上写 TAP 报告。">
+            moontest/prove isolates the heavy moonsmt dependency in its own subpackage: check_unsat and find_counterexample read SMT-LIB scripts; parse_prove_json parses moon prove output; check_compile_fail matches diagnostics, check_mutation_gate enforces mutation kill ratios, and bench_regression_ok judges timing regressions. moontest/bare writes TAP reports through ConsoleSink and BareCase on zero-OS targets.
+          </p>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">step_08_prove_bare.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>test "guide-08 proof and bare gates" {
+  let unsat =
+    #|(set-logic QF_LIA)
+    #|(declare-const x Int)
+    #|(assert (&gt; x 5))
+    #|(assert (&lt; x 5))
+    #|(check-sat)
+  assert_true(@prove.check_unsat(unsat))
+  let report = @prove.parse_prove_json(
+    "{\"total\":3,\"proved\":3,\"failed\":0}",
+  )
+  assert_eq(report.proved, 3)
+  assert_true(@prove.check_mutation_gate(9, 10))
+  assert_true(@prove.bench_regression_ok(100.0, 110.0))
+  let sink = @bare.RingConsoleSink::new()
+  let cases : Array[@bare.BareCase] = [{ name: "uart", run: () =&gt; true }]
+  assert_eq(@bare.run_bare_suite(cases, sink), 0)
+  assert_true(sink.snapshot()[0].contains("ok 1 - uart"))
+}</code></pre>
+          </div>
+          <div class="output"><span class="out-label">Reading</span>check_unsat = true · ProveReport { total: 3, proved: 3, failed: 0 } · mutation gate 9/10 passes · 110.0 vs 100.0 within 1.15x passes · bare exit code 0 · console holds "ok 1 - uart"</div>
+          <p data-zh="第三方依赖只在 prove 子包出现；根包、prop、diff、bare 编译期不链接 moonsmt。形式化定律包 moontest/laws 可以用 moon prove 直接验证，同一组不变量也被普通测试引用。">
+            The external solver dependency appears only in the prove subpackage; root, prop, diff, and bare do not link moonsmt. The laws package can be checked directly with moon prove, and the same invariants are exercised by ordinary tests.
+          </p>
+          <div class="hero-actions" style="margin-bottom:0">
+            <a class="btn" href="api.html" data-zh="进入完整 API 索引">Enter the full API index</a>
+            <a class="btn btn-quiet" href="showcase.html" data-zh="在试验台上试一轮">Try a round on the bench</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+    <footer class="footer">
+      <div class="signoff">
+        <div class="sign-cell">
+          <strong>Tested by</strong>
+          <span data-zh="moon test --target all · 全四目标">moon test --target all · four targets</span>
+        </div>
+        <div class="sign-cell">
+          <strong>Method</strong>
+          <span data-zh="四维差分仲裁 · 选择流缩减 · 同一层归位">Differential arbitration · choice-stream shrinking · one shared layer</span>
+        </div>
+        <div class="sign-cell">
+          <strong>Verdict</strong>
+          <span data-zh="CI 全绿 · API 无漂移 · 片段可编译">Green CI · zero API drift · snippets compiled</span>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span data-zh="© moonbitstack · Apache-2.0 · 检定证书由静态站点生成">© moonbitstack · Apache-2.0 · verification certificate compiled to static pages</span>
+        <div class="footer-links">
+          <a href="index.html" data-zh="主页">Home</a>
+          <a href="guide.html" data-zh="指南">Guide</a>
+          <a href="api.html" data-zh="API">API</a>
+          <a href="showcase.html" data-zh="试验台">Bench</a>
+          <a href="https://mooncakes.io/docs/#/moonbitstack/moontest/">mooncakes</a>
+          <a class="footer-gh" href="https://github.com/moonbitstack/moontest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg><span>GitHub · moonbitstack/moontest</span></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

@@ -1,6 +1,18 @@
-# moontest
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="moontest metrology seal" width="92" height="92">
+</p>
 
-Unified MoonBit testing, fixture DI (`moondi`), property shrinking (`moontest/prop`), 4D differential testing & reference models (`moontest/diff`), formal proving (`moontest/prove`), and bare-metal/QEMU harness (`moontest/bare`).
+<h1 align="center">moontest</h1>
+
+<p align="center">
+  <a href="https://moonbitstack.github.io/moontest/">Homepage</a> |
+  <a href="https://moonbitstack.github.io/moontest/guide.html">Guide</a> |
+  <a href="https://moonbitstack.github.io/moontest/api.html">API reference</a> |
+  <a href="https://moonbitstack.github.io/moontest/showcase.html">Verification bench</a> |
+  <a href="https://mooncakes.io/docs/#/moonbitstack/moontest/">mooncakes</a>
+</p>
+
+Unified MoonBit testing on one native layer: test contexts, typed fixture injection through `moondi`, soft and fatal assertions, algebraic normalizers, deterministic clocks and streams, property shrinking, four-dimensional differential arbitration, formal proof bridges, and a bare-metal harness. Use it from `moon.pkg` under `for "test"` so production builds stay free of test code.
 
 ## Quickstart
 
@@ -14,38 +26,37 @@ let got = ctx.step("resolve", sub => sub[k_db])
 ctx.close()
 ```
 
-## Subpackages
+## Packages
 
 | Package | Role |
 |:--|:--|
-| `moontest` | `TestCtx`, 4-scope fixtures + `@moondi.Container`, `expect`/`require`/`expect_all`/`expect_poll`, `Normalizer`, `FakeClock`/`Spy`/`LeakGuard`, `StepHook`/`.trace.json`, `Score`/`LtpEvent`/Reporters |
-| `moontest/prop` | `ChoiceStream` integrated shrinking, `target` guided search, `StateMachineSpec`, algebraic laws, `for_each_fault_point`, `SimClock` |
-| `moontest/diff` | 4D `CompareTopology` (`OracleVsCandidates`/`QuorumVoting`/`PairwiseMatrix`/`Metamorphic`), `Subject`/`Cassette`/`RefModel`, `DeviationRegistry`, `Scoreboard`/`CovGroup` |
-| `moontest/prove` | Isolates `moonsmt`: `check_unsat`, `find_counterexample`, `moon prove --output-json` parser, `compile_fail`, `MutationGate`, `bench_regression_ok` |
-| `moontest/bare` | Zero-OS / QEMU `BareCase` runner & `ConsoleSink` |
-| `moontest/cmd/test` | Native `moonast` `#test.*` annotation codegen |
+| `moontest` | `TestCtx`, four-scope fixtures through `@moondi.Container`, `expect`/`require`/`expect_all`/`expect_poll`, `Normalizer`, `FakeClock`/`Spy`/`LeakGuard`/`StreamProbe`, `StepHook` and `.trace.json`, `Score`/`LtpEvent`, and TAP 14, JUnit, CTRF, JSONL, SARIF reporters |
+| `moontest/prop` | `Gen` with `ChoiceStream` shrinking, `target` guided search, `StateMachineSpec`, algebraic laws, `for_each_fault_point`, and deterministic `SimClock` checks |
+| `moontest/diff` | Four-dimensional `CompareTopology` (`OracleVsCandidates`, `QuorumVoting`, `PairwiseMatrix`, `Metamorphic`), `Subject`, `Cassette`, `RefModel`, `Scoreboard`, `DeviationRegistry`, and `CovGroup` |
+| `moontest/prove` | Isolates `moonsmt`: `check_unsat`, `find_counterexample`, `parse_prove_json`, `check_compile_fail`, `check_mutation_gate`, and `bench_regression_ok` |
+| `moontest/bare` | Zero-OS `BareCase` runner, `ConsoleSink`, and `RingConsoleSink` |
+| `moontest/cmd/test` | Build-time `#test.*` annotation expansion through `moonast` |
+| `moontest/laws` | `quorum_threshold`, `has_quorum`, and `shrink_step` laws accepted by `moon prove` |
 
 ## Examples
 
 | Example | Topic |
 |:--|:--|
-| `src/examples/01_assertions` | Fluent `expect` / `require` assertions |
+| `src/examples/01_assertions` | Fluent `expect` and `require` assertions |
 | `src/examples/02_fake_clock` | Deterministic `FakeClock` time control |
 | `src/examples/03_fixtures` | Fixture scopes and teardown |
 | `src/examples/04_normalizers` | `scrub_dynamic`, `float_tol`, `unordered_bag` |
-| `src/examples/05_step_spy_di` | `TestCtx`, `Spy`, `@moondi.Container`, `Step`, LTP & JSONL reporter |
-| `src/examples/06_prop_dst` | `Gen` shrinking, `StateMachineSpec`, `SimClock` DST, fault injection |
-| `src/examples/07_diff_4d` | 4D `CompareTopology`, `DeviationRegistry`, `Cassette`, `RefModel`/`Scoreboard`/`CovGroup` |
-| `src/examples/08_prove_and_bare` | `moonsmt` `prove` checks, `MutationGate`, and `bare` QEMU console runner |
+| `src/examples/05_step_spy_di` | `TestCtx`, `Spy`, `@moondi.Container`, `Step`, LTP and JSONL reporters |
+| `src/examples/06_prop_dst` | `Gen` shrinking, `StateMachineSpec`, `SimClock`, fault injection |
+| `src/examples/07_diff_4d` | Four-dimensional `CompareTopology`, `DeviationRegistry`, `Cassette`, `RefModel`/`Scoreboard`/`CovGroup` |
+| `src/examples/08_prove_and_bare` | `moonsmt` proof checks, `MutationGate`, and the `bare` console runner |
 | `src/examples/09_numeric_and_faults` | `dd128_tol`, `exact_fraction_eq`, and `run_classified` with `@moonward.ErrorClass` |
 
-## Conformance
+The verification bench compiles the library to JavaScript for the browser demonstration; its glue lives in `src/examples/browser/`.
 
-All non-`prove` packages (`moontest`, `prop`, `diff`, `bare`, `cmd/test`) have zero `moonsmt` dependency. Cross-target checks (`wasm`, `wasm-gc`, `js`, `native`), all 9 runnable examples, and doc snippets are verified in CI.
+## Numeric normalizers and fault classification
 
-## Numeric normalizers & fault classification
-
-`dd128_tol` compares JSON numbers with `moonnum` DD128 tolerance, `exact_fraction_eq` checks exact rational string equality, and `@diff.DiffRunner::run_classified` classifies subject errors via `@moonward.ErrorClass`:
+`dd128_tol` compares JSON numbers with `moonnum` DD128 compensated arithmetic, `exact_fraction_eq` compares rational strings by exact value, and `@diff.DiffRunner::run_classified` attributes subject failures through `moonward` error classes:
 
 ```mbt
 let norm = @moontest.dd128_tol(abs_tol=1.0e-12)
@@ -56,3 +67,7 @@ assert_eq(
   @moonward.Refused,
 )
 ```
+
+## Targets
+
+`wasm`, `wasm-gc`, `js`, and `native` are all supported; the root package and the `prop`, `diff`, `bare`, and `cmd/test` packages do not link `moonsmt`.

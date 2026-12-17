@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="moontest metrology seal">
+  <defs>
+    <linearGradient id="seal-ribbon" x1="14" y1="12" x2="82" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2f86b0"/>
+      <stop offset="0.55" stop-color="#58a9c9"/>
+      <stop offset="1" stop-color="#d8b067"/>
+    </linearGradient>
+    <linearGradient id="seal-mark" x1="24" y1="70" x2="72" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f6a8e"/>
+      <stop offset="0.6" stop-color="#3e98be"/>
+      <stop offset="1" stop-color="#ddb76f"/>
+    </linearGradient>
+  </defs>
+  <!-- outer silk ribbon: three of four arcs close the ring, the lower-right arc opens for the dissenting vote -->
+  <path d="M 75.6 78.4 C 86.2 67.4 90.8 52.2 86.4 37.8 C 80.9 20.4 62.9 9.6 44.2 11.2 C 25.5 12.8 10.6 28.1 9.4 46.6 C 8.4 60.4 15.6 73.3 27.4 80.6"
+        fill="none" stroke="url(#seal-ribbon)" stroke-width="5.4" stroke-linecap="round"/>
+  <!-- inner fine calibration arc -->
+  <path d="M 30.6 72.8 C 21.4 66.2 16.6 55.1 17.6 44.2 C 19.2 27.9 33.1 15.9 49.4 16.9 C 62.7 17.8 74.1 26.7 78.2 39.4"
+        fill="none" stroke="#8fbdd2" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+  <!-- stylised measuring M: two caliper jaws meeting in a guarded valley -->
+  <path d="M 27.2 66.5 C 27.6 55.8 28.8 39.6 35.4 33.8 C 38.6 30.9 42.6 31.8 45.2 36.4 C 46.6 38.9 47.3 41.3 48 43.8 C 48.7 41.3 49.4 38.9 50.8 36.4 C 53.4 31.8 57.4 30.9 60.6 33.8 C 67.2 39.6 68.4 55.8 68.8 66.5"
+        fill="none" stroke="url(#seal-mark)" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- three agreeing quorum ticks along the upper arc -->
+  <g stroke="#3f95b9" stroke-width="1.8" stroke-linecap="round">
+    <path d="M 48 20.8 L 48 26.6"/>
+    <path d="M 35.2 23.4 L 39.4 27.6"/>
+    <path d="M 60.8 23.4 L 56.6 27.6"/>
+  </g>
+  <!-- the dissenting vote -->
+  <circle cx="82.2" cy="82.6" r="5.6" fill="#c94233"/>
+  <circle cx="82.2" cy="82.6" r="2.1" fill="#f7f2e6"/>
+</svg>

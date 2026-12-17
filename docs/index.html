@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="system" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moontest — Verification certificate for MoonBit testing</title>
+<meta name="description" content="moontest — unified MoonBit testing, fixture DI, property shrinking, 4D differential arbitration, formal proving, and bare-metal harness.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2096%2096'%20role='img'%20aria-label='moontest%20metrology%20seal'%3E%20%3Cdefs%3E%20%3ClinearGradient%20id='seal-ribbon'%20x1='14'%20y1='12'%20x2='82'%20y2='86'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%232f86b0'/%3E%20%3Cstop%20offset='0.55'%20stop-color='%2358a9c9'/%3E%20%3Cstop%20offset='1'%20stop-color='%23d8b067'/%3E%20%3C/linearGradient%3E%20%3ClinearGradient%20id='seal-mark'%20x1='24'%20y1='70'%20x2='72'%20y2='24'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%231f6a8e'/%3E%20%3Cstop%20offset='0.6'%20stop-color='%233e98be'/%3E%20%3Cstop%20offset='1'%20stop-color='%23ddb76f'/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3C%21--%20outer%20silk%20ribbon:%20three%20of%20four%20arcs%20close%20the%20ring,%20the%20lower-right%20arc%20opens%20for%20the%20dissenting%20vote%20--%3E%20%3Cpath%20d='M%2075.6%2078.4%20C%2086.2%2067.4%2090.8%2052.2%2086.4%2037.8%20C%2080.9%2020.4%2062.9%209.6%2044.2%2011.2%20C%2025.5%2012.8%2010.6%2028.1%209.4%2046.6%20C%208.4%2060.4%2015.6%2073.3%2027.4%2080.6'%20fill='none'%20stroke='url(%23seal-ribbon)'%20stroke-width='5.4'%20stroke-linecap='round'/%3E%20%3C%21--%20inner%20fine%20calibration%20arc%20--%3E%20%3Cpath%20d='M%2030.6%2072.8%20C%2021.4%2066.2%2016.6%2055.1%2017.6%2044.2%20C%2019.2%2027.9%2033.1%2015.9%2049.4%2016.9%20C%2062.7%2017.8%2074.1%2026.7%2078.2%2039.4'%20fill='none'%20stroke='%238fbdd2'%20stroke-width='1.1'%20stroke-linecap='round'%20opacity='0.75'/%3E%20%3C%21--%20stylised%20measuring%20M:%20two%20caliper%20jaws%20meeting%20in%20a%20guarded%20valley%20--%3E%20%3Cpath%20d='M%2027.2%2066.5%20C%2027.6%2055.8%2028.8%2039.6%2035.4%2033.8%20C%2038.6%2030.9%2042.6%2031.8%2045.2%2036.4%20C%2046.6%2038.9%2047.3%2041.3%2048%2043.8%20C%2048.7%2041.3%2049.4%2038.9%2050.8%2036.4%20C%2053.4%2031.8%2057.4%2030.9%2060.6%2033.8%20C%2067.2%2039.6%2068.4%2055.8%2068.8%2066.5'%20fill='none'%20stroke='url(%23seal-mark)'%20stroke-width='6.1'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%20%3C%21--%20three%20agreeing%20quorum%20ticks%20along%20the%20upper%20arc%20--%3E%20%3Cg%20stroke='%233f95b9'%20stroke-width='1.8'%20stroke-linecap='round'%3E%20%3Cpath%20d='M%2048%2020.8%20L%2048%2026.6'/%3E%20%3Cpath%20d='M%2035.2%2023.4%20L%2039.4%2027.6'/%3E%20%3Cpath%20d='M%2060.8%2023.4%20L%2056.6%2027.6'/%3E%20%3C/g%3E%20%3C%21--%20the%20dissenting%20vote%20--%3E%20%3Ccircle%20cx='82.2'%20cy='82.6'%20r='5.6'%20fill='%23c94233'/%3E%20%3Ccircle%20cx='82.2'%20cy='82.6'%20r='2.1'%20fill='%23f7f2e6'/%3E%20%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function () {
+  var d = document.documentElement;
+  try {
+    var m = sessionStorage.getItem("mt-theme") || "system";
+    var tz = sessionStorage.getItem("mt-tz") || "";
+    var dark;
+    if (m === "dark") dark = true;
+    else if (m === "light") dark = false;
+    else if (m === "scheduled") {
+      var h = 9;
+      try {
+        h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: tz || undefined, hour: "numeric", hour12: false }).format(new Date()), 10);
+      } catch (e) { h = new Date().getHours(); }
+      dark = !(h >= 7 && h < 19);
+    } else {
+      dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+    d.setAttribute("data-theme", dark ? "dark" : "light");
+    d.setAttribute("data-mode", m);
+  } catch (e) {
+    d.setAttribute("data-theme", "light");
+  }
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body data-page="index" data-title-zh="moontest — MoonBit 统一测试与四维差分检定底座">
+<a class="skip-link" href="#main">Skip to the certificate</a>
+<div class="sheet">
+  <i class="reg tl" aria-hidden="true"></i><i class="reg tr" aria-hidden="true"></i><i class="reg bl" aria-hidden="true"></i><i class="reg br" aria-hidden="true"></i>
+  <div class="sheet-inner">
+    <div class="docket">
+      <span>FORM MT-12 · TEST METROLOGY</span>
+      <span>REPORT No. 2026-12 / MT</span>
+      <span>MOONBITSTACK · APACHE-2.0</span>
+    </div>
+    <div class="rule-double"></div>
+    <header class="letterhead">
+      <a class="brand" href="index.html">
+        <img class="seal-logo" src="assets/logo.svg" alt="" width="58" height="58">
+        <span class="brand-plate">
+          <span class="brand-kicker" data-zh="MOONBITSTACK · 测试计量署">MOONBITSTACK · TEST METROLOGY BUREAU</span>
+          <span class="brand-name">moontest</span>
+          <span class="brand-sub" data-zh="行为检定 · 四维差分 · 属性缩减">Verification of behavioural instruments</span>
+        </span>
+      </a>
+      <div class="letterhead-meta">
+        <div data-zh="STANDARD · 原生同层测试底座">STANDARD · NATIVE SAME-LAYER HARNESS</div>
+        <div data-zh="ACCESSION · moonbitstack/moontest">ACCESSION · moonbitstack/moontest</div>
+        <div data-zh="SCOPE · WASM · WASM-GC · JS · NATIVE">SCOPE · WASM · WASM-GC · JS · NATIVE</div>
+      </div>
+    </header>
+    <nav class="docket-nav" aria-label="Primary">
+      <div class="nav-tabs">
+        <a class="nav-tab" href="index.html" data-nav="index" aria-current="page"><span class="tab-code">01</span><span data-zh="检定书">Certificate</span></a>
+        <a class="nav-tab" href="guide.html" data-nav="guide"><span class="tab-code">02</span><span data-zh="规程">Guide</span></a>
+        <a class="nav-tab" href="api.html" data-nav="api"><span class="tab-code">03</span><span data-zh="索引">API</span></a>
+        <a class="nav-tab" href="showcase.html" data-nav="showcase"><span class="tab-code">04</span><span data-zh="试验台">Bench</span></a>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="icon-link" href="https://github.com/moonbitstack/moontest" target="_blank" rel="noopener" aria-label="GitHub repository" data-zh-aria="GitHub 仓库"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
+        <details class="control">
+          <summary data-zh="仪表">Instrument</summary>
+          <div class="control-panel">
+            <p class="panel-label" data-zh="主题 · 仅本次会话">Theme · this session</p>
+            <div class="theme-options" role="radiogroup" aria-label="Theme mode">
+              <label class="theme-option"><input type="radio" name="mt-theme" value="system"><span data-zh="系统">System</span></label>
+              <label class="theme-option"><input type="radio" name="mt-theme" value="light"><span data-zh="浅色">Light</span></label>
+              <label class="theme-option"><input type="radio" name="mt-theme" value="dark"><span data-zh="深色">Dark</span></label>
+              <label class="theme-option"><input type="radio" name="mt-theme" value="scheduled"><span data-zh="时段">Sched.</span></label>
+            </div>
+            <p class="panel-label" data-zh="IANA 时区 · 用于 07:00–19:00 白班判定">IANA time zone · for the 07:00–19:00 day shift</p>
+            <div class="tz-row">
+              <input id="mt-tz" list="mt-tz-list" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Asia/Shanghai" aria-label="IANA time zone" data-zh-aria="IANA 时区">
+              <datalist id="mt-tz-list">
+                <option value="UTC"></option>
+                <option value="Asia/Shanghai"></option>
+                <option value="Asia/Tokyo"></option>
+                <option value="Asia/Singapore"></option>
+                <option value="Asia/Kolkata"></option>
+                <option value="Europe/London"></option>
+                <option value="Europe/Berlin"></option>
+                <option value="America/New_York"></option>
+                <option value="America/Los_Angeles"></option>
+                <option value="Australia/Sydney"></option>
+                <option value="Pacific/Auckland"></option>
+              </datalist>
+              <button type="button" id="mt-tz-apply" data-zh="校时">Set</button>
+            </div>
+            <p class="control-status" id="mt-status" aria-live="polite"></p>
+          </div>
+        </details>
+      </div>
+    </nav>
+
+  <main id="main">
+    <!-- imports: "moonbitstack/moontest" @moontest, "moonbitstack/moondi" @moondi, "moonbitstack/moontest/prop" @prop, "moonbitstack/moontest/diff" @diff, "moonbitstack/moontest/prove" @prove, "moonbitstack/moontest/bare" @bare, "moonbitstack/moonjson" @moonjson -->
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-zh="检定证书 · 原生同层测试">VERIFICATION CERTIFICATE · NATIVE SAME-LAYER TESTING</span>
+        <h1 class="display">
+          <span class="lang-en">Four examiners. One measurement. <em>The dissent is on record.</em></span>
+          <span class="lang-zh">四位检定员，同一测量。<em>异见同样记录在案。</em></span>
+        </h1>
+        <p class="lede" data-zh="moontest 是 MoonBit 的统一检定底座：上下文、夹具注入、断言、归一化、属性缩减、四维差分仲裁与形式化证明在同层内聚。一个导入覆盖日常测试；一个差分布告板让每个候选实现的读数、豁免与故障都有处可查。">
+          moontest is a unified verification base for MoonBit. Contexts, fixture injection, assertions, normalizers, property shrinking, four-dimensional differential arbitration, and formal proof live on one layer. One import covers everyday tests; one differential bench keeps every candidate reading, waiver, and fault on the record.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="guide.html">
+            <span data-zh="阅读检定规程">Read the procedure</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn-quiet" href="showcase.html" data-zh="打开试验台">Open the bench</a>
+          <a class="btn btn-quiet" href="api.html" data-zh="查阅索引">Consult the index</a>
+        </div>
+        <div class="install">
+          <span><span class="prompt">$</span><code>moon add moonbitstack/moontest</code></span>
+          <span class="mono" data-zh="7 个包 · 4 个目标">7 packages · 4 targets</span>
+        </div>
+      </div>
+
+      <div class="hero-plate" aria-label="Four-channel differential comparator plate">
+        <div class="plate-head">
+          <span>PLATE I · FOUR-CANDIDATE AGREEMENT</span>
+          <span>STIMULUS · WEIGHTED DOT</span>
+        </div>
+        <svg class="comparator" viewBox="0 0 560 286" role="img" aria-label="Four instrument channels: reference, compensated, and reordered agree on the consensus line; legacy deviates by a quarter point.">
+          <defs>
+            <pattern id="comp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--rule)" stroke-width="0.45" opacity="0.55"/>
+            </pattern>
+          </defs>
+          <rect x="8" y="8" width="544" height="270" fill="url(#comp-grid)" opacity="0.85"/>
+          <line x1="24" y1="142" x2="536" y2="142" stroke="var(--blue)" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="30" y="134" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--blue)" letter-spacing="1.2">CONSENSUS LINE · NORMALIZED EQUIVALENCE</text>
+          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--muted)" letter-spacing="1">
+            <text x="86" y="32" text-anchor="middle">REF</text>
+            <text x="200" y="32" text-anchor="middle">KAHAN</text>
+            <text x="314" y="32" text-anchor="middle">REORDERED</text>
+            <text x="448" y="32" text-anchor="middle">LEGACY</text>
+          </g>
+          <g stroke="var(--rule-strong)" stroke-width="0.8">
+            <line x1="86" y1="46" x2="86" y2="258"/>
+            <line x1="200" y1="46" x2="200" y2="258"/>
+            <line x1="314" y1="46" x2="314" y2="258"/>
+            <line x1="448" y1="46" x2="448" y2="258"/>
+          </g>
+          <g stroke="var(--rule)" stroke-width="0.6">
+            <path d="M76 62h20M76 82h14M76 102h20M76 122h14M76 162h14M76 182h20M76 202h14M76 222h20M76 242h14"/>
+            <path d="M190 62h20M190 82h14M190 102h20M190 122h14M190 162h14M190 182h20M190 202h14M190 222h20M190 242h14"/>
+            <path d="M304 62h20M304 82h14M304 102h20M304 122h14M304 162h14M304 182h20M304 202h14M304 222h20M304 242h14"/>
+            <path d="M438 62h20M438 82h14M438 102h20M438 122h14M438 162h14M438 182h20M438 202h14M438 222h20M438 242h14"/>
+          </g>
+          <g stroke="var(--blue)" stroke-width="1.4">
+            <line x1="86" y1="142" x2="314" y2="142"/>
+          </g>
+          <g>
+            <path d="M86 142l-8 -6v12z" fill="var(--blue)"/>
+            <path d="M200 142l-8 -6v12z" fill="var(--blue)"/>
+            <path d="M314 142l-8 -6v12z" fill="var(--blue)"/>
+            <line x1="86" y1="142" x2="86" y2="270" stroke="var(--blue)" stroke-width="0.6" opacity="0.6"/>
+            <line x1="200" y1="142" x2="200" y2="270" stroke="var(--blue)" stroke-width="0.6" opacity="0.6"/>
+            <line x1="314" y1="142" x2="314" y2="270" stroke="var(--blue)" stroke-width="0.6" opacity="0.6"/>
+          </g>
+          <g>
+            <circle cx="86" cy="142" r="5.2" fill="var(--paper-2)" stroke="var(--blue)" stroke-width="2"/>
+            <circle cx="200" cy="142" r="5.2" fill="var(--paper-2)" stroke="var(--blue)" stroke-width="2"/>
+            <circle cx="314" cy="142" r="5.2" fill="var(--paper-2)" stroke="var(--blue)" stroke-width="2"/>
+          </g>
+          <g>
+            <line x1="448" y1="46" x2="448" y2="258" stroke="var(--vermilion)" stroke-width="0.8" opacity="0.7"/>
+            <circle cx="448" cy="196" r="6.4" fill="var(--vermilion)"/>
+            <circle cx="448" cy="196" r="2.2" fill="var(--paper)"/>
+            <path d="M448 142 L448 196" stroke="var(--vermilion)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="448" y="222" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--vermilion)" letter-spacing="0.8">DISSENT +0.25</text>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="8.5" fill="var(--muted)" text-anchor="middle">
+            <text x="86" y="274">IN TOLERANCE</text>
+            <text x="200" y="274">IN TOLERANCE</text>
+            <text x="314" y="274">IN TOLERANCE</text>
+            <text x="448" y="274" fill="var(--brass)">WAIVED · DEV-LEGACY</text>
+          </g>
+        </svg>
+        <div class="plate-verdict">
+          Pass · 3 : 1
+          <small>OUTCOME NOTED</small>
+        </div>
+        <div class="plate-stats">
+          <div class="plate-stat"><strong>4</strong><span data-zh="差分拓扑">Differential topologies</span></div>
+          <div class="plate-stat"><strong>4</strong><span data-zh="原生目标">Native targets</span></div>
+          <div class="plate-stat"><strong>5</strong><span data-zh="报告协议">Report protocols</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scope">
+      <div class="sec-head">
+        <div class="sec-no">01</div>
+        <div>
+          <span class="eyebrow-mini">Scope of verification</span>
+          <h2 class="sec-title" data-zh="一次导入，四类检定项目">One import, four classes of verification</h2>
+        </div>
+        <p class="sec-note" data-zh="日常测试所需的上下文、夹具、断言、时钟与报告器原生内聚在根包；只在引擎语义或重依赖隔离开时拆分子包。">
+          Context, fixtures, assertions, clocks, and reporters sit natively in the root package. Subpackages exist only where an engine or a heavy dependency needs its own layer.
+        </p>
+      </div>
+      <div class="clauses">
+        <article class="clause">
+          <div class="clause-head"><span class="clause-no">CLAUSE 01</span><span>HARNESS</span></div>
+          <h3 data-zh="原生同层测试核心">Native same-layer harness</h3>
+          <p data-zh="TestCtx 用下标直接取 @moondi.Key[T]，step 记录时间旅行 .trace.json，defer 以 LIFO 收尾，clue 与日志随失败一起归档；软硬断言、expect_all、expect_poll、Matcher、Spy、StreamProbe 与 LeakGuard 共用同一上下文。">
+            TestCtx subscripts resolve @moondi.Key[T] directly; steps record a .trace.json time-travel file; defer unwinds LIFO; clues and captured logs travel with failures. Soft and fatal assertions, expect_all, expect_poll, matchers, spies, stream probes, and leak guards share the same context.
+          </p>
+          <ul class="clause-list">
+            <li>ctx[key] · ctx.step · ctx.defer · ctx.clue</li>
+            <li>expect · require · expect_all · expect_poll</li>
+            <li>FakeClock · Spy · LeakGuard · StreamProbe</li>
+            <li>TAP 14 · JUnit · CTRF · JSONL · SARIF</li>
+          </ul>
+        </article>
+        <article class="clause">
+          <div class="clause-head"><span class="clause-no">CLAUSE 02</span><span>PROPERTY</span></div>
+          <h3 data-zh="属性缩减与确定性仿真">Property shrinking &amp; deterministic simulation</h3>
+          <p data-zh="ChoiceStream 从种子生成可重放的决策流，check_prop 沿决策流二分缩减反例；状态机模型、代数定律、故障点穷举与 SimClock 确定性仿真共用同一套原语。">
+            ChoiceStream draws a replayable decision stream from a seed; check_prop bisects that stream to shrink a counterexample. State machines, algebraic laws, fault-point sweeps, and the SimClock deterministic simulator share the same primitives.
+          </p>
+          <ul class="clause-list">
+            <li>Gen · ChoiceStream · check_prop shrinking</li>
+            <li>law_commutative · law_associative · law_roundtrip</li>
+            <li>StateMachineSpec · for_each_fault_point</li>
+            <li>SimClock · wait_idle · sometimes · reachable</li>
+          </ul>
+        </article>
+        <article class="clause">
+          <div class="clause-head"><span class="clause-no">CLAUSE 03</span><span>DIFFERENTIAL</span></div>
+          <h3 data-zh="四维差分仲裁与覆盖合一">Four-dimensional differential arbitration</h3>
+          <p data-zh="同一输入扇出到多个 Subject：一主多从、无主多数派、能力标签配对矩阵与蜕变不变性。DeviationRegistry 区分未知回归与已知旧偏差；RefModel、Scoreboard 与 CovGroup 把参考模型和功能覆盖并入同一层。">
+            One input fans out to many subjects: oracle versus candidates, quorum voting, capability-tagged pairwise matrix, and metamorphic invariance. DeviationRegistry separates unknown regressions from tracked deviations; RefModel, Scoreboard, and CovGroup fold reference modelling and functional coverage into the same layer.
+          </p>
+          <ul class="clause-list">
+            <li>CompareTopology · DiffRunner · DiffOutcome</li>
+            <li>OracleVsCandidates · QuorumVoting · PairwiseMatrix · Metamorphic</li>
+            <li>Subject · Cassette · RefModel · Scoreboard</li>
+            <li>DeviationRegistry · CovGroup · run_classified</li>
+          </ul>
+        </article>
+        <article class="clause">
+          <div class="clause-head"><span class="clause-no">CLAUSE 04</span><span>PROOF &amp; BARE</span></div>
+          <h3 data-zh="证明双轨、变异门禁与裸机引导">Proof, mutation gates &amp; bare metal</h3>
+          <p data-zh="moontest/prove 隔离 moonsmt 重依赖，打通 moon prove 报告、SMT-LIB 反例搜索、compile_fail、变异杀伤率与性能回归门禁；moontest/bare 提供零 OS 的 ConsoleSink 与 QEMU 引导入口。">
+            moontest/prove isolates moonsmt to connect moon prove reports, SMT-LIB counterexample search, compile-fail checks, mutation kill gates, and benchmark regression gates. moontest/bare supplies a zero-OS ConsoleSink and QEMU entry.
+          </p>
+          <ul class="clause-list">
+            <li>prove · parse_prove_json · check_unsat</li>
+            <li>find_counterexample · check_compile_fail</li>
+            <li>check_mutation_gate · bench_regression_ok</li>
+            <li>bare · run_bare_suite · RingConsoleSink</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="manifest">
+      <div class="sec-head">
+        <div class="sec-no">02</div>
+        <div>
+          <span class="eyebrow-mini">Instrument manifest</span>
+          <h2 class="sec-title" data-zh="七个包，各有其位">Seven packages, each with its seat</h2>
+        </div>
+        <p class="sec-note" data-zh="根包、四个正交子包、一个构建期生成器与一组形式化定律；所有包在 wasm、wasm-gc、js、native 四个目标上编译并测试。">
+          A root package, four orthogonal subpackages, one build-time generator, and formal laws. All build and test on wasm, wasm-gc, js, and native.
+        </p>
+      </div>
+      <div class="ledger-wrap scroll">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th data-zh="职责">Role</th>
+              <th data-zh="关键构件">Key pieces</th>
+              <th data-zh="检定">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>moontest</td>
+              <td data-zh="根包：一站式测试上下文与报告">Root: one-stop test context, assertions, normalizers, reporters</td>
+              <td><span class="mono">TestCtx · Assertion · Normalizer · FakeClock</span></td>
+              <td class="stamp-cell">Verified</td>
+            </tr>
+            <tr>
+              <td>moontest/prop</td>
+              <td data-zh="生成式属性、缩减、DST 与定律">Generators, shrinking, state machines, DST, laws</td>
+              <td><span class="mono">Gen · ChoiceStream · check_prop · SimClock</span></td>
+              <td class="stamp-cell">Verified</td>
+            </tr>
+            <tr>
+              <td>moontest/diff</td>
+              <td data-zh="四维差分、参考模型与功能覆盖">Differential topologies, RefModel, Scoreboard, CovGroup</td>
+              <td><span class="mono">DiffRunner · DeviationRegistry · Cassette</span></td>
+              <td class="stamp-cell">Verified</td>
+            </tr>
+            <tr>
+              <td>moontest/prove</td>
+              <td data-zh="形式化双轨、负向编译与门禁">Formal proof bridge, compile-fail, mutation &amp; bench gates</td>
+              <td><span class="mono">parse_prove_json · check_unsat · check_mutation_gate</span></td>
+              <td class="stamp-cell">Verified</td>
+            </tr>
+            <tr>
+              <td>moontest/bare</td>
+              <td data-zh="零 OS 裸机与串口报告">Zero-OS harness and console sinks</td>
+              <td><span class="mono">BareCase · run_bare_suite · RingConsoleSink</span></td>
+              <td class="stamp-cell">Verified</td>
+            </tr>
+            <tr>
+              <td>moontest/cmd/test</td>
+              <td data-zh="构建期 #test.* 注解代码生成">Build-time #test.* annotation expansion</td>
+              <td><span class="mono">expand_test_attr</span></td>
+              <td class="stamp-cell">Verified</td>
+            </tr>
+            <tr>
+              <td>moontest/laws</td>
+              <td data-zh="可由 moon prove 证明的法定不变量">Formal invariants accepted by moon prove</td>
+              <td><span class="mono">quorum_threshold · has_quorum · shrink_step</span></td>
+              <td class="stamp-cell">Verified</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="sec-head">
+        <div class="sec-no">03</div>
+        <div>
+          <span class="eyebrow-mini">First reading</span>
+          <h2 class="sec-title" data-zh="三十秒内完成一次读数">Take a first reading in thirty seconds</h2>
+        </div>
+        <p class="sec-note" data-zh="把夹具注册进 moondi 容器后交给 TestCtx；通过下标取出，再用 expect 校核。代码片段随文档站一起编译。">
+          Register a fixture in a moondi container, hand it to TestCtx, resolve it by subscript, and check it with expect. The snippet below is compiled with this site.
+        </p>
+      </div>
+      <div class="quickstart-grid">
+        <div class="quickstart-copy">
+          <p data-zh="根包导入一次即可获得 TestCtx、断言与归一化。夹具密钥保持类型安全：@moondi.Key[T] 既能在容器中提供，也能在测试里直接下标取值。">
+            A single root import brings in TestCtx, assertions, and normalizers. Fixture keys stay type-safe: a @moondi.Key[T] is provided to the container and resolved by subscript inside a test.
+          </p>
+          <p data-zh="需要四维差分或属性缩小时再按需导入 moontest/diff 与 moontest/prop；它们同样编译到全部四个目标。">
+            Import moontest/diff and moontest/prop only when differential arbitration or property shrinking is needed; they build on all four targets as well.
+          </p>
+          <div class="note">
+            <strong data-zh="测试即文档：">Tests are documentation:</strong>
+            <span data-zh="站点里的每段 MoonBit 代码都在 CI 中编译；API 参考由各包 pkg.generated.mbti 与源码的 /// 注释生成，并校验生成物无差异。">
+              every MoonBit block on this site is compiled in CI. The API reference is generated from each package's pkg.generated.mbti and the /// comments in source, then checked for drift.
+            </span>
+          </div>
+          <div class="hero-actions" style="margin-bottom:0">
+            <a class="btn btn-quiet" href="guide.html" data-zh="逐步走完规程">Walk the full procedure</a>
+            <a class="btn btn-quiet" href="showcase.html" data-zh="实机试验台">Live bench</a>
+          </div>
+        </div>
+        <div>
+          <div class="code-frame">
+            <div class="code-bar"><span class="file-name">first_reading.mbt</span><button class="copy-btn" type="button" data-copy="self">Copy</button></div>
+            <pre data-lang="mbt"><code>let k_db : @moondi.Key[String] = @moondi.key("db")
+let m = @moondi.di_module().provide(k_db, _s =&gt; "mem://ok")
+let c = @moondi.Container::of([m])
+let ctx = @moontest.TestCtx::new(name="quickstart", container=c)
+let got = ctx.step("resolve", sub =&gt; sub[k_db])
+@moontest.expect(got).to_eq("mem://ok")
+ctx.close()</code></pre>
+          </div>
+          <div class="reading"><span class="reading-label">Reading</span><span><code>step "resolve"</code> recorded in the trace; <code>expect(got).to_eq("mem://ok")</code> passes; <code>ctx.close()</code> closes the scope.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+    <footer class="footer">
+      <div class="signoff">
+        <div class="sign-cell">
+          <strong>Tested by</strong>
+          <span data-zh="moon test --target all · 全四目标">moon test --target all · four targets</span>
+        </div>
+        <div class="sign-cell">
+          <strong>Method</strong>
+          <span data-zh="四维差分仲裁 · 选择流缩减 · 同一层归位">Differential arbitration · choice-stream shrinking · one shared layer</span>
+        </div>
+        <div class="sign-cell">
+          <strong>Verdict</strong>
+          <span data-zh="CI 全绿 · API 无漂移 · 片段可编译">Green CI · zero API drift · snippets compiled</span>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span data-zh="© moonbitstack · Apache-2.0 · 检定证书由静态站点生成">© moonbitstack · Apache-2.0 · verification certificate compiled to static pages</span>
+        <div class="footer-links">
+          <a href="index.html" data-zh="主页">Home</a>
+          <a href="guide.html" data-zh="指南">Guide</a>
+          <a href="api.html" data-zh="API">API</a>
+          <a href="showcase.html" data-zh="试验台">Bench</a>
+          <a href="https://mooncakes.io/docs/#/moonbitstack/moontest/">mooncakes</a>
+          <a class="footer-gh" href="https://github.com/moonbitstack/moontest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg><span>GitHub · moonbitstack/moontest</span></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
