@@ -360,6 +360,44 @@
     filter.addEventListener("input", applyFilter);
   }
 
+  // ---- MoonBit syntax colouring (textContent is preserved for copy) --------
+  const MB_TOKEN = /(\/\/[^\n]*)|("(?:\\.|[^"\\])*")|(#\|[^\n]*)|(^[ \t]*#[A-Za-z_][\w.]*(?:\([^)\n]*\))?)|(@[A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)|(\b(?:test|async|fn|let|mut|if|else|while|for|in|match|try|catch|raise|pub|priv|impl|trait|struct|enum|type|typealias|suberror|guard|return|break|continue|true|false|ignore)\b)|(\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?(?:[uUlL])?\b)|(\b[A-Z][A-Za-z0-9_]*\b)/gm;
+  function highlightMoonBit(code) {
+    const raw = code.textContent;
+    if (!raw || code.dataset.highlighted) return;
+    const frag = document.createDocumentFragment();
+    MB_TOKEN.lastIndex = 0;
+    let last = 0;
+    let m;
+    while ((m = MB_TOKEN.exec(raw)) !== null) {
+      if (m.index > last) frag.appendChild(document.createTextNode(raw.slice(last, m.index)));
+      const cls = m[1]
+        ? "tok-com"
+        : m[2]
+          ? "tok-str"
+          : m[3]
+            ? "tok-str"
+            : m[4]
+              ? "tok-attr"
+              : m[5]
+                ? "tok-pkg"
+                : m[6]
+                  ? "tok-kw"
+                  : m[7]
+                    ? "tok-num"
+                    : "tok-type";
+      const span = document.createElement("span");
+      span.className = cls;
+      span.textContent = m[0];
+      frag.appendChild(span);
+      last = m.index + m[0].length;
+    }
+    if (last < raw.length) frag.appendChild(document.createTextNode(raw.slice(last)));
+    code.replaceChildren(frag);
+    code.dataset.highlighted = "1";
+  }
+  document.querySelectorAll('pre[data-lang="mbt"] code').forEach(highlightMoonBit);
+
   // ---- boot ---------------------------------------------------------------
   applyLanguage(lang);
   resolveTheme();

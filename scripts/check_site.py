@@ -127,6 +127,10 @@ def check_pages():
             fail(f"{name}: missing meta description")
         if not parser.has_main:
             fail(f"{name}: missing <main id=\"main\">")
+        if 'class="letterhead-cert"' not in text:
+            fail(f"{name}: missing the letterhead certificate title")
+        if 'class="cert-seal"' not in text:
+            fail(f"{name}: missing the footer verification seal")
         if not parser.has_letterhead or not parser.has_footer:
             fail(f"{name}: missing certificate letterhead or footer")
         if "main" not in parser.ids:
@@ -292,6 +296,15 @@ def check_repo_docs():
     logo = read(LOGO) if LOGO.exists() else ""
     if "<svg" not in logo or "xmlns=" not in logo or "<rect" in logo or "border" in logo:
         fail("logo.svg: expected an original SVG mark without boxed container rectangles")
+    if "quorum" not in logo or "test" not in logo.lower():
+        fail("logo.svg: expected the quorum seal and test-tube mark")
+    for asset in ["guilloche.svg", "site.css", "site.js", "bench.js", "logo.svg"]:
+        if not (DOCS / "assets" / asset).exists():
+            fail(f"missing docs/assets/{asset}")
+    css_text = read(CSS)
+    for token in ["guilloche.svg", "Italianno", "cert-seal", "letterhead-cert", "plate-sign", "tok-kw"]:
+        if token not in css_text and token not in read(SITE_JS):
+            fail(f"site refinement missing {token!r}")
     for wf in [ROOT / ".github/workflows/ci.yml", ROOT / ".github/workflows/docs.yml"]:
         if not wf.exists():
             fail(f"missing workflow {wf.relative_to(ROOT).as_posix()}")

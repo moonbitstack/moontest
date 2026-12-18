@@ -21,6 +21,23 @@ function pretty(raw) {
   }
 }
 
+const JSON_TOKEN = /("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(?=\s*:))|("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|(\btrue\b|\bfalse\b|\bnull\b)/g;
+
+function appendJson(node, text) {
+  JSON_TOKEN.lastIndex = 0;
+  let last = 0;
+  let m;
+  while ((m = JSON_TOKEN.exec(text)) !== null) {
+    if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const span = document.createElement("span");
+    span.className = m[1] ? "j-key" : m[2] ? "j-str" : m[3] ? "j-num" : "j-lit";
+    span.textContent = m[0];
+    node.appendChild(span);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+}
+
 function make(tag, cls, text) {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -150,9 +167,15 @@ function renderArbitrate() {
     verdictCell.append(make("span", "verdict-chip " + cand.verdict, t(words[0], words[1])));
     const rawCell = make("div", "c-raw");
     if (cand.raw) {
-      rawCell.append(make("div", "", pretty(cand.raw)));
+      const rawBlock = make("div", "j-block");
+      appendJson(rawBlock, pretty(cand.raw));
+      rawCell.append(rawBlock);
       if (cand.normalized) {
-        rawCell.append(make("div", "c-norm", t("normalized → ", "归一化 → ") + pretty(cand.normalized)));
+        const normBlock = make("div", "c-norm j-block");
+        const normLabel = make("span", "j-label", t("normalized → ", "归一化 → "));
+        normBlock.append(normLabel);
+        appendJson(normBlock, pretty(cand.normalized));
+        rawCell.append(normBlock);
       }
     } else {
       rawCell.textContent = "—";
@@ -168,7 +191,8 @@ function renderNorm() {
   const out = $("norm-out");
   if (!mode || !payload || !out) return;
   if (!api) {
-    out.textContent = JSON.stringify({ ok: false, error: "engine not loaded" }, null, 2);
+    out.replaceChildren();
+    appendJson(out, JSON.stringify({ ok: false, error: "engine not loaded" }, null, 2));
     return;
   }
   let res;
@@ -182,7 +206,8 @@ function renderNorm() {
     out.textContent = JSON.stringify(res, null, 2);
     return;
   }
-  out.textContent = pretty(res.normalized);
+  out.replaceChildren();
+  appendJson(out, pretty(res.normalized));
 }
 
 function renderShrink() {
