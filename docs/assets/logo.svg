@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="moontest Assay Vessel: a straight-walled cylindrical beaker with softly rounded bottom corners, a brass spout rim, wall graduations, and a vermilion witness bead">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="moontest Assay Vessel: a straight-walled cylindrical beaker with softly rounded bottom corners, a flush brass rim, wall graduations, and a vermilion witness bead">
   <!--
     moontest Assay Vessel - beaker-led mark (80% beaker, 20% test tube).
     Cylindrical straight walls and a flat base carry the beaker; narrower bore,
     taller stance, generously rounded bottom corners and a 6.2 witness bead
-    carry the test tube. Flat inks: steel #2b7fa4, vermilion #c8442e, brass
-    #b78b46. moontest test metrology mark; quorum-dissent accent bead.
+    carry the test tube. The brass rim is one straight horizontal bar flush
+    with the body's outer width (25.8 to 70.2), with no pouring lip or overhang.
+    Flat inks: steel #2b7fa4, vermilion #c8442e, brass #b78b46.
+    moontest test metrology mark; quorum-dissent accent bead.
   -->
   <defs>
     <mask id="vessel-wall-ticks" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
@@ -16,10 +18,8 @@
       </g>
     </mask>
   </defs>
-  <g transform="translate(0.8 2)">
-    <path d="M29.5 24V66.5Q29.5 76 39 76H57Q66.5 76 66.5 66.5V24" fill="none" stroke="#2b7fa4" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" mask="url(#vessel-wall-ticks)"/>
-    <path d="M33.2 47C38.5 52 57.5 52 62.8 47V66.5A5.8 5.8 0 0 1 57 72.3H39A5.8 5.8 0 0 1 33.2 66.5Z" fill="#4f9cbe"/>
-    <circle cx="48" cy="59.8" r="6.2" fill="#c8442e"/>
-    <path d="M19.5 16Q20.5 20 26 20H73" fill="none" stroke="#b78b46" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+  <path d="M29.5 24V66.5Q29.5 76 39 76H57Q66.5 76 66.5 66.5V24" fill="none" stroke="#2b7fa4" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" mask="url(#vessel-wall-ticks)"/>
+  <path d="M33.2 47C38.5 52 57.5 52 62.8 47V66.5A5.8 5.8 0 0 1 57 72.3H39A5.8 5.8 0 0 1 33.2 66.5Z" fill="#4f9cbe"/>
+  <circle cx="48" cy="59.8" r="6.2" fill="#c8442e"/>
+  <path d="M25.8 20H70.2" fill="none" stroke="#b78b46" stroke-width="6.8"/>
 </svg>
