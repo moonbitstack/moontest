@@ -1,44 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="moontest calibrated test-tube verification seal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="moontest Assay Vessel: a straight-walled cylindrical beaker with softly rounded bottom corners, a brass spout rim, wall graduations, and a vermilion witness bead">
+  <!--
+    moontest Assay Vessel - beaker-led mark (80% beaker, 20% test tube).
+    Cylindrical straight walls and a flat base carry the beaker; narrower bore,
+    taller stance, generously rounded bottom corners and a 6.2 witness bead
+    carry the test tube. Flat inks: steel #2b7fa4, vermilion #c8442e, brass
+    #b78b46. moontest test metrology mark; quorum-dissent accent bead.
+  -->
   <defs>
-    <linearGradient id="ring" x1="14" y1="10" x2="84" y2="86" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2c82ad"/>
-      <stop offset=".55" stop-color="#4fa5c4"/>
-      <stop offset="1" stop-color="#d9b269"/>
-    </linearGradient>
-    <linearGradient id="tube" x1="34" y1="20" x2="62" y2="72" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1d668a"/>
-      <stop offset=".58" stop-color="#3e95b8"/>
-      <stop offset="1" stop-color="#c79a4e"/>
-    </linearGradient>
-    <linearGradient id="liquid" x1="42" y1="44" x2="58" y2="70" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#4fa5c4" stop-opacity=".32"/>
-      <stop offset="1" stop-color="#2b7fa8" stop-opacity=".12"/>
-    </linearGradient>
+    <mask id="vessel-wall-ticks" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+      <path d="M0 0H96V96H0Z" fill="#ffffff"/>
+      <g fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round">
+        <path d="M61.6 29.5H73"/>
+        <path d="M61.6 36H73"/>
+        <path d="M61.6 42.5H73"/>
+      </g>
+    </mask>
   </defs>
-  <!-- open quorum ring: three arcs close, the fourth seat is the dissenting vote -->
-  <path d="M 75.2 76.8 C 86.4 66.2 91.4 51.0 86.6 36.6 C 80.8 19.4 62.8 8.9 44.2 10.6 C 25.4 12.3 10.6 27.8 9.6 46.4 C 8.8 60.4 16.2 73.0 27.4 80.6"
-        fill="none" stroke="url(#ring)" stroke-width="4.9" stroke-linecap="round"/>
-  <!-- three quorum ticks -->
-  <g stroke="#3a8fb6" stroke-width="1.8" stroke-linecap="round">
-    <path d="M 48 8.8 V 13.6"/>
-    <path d="M 34.2 12.4 L 36.8 16.6"/>
-    <path d="M 61.8 12.4 L 59.2 16.6"/>
+  <g transform="translate(0.8 2)">
+    <path d="M29.5 24V66.5Q29.5 76 39 76H57Q66.5 76 66.5 66.5V24" fill="none" stroke="#2b7fa4" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" mask="url(#vessel-wall-ticks)"/>
+    <path d="M33.2 47C38.5 52 57.5 52 62.8 47V66.5A5.8 5.8 0 0 1 57 72.3H39A5.8 5.8 0 0 1 33.2 66.5Z" fill="#4f9cbe"/>
+    <circle cx="48" cy="59.8" r="6.2" fill="#c8442e"/>
+    <path d="M19.5 16Q20.5 20 26 20H73" fill="none" stroke="#b78b46" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <!-- calibrated test tube: the T of TEST, tilted on the bench -->
-  <g transform="rotate(-24 48 48) translate(48 48) scale(1.08) translate(-48 -48)">
-    <path d="M 36.8 22.4 H 59.2" fill="none" stroke="url(#tube)" stroke-width="5.6" stroke-linecap="round"/>
-    <path d="M 41.2 25.2 V 58.8 C 41.2 64.7 44.3 68.3 48 68.3 C 51.7 68.3 54.8 64.7 54.8 58.8 V 25.2"
-          fill="url(#liquid)" stroke="url(#tube)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 41.8 45.2 C 44.2 43.2 51.8 43.2 54.2 45.2" fill="none" stroke="#2f7fa4" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-    <g stroke="#b48a45" stroke-width="1.7" stroke-linecap="round">
-      <path d="M 49.6 31.8 H 54.6"/>
-      <path d="M 51.6 37.6 H 54.6"/>
-      <path d="M 49.6 43.4 H 54.6"/>
-    </g>
-    <circle cx="46.4" cy="55.4" r="2.1" fill="none" stroke="#4fa5c4" stroke-width="1.6"/>
-    <circle cx="50.6" cy="61.8" r="1.25" fill="#d9b269"/>
-  </g>
-  <!-- dissenting vote -->
-  <circle cx="86.6" cy="83.2" r="5.4" fill="#c94233"/>
-  <circle cx="86.6" cy="83.2" r="2" fill="#f7f1e3"/>
 </svg>

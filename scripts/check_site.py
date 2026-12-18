@@ -137,10 +137,15 @@ def check_pages():
             fail(f"{name}: missing id=\"main\" for skip link")
         icon_ok = False
         for href in parser.icon_hrefs:
-            if href.startswith("data:image/svg+xml,") and "xmlns=" in href and "'http://www.w3.org/2000/svg'" in href:
+            if (
+                href.startswith("data:image/svg+xml,")
+                and "xmlns=" in href
+                and "'http://www.w3.org/2000/svg'" in href
+                and "Assay%20Vessel" in href
+            ):
                 icon_ok = True
         if not icon_ok:
-            fail(f"{name}: favicon must be a data:image/svg+xml URI with xmlns and single quotes")
+            fail(f"{name}: favicon must embed the Assay Vessel mark as a data:image/svg+xml URI with xmlns and single quotes")
         if "assets/site.css" not in parser.stylesheets:
             fail(f"{name}: missing assets/site.css stylesheet")
         if "assets/site.js" not in parser.scripts:
@@ -297,7 +302,12 @@ def check_repo_docs():
     if "<svg" not in logo or "xmlns=" not in logo or "<rect" in logo or "border" in logo:
         fail("logo.svg: expected an original SVG mark without boxed container rectangles")
     if "quorum" not in logo or "test" not in logo.lower():
-        fail("logo.svg: expected the quorum seal and test-tube mark")
+        fail("logo.svg: expected the witness-bead quorum mark on the test vessel")
+    if "beaker" not in logo.lower() or "assay" not in logo.lower():
+        fail("logo.svg: expected the beaker-led assay vessel mark")
+    template = read(ROOT / "scripts" / "api_page.template.html")
+    if "Assay%20Vessel" not in template:
+        fail("api_page.template.html: favicon must embed the Assay Vessel mark")
     for asset in ["guilloche.svg", "site.css", "site.js", "bench.js", "logo.svg"]:
         if not (DOCS / "assets" / asset).exists():
             fail(f"missing docs/assets/{asset}")
