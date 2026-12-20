@@ -71,3 +71,7 @@ assert_eq(
 ## Targets
 
 `wasm`, `wasm-gc`, `js`, and `native` are all supported; the root package and the `prop`, `diff`, `bare`, and `cmd/test` packages do not link `moonsmt`.
+
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, four-target `moon test --target all`.
