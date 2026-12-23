@@ -75,10 +75,10 @@ PACKAGES = [
     ),
 ]
 
-PUB_BLOCK = re.compile(r"^pub(?:\((?:all|open)\))?\s+(struct|enum|suberror|trait)\s+([A-Za-z_]\w*)")
+PUB_BLOCK = re.compile(r"^(?:pub(?:\((?:all|open)\))?\s+)?(struct|enum|suberror|trait|type)\s+([A-Za-z_]\w*)")
 PUB_FN = re.compile(r"^pub\s+(?:async\s+)?fn(?:\[[^\]]*\])?\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)\(")
 PUB_LET = re.compile(r"^pub\s+let\s+([A-Za-z_]\w*)\b(.*)$")
-PUB_TYPE = re.compile(r"^pub\s+type\s+([A-Za-z_]\w*)\b(.*)$")
+PUB_TYPE = re.compile(r"^(?:pub\s+)?type\s+([A-Za-z_]\w*)\b(.*)$")
 PUB_IMPL = re.compile(r"^pub\s+impl\s+(.+?)\s+for\s+(.+?)\s*$")
 TRAIT_METHOD = re.compile(r"^(?:async\s+)?fn(?:\[[^\]]*\])?\s+([A-Za-z_]\w*)\(")
 

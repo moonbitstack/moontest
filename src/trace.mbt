@@ -21,8 +21,8 @@ pub(all) struct TraceSpan {
 
 ///|
 /// Accumulates trace spans and serialises them as JSON.
-pub struct TraceRecorder {
-  priv spans : Array[TraceSpan]
+struct TraceRecorder {
+  spans : Array[TraceSpan]
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moontest/diff"
 
 import {
@@ -55,9 +55,7 @@ pub(all) struct DeviationEntry {
   resolved : Bool
 }
 
-pub struct DeviationRegistry {
-  // private fields
-}
+type DeviationRegistry
 pub fn DeviationRegistry::entries(Self) -> Array[DeviationEntry]
 pub fn DeviationRegistry::from_toml(StringView) -> Self raise
 pub fn DeviationRegistry::is_known(Self, String) -> Bool
@@ -78,9 +76,7 @@ pub fn DiffRunner::new(CompareTopology, normalizer? : &@moontest.Normalizer, dev
 pub fn DiffRunner::run(Self, Array[&Subject], @json.Json) -> DiffOutcome raise
 pub fn DiffRunner::run_classified(Self, Array[&Subject], @json.Json, classify? : (Error) -> @moonward.ErrorClass) -> (DiffOutcome, Array[SubjectFault]) raise
 
-pub struct Scoreboard {
-  // private fields
-}
+type Scoreboard
 pub fn Scoreboard::check_tx(Self, @json.Json, @json.Json) -> Bool raise
 pub fn Scoreboard::mismatches(Self) -> Array[String]
 pub fn Scoreboard::new(&RefModel) -> Self

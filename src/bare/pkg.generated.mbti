@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moontest/bare"
 
 import {
@@ -16,9 +16,7 @@ pub(all) struct BareCase {
   run : () -> Bool
 }
 
-pub struct RingConsoleSink {
-  // private fields
-}
+type RingConsoleSink
 pub fn RingConsoleSink::new() -> Self
 pub fn RingConsoleSink::snapshot(Self) -> Array[String]
 pub impl @moontest.Reporter for RingConsoleSink

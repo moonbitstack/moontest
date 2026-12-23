@@ -7,8 +7,8 @@ pub(open) trait ConsoleSink: @moontest.Reporter {
 
 ///|
 /// In-memory console sink retaining written lines for inspection.
-pub struct RingConsoleSink {
-  priv lines : Array[String]
+struct RingConsoleSink {
+  lines : Array[String]
 }
 
 ///|

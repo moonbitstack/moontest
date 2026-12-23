@@ -1,17 +1,17 @@
 name = "moonbitstack/moontest"
 
-version = "0.1.3"
+version = "0.2.0"
 
 import {
-  "moonbitstack/moondi@0.1.1",
-  "moonbitstack/moonsmt@0.1.4",
-  "moonbitstack/moonjson@0.5.5",
-  "moonbitstack/moonnum@0.4.3",
-  "moonbitstack/moontoml@0.2.5",
-  "moonbitstack/moonglob@0.1.1",
-  "moonbitstack/moonrand@0.2.3",
-  "moonbitstack/moonast@0.3.3",
-  "moonbitstack/moonward@0.3.6",
+  "moonbitstack/moondi@0.2.0",
+  "moonbitstack/moonsmt@0.1.5",
+  "moonbitstack/moonjson@0.6.0",
+  "moonbitstack/moonnum@0.5.0",
+  "moonbitstack/moontoml@0.3.0",
+  "moonbitstack/moonglob@0.2.0",
+  "moonbitstack/moonrand@0.3.0",
+  "moonbitstack/moonast@0.4.0",
+  "moonbitstack/moonward@0.4.0",
   "moonbitlang/async@0.22.11",
 }
 
@@ -48,7 +48,9 @@ keywords = [
   "wasm-gc",
   "js",
   "native",
-  "moonbit",
+  "proptest",
+  "hypothesis",
+  "pytest",
 ]
 
 description = "Unified MoonBit testing, fixture DI, property shrinking, 4D differential testing, formal proving, and bare-metal harness."

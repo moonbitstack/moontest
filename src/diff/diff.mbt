@@ -112,8 +112,8 @@ pub(all) struct DeviationEntry {
 
 ///|
 /// Ledger of known subject deviations used to waive expected mismatches.
-pub struct DeviationRegistry {
-  priv entries : Array[DeviationEntry]
+struct DeviationRegistry {
+  entries : Array[DeviationEntry]
 }
 
 ///|
@@ -361,10 +361,10 @@ pub fn DiffRunner::run(
 
 ///|
 /// Transaction scoreboard comparing device output against a `RefModel`.
-pub struct Scoreboard {
-  priv ref_model : &RefModel
-  priv mut checked : Int32
-  priv mismatches : Array[String]
+struct Scoreboard {
+  ref_model : &RefModel
+  mut checked : Int32
+  mismatches : Array[String]
 }
 
 ///|

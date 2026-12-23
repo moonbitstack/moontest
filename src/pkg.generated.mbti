@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moontest"
 
 import {
@@ -79,9 +79,7 @@ pub struct CtrfReporter {
 pub fn CtrfReporter::new() -> Self
 pub impl Reporter for CtrfReporter
 
-pub struct FakeClock {
-  // private fields
-}
+type FakeClock
 pub fn FakeClock::advance_ms(Self, Int64) -> Unit
 pub fn FakeClock::new(start_ms? : Int64) -> Self
 pub fn FakeClock::now_ms(Self) -> Int64
@@ -111,9 +109,7 @@ pub struct JunitXmlReporter {
 pub fn JunitXmlReporter::new() -> Self
 pub impl Reporter for JunitXmlReporter
 
-pub struct LeakGuard {
-  // private fields
-}
+type LeakGuard
 pub fn LeakGuard::acquire(Self, String) -> Unit
 pub fn LeakGuard::assert_clean(Self) -> Unit raise TestError
 pub fn LeakGuard::new() -> Self
@@ -139,9 +135,7 @@ pub(all) enum Mark {
   Tag(String)
 }
 
-pub struct Matcher[T] {
-  // private fields
-}
+type Matcher[T]
 pub fn[T] Matcher::and_(Self[T], Self[T]) -> Self[T]
 pub fn[T] Matcher::matches(Self[T], T) -> Bool
 pub fn[T] Matcher::not_(Self[T]) -> Self[T]
@@ -164,18 +158,14 @@ pub(all) struct Score {
   reason : String?
 }
 
-pub struct Spy[Call, Ret] {
-  // private fields
-}
+type Spy[Call, Ret]
 pub fn[Call, Ret] Spy::call_count(Self[Call, Ret]) -> Int32
 pub fn[Call, Ret] Spy::calls(Self[Call, Ret]) -> Array[Call]
 pub fn[Call, Ret] Spy::invoke(Self[Call, Ret], Call) -> Ret
 pub fn[Call, Ret] Spy::new((Call) -> Ret) -> Self[Call, Ret]
 pub fn[Call, Ret] Spy::reset(Self[Call, Ret]) -> Unit
 
-pub struct StreamProbe[T] {
-  // private fields
-}
+type StreamProbe[T]
 pub fn[T] StreamProbe::await_item(Self[T]) -> T raise TestError
 pub fn[T] StreamProbe::complete(Self[T]) -> Unit
 pub fn[T] StreamProbe::expect_complete(Self[T]) -> Unit raise TestError
@@ -227,9 +217,7 @@ pub fn TestSpec::with_tag(Self, String) -> Self
 pub fn TestSpec::with_timeout(Self, Int32) -> Self
 pub fn TestSpec::xfail(Self, String) -> Self
 
-pub struct TraceRecorder {
-  // private fields
-}
+type TraceRecorder
 pub fn TraceRecorder::new() -> Self
 pub fn TraceRecorder::record(Self, String, Array[String], Int64, Int64, Bool, String) -> Unit
 pub fn TraceRecorder::spans(Self) -> Array[TraceSpan]

@@ -231,9 +231,9 @@ pub async fn continually(
 
 ///|
 /// Composable predicate with a human-readable description for assertion failures.
-pub struct Matcher[T] {
-  priv pred : (T) -> Bool
-  priv desc : String
+struct Matcher[T] {
+  pred : (T) -> Bool
+  desc : String
 }
 
 ///|

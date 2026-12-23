@@ -1,7 +1,7 @@
 ///|
 /// Manually advanced clock for deterministic timeout and polling tests.
-pub struct FakeClock {
-  priv mut now : Int64
+struct FakeClock {
+  mut now : Int64
 }
 
 ///|
@@ -26,10 +26,10 @@ pub fn FakeClock::advance_ms(self : FakeClock, delta_ms : Int64) -> Unit {
 
 ///|
 /// Collects pushed items and completion state for stream assertions.
-pub struct StreamProbe[T] {
-  priv items_buf : Array[T]
-  priv mut cursor : Int32
-  priv mut completed : Bool
+struct StreamProbe[T] {
+  items_buf : Array[T]
+  mut cursor : Int32
+  mut completed : Bool
 }
 
 ///|
@@ -79,9 +79,9 @@ pub fn[T] StreamProbe::expect_complete(
 
 ///|
 /// Records calls and delegates each to a handler for contract testing.
-pub struct Spy[Call, Ret] {
-  priv recorded : Array[Call]
-  priv handler : (Call) -> Ret
+struct Spy[Call, Ret] {
+  recorded : Array[Call]
+  handler : (Call) -> Ret
 }
 
 ///|
@@ -117,8 +117,8 @@ pub fn[Call, Ret] Spy::reset(self : Spy[Call, Ret]) -> Unit {
 
 ///|
 /// Tracks named resource handles and reports anything left open.
-pub struct LeakGuard {
-  priv open_handles : Map[String, Int32]
+struct LeakGuard {
+  open_handles : Map[String, Int32]
 }
 
 ///|

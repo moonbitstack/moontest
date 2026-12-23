@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moontest/prop"
 
 import {
@@ -24,9 +24,7 @@ pub fn[S : StateMachineSpec] run_state_machine(() -> S, Int32, steps_per_run? : 
 // Errors
 
 // Types and methods
-pub struct ChoiceStream {
-  // private fields
-}
+type ChoiceStream
 pub fn ChoiceStream::draw_range(Self, Int32, Int32) -> Int32
 pub fn ChoiceStream::from_seed(UInt64) -> Self
 pub fn ChoiceStream::recorded(Self) -> Array[Int32]
@@ -49,9 +47,7 @@ pub(all) struct PropReport[T] {
   best_target : Double?
 }
 
-pub struct SimClock {
-  // private fields
-}
+type SimClock
 pub fn SimClock::advance(Self, Int64) -> Unit
 pub fn SimClock::new() -> Self
 pub fn SimClock::now(Self) -> Int64

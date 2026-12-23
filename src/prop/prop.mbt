@@ -1,10 +1,10 @@
 ///|
 /// Deterministic choice stream seeded for reproducible generation and replay.
-pub struct ChoiceStream {
-  priv rng : @chacha.ChaCha12
-  priv choices : Array[Int32]
-  priv mut cursor : Int32
-  priv replay : Array[Int32]?
+struct ChoiceStream {
+  rng : @chacha.ChaCha12
+  choices : Array[Int32]
+  mut cursor : Int32
+  replay : Array[Int32]?
 }
 
 ///|
@@ -281,10 +281,10 @@ pub fn for_each_fault_point(
 
 ///|
 /// Deterministic virtual clock for concurrent simulation and DST tests.
-pub struct SimClock {
-  priv mut tick : Int64
-  priv mut pending_tasks : Int32
-  priv seen_sometimes : Map[String, Bool]
+struct SimClock {
+  mut tick : Int64
+  mut pending_tasks : Int32
+  seen_sometimes : Map[String, Bool]
 }
 
 ///|
