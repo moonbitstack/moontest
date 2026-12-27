@@ -11,9 +11,35 @@ import {
 // Values
 pub fn classify_subject_error(Error) -> @moonward.ErrorClass
 
+pub fn merge_dual_coverage(Double, Double, min_functional? : Double, min_line? : Double) -> DualCoverageReport
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AgentMode {
+  Active
+  Passive
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum BinKind {
+  Value(Int32)
+  Range(lo~ : Int32, hi~ : Int32)
+  Transition(from~ : Int32, to~ : Int32)
+  Ignore(Int32)
+  Illegal(Int32)
+}
+
+pub struct Bundle {
+  name : String
+  // private fields
+}
+pub fn Bundle::get(Self, String) -> @json.Json?
+pub fn Bundle::new(String) -> Self
+pub fn Bundle::set(Self, String, @json.Json) -> Unit
+pub fn Bundle::snapshot(Self) -> @json.Json
+
 pub struct Cassette {
   name : String
   mode : CassetteMode
@@ -48,6 +74,25 @@ pub fn CovGroup::hit_ratio(Self, Array[String]) -> Double
 pub fn CovGroup::new(String) -> Self
 pub fn CovGroup::sample(Self, String) -> Unit
 
+pub struct CoverPoint {
+  name : String
+  // private fields
+}
+pub fn CoverPoint::coverage_ratio(Self) -> Double
+pub fn CoverPoint::illegal_hits(Self) -> Array[String]
+pub fn CoverPoint::new(String, Array[(String, BinKind)]) -> Self
+pub fn CoverPoint::sample(Self, Int32) -> Array[String]
+pub fn CoverPoint::uncovered_bins(Self) -> Array[String]
+
+pub struct Cross {
+  name : String
+  // private fields
+}
+pub fn Cross::coverage_ratio(Self) -> Double
+pub fn Cross::new(String, Array[String], Array[String]) -> Self
+pub fn Cross::sample(Self, String, String) -> Unit
+pub fn Cross::uncovered_pairs(Self) -> Array[String]
+
 pub(all) struct DeviationEntry {
   id : String
   subject : String
@@ -59,6 +104,8 @@ type DeviationRegistry
 pub fn DeviationRegistry::entries(Self) -> Array[DeviationEntry]
 pub fn DeviationRegistry::from_toml(StringView) -> Self raise
 pub fn DeviationRegistry::is_known(Self, String) -> Bool
+pub fn DeviationRegistry::is_known_for(Self, String, String) -> Bool
+pub fn DeviationRegistry::unexpected_passes(Self, Array[String]) -> Array[String]
 
 pub(all) struct DiffOutcome {
   passed : Bool
@@ -76,10 +123,33 @@ pub fn DiffRunner::new(CompareTopology, normalizer? : &@moontest.Normalizer, dev
 pub fn DiffRunner::run(Self, Array[&Subject], @json.Json) -> DiffOutcome raise
 pub fn DiffRunner::run_classified(Self, Array[&Subject], @json.Json, classify? : (Error) -> @moonward.ErrorClass) -> (DiffOutcome, Array[SubjectFault]) raise
 
+#derive(Eq, @debug.Debug)
+pub(all) struct DualCoverageReport {
+  functional_ratio : Double
+  line_ratio : Double
+  combined_ok : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Phase {
+  Build
+  Connect
+  Run
+  Check
+  Report
+}
+
+type PhaseExecutor
+pub fn PhaseExecutor::new() -> Self
+pub fn PhaseExecutor::register(Self, Phase, Int32, String, () -> Unit raise) -> Unit
+pub fn PhaseExecutor::run_phase(Self, Phase) -> Array[String] raise
+
 type Scoreboard
 pub fn Scoreboard::check_tx(Self, @json.Json, @json.Json) -> Bool raise
+pub fn Scoreboard::expect_tagged(Self, String, @json.Json) -> Unit raise
 pub fn Scoreboard::mismatches(Self) -> Array[String]
 pub fn Scoreboard::new(&RefModel) -> Self
+pub fn Scoreboard::observe_tagged(Self, String, @json.Json) -> Bool
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SubjectFault {
@@ -87,6 +157,17 @@ pub(all) struct SubjectFault {
   kind : @moonward.ErrorClass
   detail : String
 }
+
+pub struct UvmAgent {
+  name : String
+  mode : AgentMode
+  driver : &UvmDriver?
+  monitor : &UvmMonitor
+}
+pub fn UvmAgent::active(String, &UvmDriver, &UvmMonitor) -> Self
+pub fn UvmAgent::drive(Self, @json.Json) -> Bool raise
+pub fn UvmAgent::observe(Self) -> @json.Json? raise
+pub fn UvmAgent::passive(String, &UvmMonitor) -> Self
 
 // Type aliases
 
@@ -102,4 +183,12 @@ pub(open) trait Subject {
   fn reset(Self) -> Unit = _
   fn invoke(Self, @json.Json) -> @json.Json raise = _
   fn invoke_async(Self, @json.Json) -> @json.Json raise = _
+}
+
+pub(open) trait UvmDriver {
+  fn drive(Self, @json.Json) -> Unit raise
+}
+
+pub(open) trait UvmMonitor {
+  fn sample(Self) -> @json.Json? raise
 }

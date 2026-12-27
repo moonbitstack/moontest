@@ -1,5 +1,5 @@
 ///|
-/// Deterministic choice stream seeded for reproducible generation and replay.
+/// Deterministic Conjecture-style choice tree stream for generation, replay, and shrinking.
 struct ChoiceStream {
   rng : @chacha.ChaCha12
   choices : Array[Int32]
@@ -14,15 +14,24 @@ pub fn ChoiceStream::from_seed(seed : UInt64) -> ChoiceStream {
   for i = 0; i < 8; i = i + 1 {
     b[i] = ((seed >> (i * 8)) & 0xFFUL).to_byte()
   }
-  let rng = @chacha.ChaCha12::from_seed(Bytes::from_array(b))
-  { rng, choices: [], cursor: 0, replay: None, }
+  {
+    rng: @chacha.ChaCha12::from_seed(Bytes::from_array(b)),
+    choices: [],
+    cursor: 0,
+    replay: None,
+  }
 }
 
 ///|
-fn ChoiceStream::from_replay(seq : Array[Int32]) -> ChoiceStream {
+/// Create a replay stream over a recorded choice buffer.
+pub fn ChoiceStream::from_replay(seq : Array[Int32]) -> ChoiceStream {
   let b = FixedArray::make(32, b'\x00')
-  let rng = @chacha.ChaCha12::from_seed(Bytes::from_array(b))
-  { rng, choices: [], cursor: 0, replay: Some(seq), }
+  {
+    rng: @chacha.ChaCha12::from_seed(Bytes::from_array(b)),
+    choices: [],
+    cursor: 0,
+    replay: Some(seq),
+  }
 }
 
 ///|
@@ -101,6 +110,107 @@ pub fn[T] Gen::array(elem : Gen[T], max_len~ : Int32 = 16) -> Gen[Array[T]] {
 }
 
 ///|
+/// Transform generated values with a pure function.
+pub fn[A, B] Gen::map(self : Gen[A], f : (A) -> B) -> Gen[B] {
+  { draw: cs => f((self.draw)(cs)), }
+}
+
+///|
+/// Monadic bind chaining dependent generators over the same choice stream.
+pub fn[A, B] Gen::bind(self : Gen[A], f : (A) -> Gen[B]) -> Gen[B] {
+  { draw: cs => (f((self.draw)(cs)).draw)(cs), }
+}
+
+///|
+/// Filter generated samples using a predicate, retrying up to `max_tries`.
+pub fn[T] Gen::filter(
+  self : Gen[T],
+  pred : (T) -> Bool,
+  max_tries~ : Int32 = 64,
+) -> Gen[T] {
+  {
+    draw: cs => {
+      let mut last = (self.draw)(cs)
+      for _i = 0; _i < max_tries; _i = _i + 1 {
+        if pred(last) {
+          return last
+        }
+        last = (self.draw)(cs)
+      }
+      last
+    },
+  }
+}
+
+///|
+/// Choose uniformly among non-empty candidate generators.
+pub fn[T] Gen::one_of(gens : Array[Gen[T]]) -> Gen[T] {
+  {
+    draw: cs => {
+      let idx = cs.draw_range(0, gens.length() - 1)
+      (gens[idx].draw)(cs)
+    },
+  }
+}
+
+///|
+/// Choose among weighted `(weight, gen)` generators.
+pub fn[T] Gen::frequency(items : Array[(Int32, Gen[T])]) -> Gen[T] {
+  {
+    draw: cs => {
+      let mut total = 0
+      for pair in items {
+        if pair.0 > 0 {
+          total = total + pair.0
+        }
+      }
+      let target = cs.draw_range(0, if total > 0 { total - 1 } else { 0 })
+      let mut acc = 0
+      for pair in items {
+        if pair.0 > 0 {
+          acc = acc + pair.0
+          if target < acc {
+            return (pair.1.draw)(cs)
+          }
+        }
+      }
+      (items[0].1.draw)(cs)
+    },
+  }
+}
+
+///|
+/// Generate ASCII strings of length up to `max_len`.
+pub fn Gen::string(max_len~ : Int32 = 16) -> Gen[String] {
+  {
+    draw: cs => {
+      let n = cs.draw_range(0, max_len)
+      let sb = StringBuilder()
+      for _i = 0; _i < n; _i = _i + 1 {
+        let code = cs.draw_range(32, 126)
+        sb.write_char(code.unsafe_to_char())
+      }
+      sb.to_string()
+    },
+  }
+}
+
+///|
+/// Generate byte buffers of length up to `max_len`.
+pub fn Gen::bytes(max_len~ : Int32 = 16) -> Gen[Bytes] {
+  {
+    draw: cs => {
+      let n = cs.draw_range(0, max_len)
+      let arr : Array[Byte] = []
+      for _i = 0; _i < n; _i = _i + 1 {
+        arr.push(cs.draw_range(0, 255).to_byte())
+      }
+      Bytes::from_array(arr)
+    },
+  }
+}
+
+///|
 /// Bridge `quickcheck` arbitrary instances into a generator.
 pub fn[T : @quickcheck.Arbitrary] Gen::from_arbitrary(
   size~ : Int32 = 32,
@@ -126,16 +236,107 @@ pub(all) struct PropReport[T] {
 }
 
 ///|
-/// Conjecture choice-stream property runner with integrated shrinking.
+/// Conjecture-style integrated shrinking: chunk delete, zeroing, swap, redistribute, bisect.
+fn[T] shrink_choices(
+  gen : Gen[T],
+  prop : (T) -> Bool raise,
+  init_seq : Array[Int32],
+  init_val : T,
+  max_steps : Int32,
+) -> (Array[Int32], T) {
+  let mut best_seq = init_seq
+  let mut best_val = init_val
+  let mut steps = 0
+  let try_cand = (cand : Array[Int32]) => {
+    if steps >= max_steps {
+      return false
+    }
+    steps = steps + 1
+    let rcs = ChoiceStream::from_replay(cand)
+    let val = (gen.draw)(rcs)
+    let rec = rcs.recorded()
+    if !is_shortlex_smaller(rec, best_seq) {
+      return false
+    }
+    let ok = prop(val) catch { _ => false }
+    if !ok {
+      best_seq = rec
+      best_val = val
+      true
+    } else {
+      false
+    }
+  }
+  let mut improved = true
+  while improved && steps < max_steps {
+    improved = false
+    // 1. Delete contiguous chunks (powers of 2 down to 1).
+    let mut width = best_seq.length() / 2
+    while width >= 1 && !improved && steps < max_steps {
+      let mut i = 0
+      while i + width <= best_seq.length() && steps < max_steps {
+        if try_cand(delete_chunk(best_seq, i, width)) {
+          improved = true
+          break
+        }
+        i = i + 1
+      }
+      width = width / 2
+    }
+    if improved {
+      continue
+    }
+    // 2. Binary-search individual choices toward 0.
+    for idx = 0; idx < best_seq.length() && steps < max_steps; idx = idx + 1 {
+      if best_seq[idx] > 0 {
+        let mut lo = 0
+        let mut hi = best_seq[idx]
+        while lo < hi && steps < max_steps {
+          let mid = lo + (hi - lo) / 2
+          let cand = best_seq.copy()
+          cand[idx] = mid
+          if try_cand(cand) {
+            hi = mid
+            improved = true
+          } else {
+            lo = mid + 1
+          }
+        }
+        if improved {
+          break
+        }
+      }
+    }
+    if improved {
+      continue
+    }
+    // 3. Swap adjacent inversions (a > b -> b, a) or redistribute (a, b -> a-d, b+d).
+    for idx = 0; idx + 1 < best_seq.length() && steps < max_steps; idx = idx + 1 {
+      if best_seq[idx] > best_seq[idx + 1] {
+        let cand = best_seq.copy()
+        let tmp = cand[idx]
+        cand[idx] = cand[idx + 1]
+        cand[idx + 1] = tmp
+        if try_cand(cand) {
+          improved = true
+          break
+        }
+      }
+    }
+  }
+  (best_seq, best_val)
+}
 
 ///|
-/// Run a property over generated samples and shrink the first falsifying choice stream.
+/// Run a property over generated samples and shrink the first falsifying choice tree.
 pub fn[T : @debug.Debug] check_prop(
   gen : Gen[T],
   prop : (T) -> Bool raise,
   runs~ : Int32 = 100,
   seed~ : UInt64 = 0x5EED_2026UL,
+  max_shrink_steps~ : Int32 = 200,
   target? : (T) -> Double,
+  corpus? : SeedCorpus,
 ) -> PropReport[T] {
   let mut best_t : Double? = None
   for i = 0; i < runs; i = i + 1 {
@@ -150,37 +351,15 @@ pub fn[T : @debug.Debug] check_prop(
     }
     let ok = prop(sample) catch { _ => false }
     if !ok {
-      let mut best_seq = cs.recorded()
-      let mut best_val = sample
-      // Choice-stream integrated shrinking: binary search toward 0.
-      let mut improved = true
-      while improved {
-        improved = false
-        for idx = 0; idx < best_seq.length(); idx = idx + 1 {
-          if best_seq[idx] > 0 {
-            let mut lo = 0
-            let mut hi = best_seq[idx]
-            while lo < hi {
-              let mid = lo + (hi - lo) / 2
-              let cand_seq = best_seq.copy()
-              cand_seq[idx] = mid
-              let rcs = ChoiceStream::from_replay(cand_seq)
-              let cand_val = (gen.draw)(rcs)
-              let cok = prop(cand_val) catch { _ => false }
-              if !cok {
-                best_seq = rcs.recorded()
-                best_val = cand_val
-                hi = mid
-                improved = true
-              } else {
-                lo = mid + 1
-              }
-            }
-            if improved {
-              break
-            }
-          }
-        }
+      let (best_seq, best_val) = shrink_choices(
+        gen,
+        prop,
+        cs.recorded(),
+        sample,
+        max_shrink_steps,
+      )
+      if corpus is Some(c) {
+        c.save("run-\{i + 1}", best_seq)
       }
       return {
         passed: false,
@@ -202,139 +381,4 @@ pub fn[T : @debug.Debug] check_prop(
     failure_msg: None,
     best_target: best_t,
   }
-}
-
-///|
-/// Check commutativity of a binary operation on one sample.
-pub fn[T : Eq] law_commutative(op : (T, T) -> T, a : T, b : T) -> Bool {
-  op(a, b) == op(b, a)
-}
-
-///|
-/// Check associativity of a binary operation on one sample.
-pub fn[T : Eq] law_associative(op : (T, T) -> T, a : T, b : T, c : T) -> Bool {
-  op(op(a, b), c) == op(a, op(b, c))
-}
-
-///|
-/// Check idempotence of a unary function on one sample.
-pub fn[T : Eq] law_idempotent(f : (T) -> T, a : T) -> Bool {
-  f(f(a)) == f(a)
-}
-
-///|
-/// Check that decoding an encoded value recovers the original value.
-pub fn[A : Eq, B] law_roundtrip(enc : (A) -> B, dec : (B) -> A, a : A) -> Bool {
-  dec(enc(a)) == a
-}
-
-///|
-/// Step-and-invariant contract for stateful model checking.
-pub(open) trait StateMachineSpec {
-  /// Apply one generated operation to the model state.
-  fn step(Self, Int32) -> Unit raise
-  /// Return whether the model state currently satisfies its invariant.
-  fn invariant(Self) -> Bool
-}
-
-///|
-/// Run random operation sequences against a state machine and check invariants.
-pub fn[S : StateMachineSpec] run_state_machine(
-  init : () -> S,
-  num_ops : Int32,
-  steps_per_run~ : Int32 = 24,
-  runs~ : Int32 = 30,
-  seed~ : UInt64 = 12345UL,
-) -> Bool {
-  let gen = Gen::array(Gen::int_range(0, num_ops - 1), max_len=steps_per_run)
-  let rep = check_prop(
-    gen,
-    ops => {
-      let st = init()
-      for op in ops {
-        st.step(op)
-        if !st.invariant() {
-          return false
-        }
-      }
-      true
-    },
-    runs~,
-    seed~,
-  )
-  rep.passed
-}
-
-///|
-/// Sweep fault points from 0 to `total_points - 1`, returning the first failure index.
-pub fn for_each_fault_point(
-  total_points : Int32,
-  body : (Int32) -> Bool raise,
-) -> Int32? raise {
-  for fp = 0; fp < total_points; fp = fp + 1 {
-    if !body(fp) {
-      return Some(fp)
-    }
-  }
-  None
-}
-
-///|
-/// Deterministic virtual clock for concurrent simulation and DST tests.
-struct SimClock {
-  mut tick : Int64
-  mut pending_tasks : Int32
-  seen_sometimes : Map[String, Bool]
-}
-
-///|
-/// Create a clock at tick 0 with no pending tasks.
-pub fn SimClock::new() -> SimClock {
-  { tick: 0L, pending_tasks: 0, seen_sometimes: Map([]), }
-}
-
-///|
-/// Advance virtual time by `ticks` when positive.
-pub fn SimClock::advance(self : SimClock, ticks : Int64) -> Unit {
-  if ticks > 0L {
-    self.tick = self.tick + ticks
-  }
-}
-
-///|
-/// Read the current tick.
-pub fn SimClock::now(self : SimClock) -> Int64 {
-  self.tick
-}
-
-///|
-/// Set the number of pending simulated tasks.
-pub fn SimClock::set_pending(self : SimClock, count : Int32) -> Unit {
-  self.pending_tasks = count
-}
-
-///|
-/// Drain pending tasks tick by tick until idle or the step budget expires.
-pub fn SimClock::wait_idle(self : SimClock, max_steps~ : Int32 = 64) -> Bool {
-  let mut steps = 0
-  while self.pending_tasks > 0 && steps < max_steps {
-    self.tick = self.tick + 1L
-    self.pending_tasks = self.pending_tasks - 1
-    steps = steps + 1
-  }
-  self.pending_tasks == 0
-}
-
-///|
-/// Record that `tag` was observed when `cond` holds.
-pub fn SimClock::sometimes(self : SimClock, tag : String, cond : Bool) -> Unit {
-  if cond {
-    self.seen_sometimes[tag] = true
-  }
-}
-
-///|
-/// Return whether `tag` was ever observed by `sometimes`.
-pub fn SimClock::was_reached(self : SimClock, tag : String) -> Bool {
-  self.seen_sometimes.get(tag).unwrap_or(false)
 }

@@ -262,3 +262,125 @@ pub fn[T] Matcher::and_(self : Matcher[T], other : Matcher[T]) -> Matcher[T] {
 pub fn[T] Matcher::not_(self : Matcher[T]) -> Matcher[T] {
   { pred: v => !(self.pred)(v), desc: "not(\{self.desc})", }
 }
+
+///|
+/// Register a custom named matcher for `expect_extend`.
+pub fn[T] expect_extend(
+  registry : Map[String, Matcher[T]],
+  name : String,
+  m : Matcher[T],
+) -> Unit {
+  registry[name] = m
+}
+
+///|
+/// Assert that an array contains `item`.
+pub fn[T : Eq + @debug.Debug] Assertion::to_contain(
+  self : Assertion[Array[T]],
+  item : T,
+  clue~ : String = "",
+) -> Unit raise TestError {
+  if !self.actual.contains(item) {
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise_assertion(
+      self.fatal,
+      "expected array to contain \{@debug.to_string(item)}\{extra}",
+      self.loc,
+    )
+  }
+}
+
+///|
+/// Assert that an array has exact length `expected`.
+pub fn[T] Assertion::to_have_length(
+  self : Assertion[Array[T]],
+  expected : Int32,
+  clue~ : String = "",
+) -> Unit raise TestError {
+  let len = self.actual.length()
+  if len != expected {
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise_assertion(
+      self.fatal,
+      "expected length \{expected}, got \{len}\{extra}",
+      self.loc,
+    )
+  }
+}
+
+///|
+/// Assert that a floating-point value is approximately equal to `expected`.
+pub fn Assertion::to_approx_eq(
+  self : Assertion[Double],
+  expected : Double,
+  abs_tol~ : Double = 1.0e-9,
+  rel_tol~ : Double = 1.0e-9,
+  clue~ : String = "",
+) -> Unit raise TestError {
+  let diff = (self.actual - expected).abs()
+  let scale = if self.actual.abs() > expected.abs() {
+    self.actual.abs()
+  } else {
+    expected.abs()
+  }
+  if diff > abs_tol && diff > rel_tol * scale {
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise_assertion(
+      self.fatal,
+      "expected \{expected} ± \{abs_tol}, got \{self.actual} (diff=\{diff})\{extra}",
+      self.loc,
+    )
+  }
+}
+
+///|
+/// Assert that a string matches the regular expression `pattern`.
+pub fn Assertion::to_match_regex(
+  self : Assertion[String],
+  pattern : String,
+  clue~ : String = "",
+) -> Unit raise TestError {
+  if !match_regex(pattern, self.actual) {
+    let extra = if clue == "" { "" } else { " (\{clue})" }
+    raise_assertion(
+      self.fatal,
+      "expected '\{self.actual}' to match /\{pattern}/\{extra}",
+      self.loc,
+    )
+  }
+}
+
+///|
+/// Assert that a throwing thunk raises an error classified as `expected`.
+#callsite(autofill(loc))
+pub fn[T] to_raise_class(
+  body : () -> T raise,
+  expected : @moonward.ErrorClass,
+  classify~ : (Error) -> @moonward.ErrorClass = err => {
+    match err {
+      AssertionFailed(_) | PreconditionFailed(_) => @moonward.Refused
+      TimeoutExceeded(_) => @moonward.Exceeded
+      _ => @moonward.Broken
+    }
+  },
+  loc~ : SourceLoc,
+) -> Unit raise TestError {
+  try {
+    let _ = body()
+  } catch {
+    err => {
+      let actual = classify(err)
+      if actual != expected {
+        raise AssertionFailed(
+          msg="expected error class \{expected}, got \{actual} (\{err})",
+          loc=loc.to_string(),
+        )
+      }
+      return
+    }
+  }
+  raise AssertionFailed(
+    msg="expected error class \{expected}, but call succeeded",
+    loc=loc.to_string(),
+  )
+}

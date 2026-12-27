@@ -140,25 +140,39 @@
 <a href="#pkg-moontest">moontest</a>
 <div class="api-nav-items">
 <a class="sub" href="#moontest-chain-normalizers">chain_normalizers</a>
+<a class="sub" href="#moontest-classify-flaky">classify_flaky</a>
 <a class="sub" href="#moontest-continually">continually</a>
 <a class="sub" href="#moontest-dd128-tol">dd128_tol</a>
 <a class="sub" href="#moontest-exact-fraction-eq">exact_fraction_eq</a>
 <a class="sub" href="#moontest-expect">expect</a>
 <a class="sub" href="#moontest-expect-all">expect_all</a>
+<a class="sub" href="#moontest-expect-debug-snapshot">expect_debug_snapshot</a>
 <a class="sub" href="#moontest-expect-eq">expect_eq</a>
+<a class="sub" href="#moontest-expect-extend">expect_extend</a>
+<a class="sub" href="#moontest-expect-inline-snapshot">expect_inline_snapshot</a>
+<a class="sub" href="#moontest-expect-json-snapshot">expect_json_snapshot</a>
 <a class="sub" href="#moontest-expect-poll">expect_poll</a>
+<a class="sub" href="#moontest-expect-snapshot">expect_snapshot</a>
 <a class="sub" href="#moontest-fixture">fixture</a>
 <a class="sub" href="#moontest-float-tol">float_tol</a>
+<a class="sub" href="#moontest-match-regex">match_regex</a>
 <a class="sub" href="#moontest-matcher">matcher</a>
+<a class="sub" href="#moontest-patience-diff">patience_diff</a>
 <a class="sub" href="#moontest-require">require</a>
 <a class="sub" href="#moontest-scrub-dynamic">scrub_dynamic</a>
+<a class="sub" href="#moontest-shard-lpt">shard_lpt</a>
 <a class="sub" href="#moontest-test-spec">test_spec</a>
+<a class="sub" href="#moontest-to-raise-class">to_raise_class</a>
 <a class="sub" href="#moontest-unordered-bag">unordered_bag</a>
 <a class="sub" href="#moontest-assertion">Assertion</a>
+<a class="sub" href="#moontest-assertion-to-approx-eq">Assertion::to_approx_eq</a>
 <a class="sub" href="#moontest-assertion-to-be-false">Assertion::to_be_false</a>
 <a class="sub" href="#moontest-assertion-to-be-true">Assertion::to_be_true</a>
+<a class="sub" href="#moontest-assertion-to-contain">Assertion::to_contain</a>
 <a class="sub" href="#moontest-assertion-to-eq">Assertion::to_eq</a>
+<a class="sub" href="#moontest-assertion-to-have-length">Assertion::to_have_length</a>
 <a class="sub" href="#moontest-assertion-to-match">Assertion::to_match</a>
+<a class="sub" href="#moontest-assertion-to-match-regex">Assertion::to_match_regex</a>
 <a class="sub" href="#moontest-assertion-to-ne">Assertion::to_ne</a>
 <a class="sub" href="#moontest-assertion-to-satisfy">Assertion::to_satisfy</a>
 <a class="sub" href="#moontest-casereport">CaseReport</a>
@@ -166,18 +180,28 @@
 <a class="sub" href="#moontest-ctrfreporter-new">CtrfReporter::new</a>
 <a class="sub" href="#moontest-fixture">Fixture</a>
 <a class="sub" href="#moontest-fixturescope">FixtureScope</a>
+<a class="sub" href="#moontest-flakystatus">FlakyStatus</a>
 <a class="sub" href="#moontest-jsonldiagreporter">JsonlDiagReporter</a>
 <a class="sub" href="#moontest-jsonldiagreporter-new">JsonlDiagReporter::new</a>
 <a class="sub" href="#moontest-junitxmlreporter">JunitXmlReporter</a>
 <a class="sub" href="#moontest-junitxmlreporter-new">JunitXmlReporter::new</a>
+<a class="sub" href="#moontest-lptshardplan">LptShardPlan</a>
+<a class="sub" href="#moontest-lptshardplan-spread">LptShardPlan::spread</a>
 <a class="sub" href="#moontest-ltpevent">LtpEvent</a>
 <a class="sub" href="#moontest-mark">Mark</a>
 <a class="sub" href="#moontest-rubric">Rubric</a>
 <a class="sub" href="#moontest-sarifreporter">SarifReporter</a>
 <a class="sub" href="#moontest-sarifreporter-new">SarifReporter::new</a>
 <a class="sub" href="#moontest-score">Score</a>
+<a class="sub" href="#moontest-snapshotmode">SnapshotMode</a>
+<a class="sub" href="#moontest-snapshotoutcome">SnapshotOutcome</a>
 <a class="sub" href="#moontest-tap14reporter">Tap14Reporter</a>
 <a class="sub" href="#moontest-tap14reporter-new">Tap14Reporter::new</a>
+<a class="sub" href="#moontest-testconfig">TestConfig</a>
+<a class="sub" href="#moontest-testconfig-new">TestConfig::new</a>
+<a class="sub" href="#moontest-testconfig-preset">TestConfig::preset</a>
+<a class="sub" href="#moontest-testconfig-resolve">TestConfig::resolve</a>
+<a class="sub" href="#moontest-testconfig-resolve-with-provenance">TestConfig::resolve_with_provenance</a>
 <a class="sub" href="#moontest-testctx">TestCtx</a>
 <a class="sub" href="#moontest-testctx-add-step-hook">TestCtx::add_step_hook</a>
 <a class="sub" href="#moontest-testctx-at">TestCtx::at</a>
@@ -213,6 +237,10 @@
 <a class="sub" href="#moontest-normalizer-normalize-text">Normalizer::normalize_text</a>
 <a class="sub" href="#moontest-reporter">Reporter</a>
 <a class="sub" href="#moontest-reporter-format-report">Reporter::format_report</a>
+<a class="sub" href="#moontest-snapshotstore">SnapshotStore</a>
+<a class="sub" href="#moontest-snapshotstore-read-snapshot">SnapshotStore::read_snapshot</a>
+<a class="sub" href="#moontest-snapshotstore-write-pending">SnapshotStore::write_pending</a>
+<a class="sub" href="#moontest-snapshotstore-write-snapshot">SnapshotStore::write_snapshot</a>
 <a class="sub" href="#moontest-stephook">StepHook</a>
 <a class="sub" href="#moontest-stephook-on-step-fail">StepHook::on_step_fail</a>
 <a class="sub" href="#moontest-stephook-on-step-ris">StepHook::on_step_ris</a>
@@ -222,20 +250,52 @@
 <div class="api-nav-group">
 <a href="#pkg-moontest-prop">moontest/prop</a>
 <div class="api-nav-items">
+<a class="sub" href="#moontest-prop-check-linearizable">check_linearizable</a>
 <a class="sub" href="#moontest-prop-check-prop">check_prop</a>
 <a class="sub" href="#moontest-prop-for-each-fault-point">for_each_fault_point</a>
+<a class="sub" href="#moontest-prop-is-shortlex-smaller">is_shortlex_smaller</a>
 <a class="sub" href="#moontest-prop-law-associative">law_associative</a>
 <a class="sub" href="#moontest-prop-law-commutative">law_commutative</a>
 <a class="sub" href="#moontest-prop-law-idempotent">law_idempotent</a>
 <a class="sub" href="#moontest-prop-law-roundtrip">law_roundtrip</a>
+<a class="sub" href="#moontest-prop-render-timeline">render_timeline</a>
 <a class="sub" href="#moontest-prop-run-state-machine">run_state_machine</a>
 <a class="sub" href="#moontest-prop-gen">Gen</a>
 <a class="sub" href="#moontest-prop-gen-array">Gen::array</a>
+<a class="sub" href="#moontest-prop-gen-bind">Gen::bind</a>
 <a class="sub" href="#moontest-prop-gen-bool">Gen::bool</a>
+<a class="sub" href="#moontest-prop-gen-bytes">Gen::bytes</a>
+<a class="sub" href="#moontest-prop-gen-filter">Gen::filter</a>
+<a class="sub" href="#moontest-prop-gen-frequency">Gen::frequency</a>
 <a class="sub" href="#moontest-prop-gen-from-arbitrary">Gen::from_arbitrary</a>
 <a class="sub" href="#moontest-prop-gen-int-range">Gen::int_range</a>
+<a class="sub" href="#moontest-prop-gen-map">Gen::map</a>
 <a class="sub" href="#moontest-prop-gen-new">Gen::new</a>
+<a class="sub" href="#moontest-prop-gen-one-of">Gen::one_of</a>
+<a class="sub" href="#moontest-prop-gen-string">Gen::string</a>
+<a class="sub" href="#moontest-prop-historyop">HistoryOp</a>
+<a class="sub" href="#moontest-prop-linearresult">LinearResult</a>
+<a class="sub" href="#moontest-prop-netpacket">NetPacket</a>
 <a class="sub" href="#moontest-prop-propreport">PropReport</a>
+<a class="sub" href="#moontest-prop-rule">Rule</a>
+<a class="sub" href="#moontest-prop-rulereport">RuleReport</a>
+<a class="sub" href="#moontest-prop-rulestep">RuleStep</a>
+<a class="sub" href="#moontest-prop-rulesuite">RuleSuite</a>
+<a class="sub" href="#moontest-prop-rulesuite-new">RuleSuite::new</a>
+<a class="sub" href="#moontest-prop-rulesuite-run">RuleSuite::run</a>
+<a class="sub" href="#moontest-prop-sequentialspec">SequentialSpec</a>
+<a class="sub" href="#moontest-prop-simscheduler">SimScheduler</a>
+<a class="sub" href="#moontest-prop-simscheduler-event-trace">SimScheduler::event_trace</a>
+<a class="sub" href="#moontest-prop-simscheduler-new">SimScheduler::new</a>
+<a class="sub" href="#moontest-prop-simscheduler-next-u32">SimScheduler::next_u32</a>
+<a class="sub" href="#moontest-prop-simscheduler-run-until-idle">SimScheduler::run_until_idle</a>
+<a class="sub" href="#moontest-prop-simscheduler-schedule">SimScheduler::schedule</a>
+<a class="sub" href="#moontest-prop-var">Var</a>
+<a class="sub" href="#moontest-prop-var-new">Var::new</a>
+<a class="sub" href="#moontest-prop-faultinjector">FaultInjector</a>
+<a class="sub" href="#moontest-prop-faultinjector-delay-ticks">FaultInjector::delay_ticks</a>
+<a class="sub" href="#moontest-prop-faultinjector-inject-io-error">FaultInjector::inject_io_error</a>
+<a class="sub" href="#moontest-prop-faultinjector-should-drop">FaultInjector::should_drop</a>
 <a class="sub" href="#moontest-prop-statemachinespec">StateMachineSpec</a>
 <a class="sub" href="#moontest-prop-statemachinespec-invariant">StateMachineSpec::invariant</a>
 <a class="sub" href="#moontest-prop-statemachinespec-step">StateMachineSpec::step</a>
@@ -245,6 +305,14 @@
 <a href="#pkg-moontest-diff">moontest/diff</a>
 <div class="api-nav-items">
 <a class="sub" href="#moontest-diff-classify-subject-error">classify_subject_error</a>
+<a class="sub" href="#moontest-diff-merge-dual-coverage">merge_dual_coverage</a>
+<a class="sub" href="#moontest-diff-agentmode">AgentMode</a>
+<a class="sub" href="#moontest-diff-binkind">BinKind</a>
+<a class="sub" href="#moontest-diff-bundle">Bundle</a>
+<a class="sub" href="#moontest-diff-bundle-get">Bundle::get</a>
+<a class="sub" href="#moontest-diff-bundle-new">Bundle::new</a>
+<a class="sub" href="#moontest-diff-bundle-set">Bundle::set</a>
+<a class="sub" href="#moontest-diff-bundle-snapshot">Bundle::snapshot</a>
 <a class="sub" href="#moontest-diff-cassette">Cassette</a>
 <a class="sub" href="#moontest-diff-cassette-lookup">Cassette::lookup</a>
 <a class="sub" href="#moontest-diff-cassette-new">Cassette::new</a>
@@ -255,13 +323,31 @@
 <a class="sub" href="#moontest-diff-covgroup-hit-ratio">CovGroup::hit_ratio</a>
 <a class="sub" href="#moontest-diff-covgroup-new">CovGroup::new</a>
 <a class="sub" href="#moontest-diff-covgroup-sample">CovGroup::sample</a>
+<a class="sub" href="#moontest-diff-coverpoint">CoverPoint</a>
+<a class="sub" href="#moontest-diff-coverpoint-coverage-ratio">CoverPoint::coverage_ratio</a>
+<a class="sub" href="#moontest-diff-coverpoint-illegal-hits">CoverPoint::illegal_hits</a>
+<a class="sub" href="#moontest-diff-coverpoint-new">CoverPoint::new</a>
+<a class="sub" href="#moontest-diff-coverpoint-sample">CoverPoint::sample</a>
+<a class="sub" href="#moontest-diff-coverpoint-uncovered-bins">CoverPoint::uncovered_bins</a>
+<a class="sub" href="#moontest-diff-cross">Cross</a>
+<a class="sub" href="#moontest-diff-cross-coverage-ratio">Cross::coverage_ratio</a>
+<a class="sub" href="#moontest-diff-cross-new">Cross::new</a>
+<a class="sub" href="#moontest-diff-cross-sample">Cross::sample</a>
+<a class="sub" href="#moontest-diff-cross-uncovered-pairs">Cross::uncovered_pairs</a>
 <a class="sub" href="#moontest-diff-deviationentry">DeviationEntry</a>
 <a class="sub" href="#moontest-diff-diffoutcome">DiffOutcome</a>
 <a class="sub" href="#moontest-diff-diffrunner">DiffRunner</a>
 <a class="sub" href="#moontest-diff-diffrunner-new">DiffRunner::new</a>
 <a class="sub" href="#moontest-diff-diffrunner-run">DiffRunner::run</a>
 <a class="sub" href="#moontest-diff-diffrunner-run-classified">DiffRunner::run_classified</a>
+<a class="sub" href="#moontest-diff-dualcoveragereport">DualCoverageReport</a>
+<a class="sub" href="#moontest-diff-phase">Phase</a>
 <a class="sub" href="#moontest-diff-subjectfault">SubjectFault</a>
+<a class="sub" href="#moontest-diff-uvmagent">UvmAgent</a>
+<a class="sub" href="#moontest-diff-uvmagent-active">UvmAgent::active</a>
+<a class="sub" href="#moontest-diff-uvmagent-drive">UvmAgent::drive</a>
+<a class="sub" href="#moontest-diff-uvmagent-observe">UvmAgent::observe</a>
+<a class="sub" href="#moontest-diff-uvmagent-passive">UvmAgent::passive</a>
 <a class="sub" href="#moontest-diff-refmodel">RefModel</a>
 <a class="sub" href="#moontest-diff-refmodel-step-model">RefModel::step_model</a>
 <a class="sub" href="#moontest-diff-subject">Subject</a>
@@ -270,6 +356,10 @@
 <a class="sub" href="#moontest-diff-subject-invoke-async">Subject::invoke_async</a>
 <a class="sub" href="#moontest-diff-subject-name">Subject::name</a>
 <a class="sub" href="#moontest-diff-subject-reset">Subject::reset</a>
+<a class="sub" href="#moontest-diff-uvmdriver">UvmDriver</a>
+<a class="sub" href="#moontest-diff-uvmdriver-drive">UvmDriver::drive</a>
+<a class="sub" href="#moontest-diff-uvmmonitor">UvmMonitor</a>
+<a class="sub" href="#moontest-diff-uvmmonitor-sample">UvmMonitor::sample</a>
 </div>
 </div>
 <div class="api-nav-group">
@@ -280,15 +370,43 @@
 <a class="sub" href="#moontest-prove-check-mutation-gate">check_mutation_gate</a>
 <a class="sub" href="#moontest-prove-check-unsat">check_unsat</a>
 <a class="sub" href="#moontest-prove-find-counterexample">find_counterexample</a>
+<a class="sub" href="#moontest-prove-mann-whitney-u">mann_whitney_u</a>
 <a class="sub" href="#moontest-prove-parse-prove-json">parse_prove_json</a>
+<a class="sub" href="#moontest-prove-parse-smt-model">parse_smt_model</a>
+<a class="sub" href="#moontest-prove-solve-with-model">solve_with_model</a>
+<a class="sub" href="#moontest-prove-verify-invariant">verify_invariant</a>
+<a class="sub" href="#moontest-prove-welch-t-test">welch_t_test</a>
+<a class="sub" href="#moontest-prove-benchsample">BenchSample</a>
+<a class="sub" href="#moontest-prove-benchsample-mean">BenchSample::mean</a>
+<a class="sub" href="#moontest-prove-benchsample-new">BenchSample::new</a>
+<a class="sub" href="#moontest-prove-benchsample-variance">BenchSample::variance</a>
+<a class="sub" href="#moontest-prove-compilefailexpect">CompileFailExpect</a>
+<a class="sub" href="#moontest-prove-compilefailsuite">CompileFailSuite</a>
+<a class="sub" href="#moontest-prove-compilefailsuite-new">CompileFailSuite::new</a>
+<a class="sub" href="#moontest-prove-compilefailsuite-verify-case">CompileFailSuite::verify_case</a>
+<a class="sub" href="#moontest-prove-mutationkind">MutationKind</a>
+<a class="sub" href="#moontest-prove-mutationsite">MutationSite</a>
+<a class="sub" href="#moontest-prove-proveoutcome">ProveOutcome</a>
 <a class="sub" href="#moontest-prove-provereport">ProveReport</a>
+<a class="sub" href="#moontest-prove-welchresult">WelchResult</a>
 </div>
 </div>
 <div class="api-nav-group">
 <a href="#pkg-moontest-bare">moontest/bare</a>
 <div class="api-nav-items">
+<a class="sub" href="#moontest-bare-run-bare-qemu">run_bare_qemu</a>
 <a class="sub" href="#moontest-bare-run-bare-suite">run_bare_suite</a>
 <a class="sub" href="#moontest-bare-barecase">BareCase</a>
+<a class="sub" href="#moontest-bare-mmiouartsink">MmioUartSink</a>
+<a class="sub" href="#moontest-bare-mmiouartsink-bytes-written">MmioUartSink::bytes_written</a>
+<a class="sub" href="#moontest-bare-mmiouartsink-new">MmioUartSink::new</a>
+<a class="sub" href="#moontest-bare-semihostcall">SemihostCall</a>
+<a class="sub" href="#moontest-bare-semihostcall-opcode">SemihostCall::opcode</a>
+<a class="sub" href="#moontest-bare-sifivefinisher">SifiveFinisher</a>
+<a class="sub" href="#moontest-bare-sifivefinisher-exit">SifiveFinisher::exit</a>
+<a class="sub" href="#moontest-bare-sifivefinisher-new">SifiveFinisher::new</a>
+<a class="sub" href="#moontest-bare-uartkind">UartKind</a>
+<a class="sub" href="#moontest-bare-uartkind-default-base">UartKind::default_base</a>
 <a class="sub" href="#moontest-bare-consolesink">ConsoleSink</a>
 <a class="sub" href="#moontest-bare-consolesink-write-line">ConsoleSink::write_line</a>
 </div>
@@ -297,8 +415,12 @@
 <a href="#pkg-moontest-laws">moontest/laws</a>
 <div class="api-nav-items">
 <a class="sub" href="#moontest-laws-has-quorum">has_quorum</a>
+<a class="sub" href="#moontest-laws-normalizer-transitive">normalizer_transitive</a>
+<a class="sub" href="#moontest-laws-quorum-intersection">quorum_intersection</a>
 <a class="sub" href="#moontest-laws-quorum-threshold">quorum_threshold</a>
+<a class="sub" href="#moontest-laws-shortlex-decreases">shortlex_decreases</a>
 <a class="sub" href="#moontest-laws-shrink-step">shrink_step</a>
+<a class="sub" href="#moontest-laws-sim-clock-monotonic">sim_clock_monotonic</a>
 </div>
 </div>
 <div class="api-nav-group">
@@ -312,7 +434,7 @@
 
       <div class="api-main">
         <div class="api-intro">
-          <div class="api-meta"><span><strong>7</strong> packages</span><span><strong>136</strong> public entries</span><span><strong>4</strong> build targets</span><span>generated by <code>scripts/gen_api.py</code></span></div>
+          <div class="api-meta"><span><strong>7</strong> packages</span><span><strong>258</strong> public entries</span><span><strong>4</strong> build targets</span><span>generated by <code>scripts/gen_api.py</code></span></div>
           <p data-zh="下面是根包与六个子包的公开接口。签名保持生成的 .mbti 原样，说明来自源码注释；类型方法排在其类型之后，trait 的必需方法紧随 trait。">
             The public surface of the root package and its six subpackages follows. Signatures are kept verbatim from the generated .mbti files and descriptions come from source comments; type methods follow their type, and required trait methods follow their trait.
           </p>
@@ -328,7 +450,7 @@
         <div class="api-empty" id="api-empty">No entry matches that filter.</div>
 <section class="api-pkg" id="pkg-moontest">
 <header class="pkg-head">
-<span class="plate-no">Plate I · 78 entries</span>
+<span class="plate-no">Plate I · 106 entries</span>
 <h2>moonbitstack/moontest</h2>
 <div class="pkg-path">package "moonbitstack/moontest" · src/moon.pkg</div>
 <p>The root package: a one-stop same-layer test context, typed fixture lookup through <code>moondi</code>, soft and fatal assertions, composable normalizers, deterministic clocks and streams, step traces, LTP events, and five report protocols.</p>
@@ -338,6 +460,10 @@
 <article class="api-entry" id="moontest-chain-normalizers">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn chain_normalizers(Array[&amp;Normalizer]) -&gt; &amp;Normalizer</span><a class="anchor" href="#moontest-chain-normalizers" aria-label="Link to chain_normalizers">#</a></div>
 <div class="api-desc"><p>Compose normalizers so each step receives the previous output.</p></div>
+</article>
+<article class="api-entry" id="moontest-classify-flaky">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn classify_flaky(Bool, Bool) -&gt; FlakyStatus</span><a class="anchor" href="#moontest-classify-flaky" aria-label="Link to classify_flaky">#</a></div>
+<div class="api-desc"><p>Classify whether a case is stable or flaky based on retry behavior.</p></div>
 </article>
 <article class="api-entry" id="moontest-continually">
 <div class="api-sig"><span class="api-kind kind-value">async fn</span><span class="sig-text">pub async fn continually(async () -&gt; Bool, duration_ms? : Int32, interval_ms? : Int32, clock? : FakeClock, loc~ : SourceLoc) -&gt; Unit</span><a class="anchor" href="#moontest-continually" aria-label="Link to continually">#</a></div>
@@ -362,15 +488,39 @@
 <div class="api-attrs"><div>#callsite(autofill(loc))</div></div>
 <div class="api-desc"><p>Run all checks, collect their failures, and raise one combined <code>AssertionFailed</code>.</p></div>
 </article>
+<article class="api-entry" id="moontest-expect-debug-snapshot">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : @debug.Debug] expect_debug_snapshot(String, T, &amp;SnapshotStore, mode? : SnapshotMode, normalizer? : &amp;Normalizer, loc~ : SourceLoc, args_loc~ : ArgsLoc) -&gt; SnapshotOutcome raise TestError</span><a class="anchor" href="#moontest-expect-debug-snapshot" aria-label="Link to expect_debug_snapshot">#</a></div>
+<div class="api-attrs"><div>#callsite(autofill(args_loc, loc))</div></div>
+<div class="api-desc"><p>Compare any <code>@debug.Debug</code> value against a named snapshot.</p></div>
+</article>
 <article class="api-entry" id="moontest-expect-eq">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : Eq + @debug.Debug] expect_eq(T, T, clue? : String, loc~ : SourceLoc) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-expect-eq" aria-label="Link to expect_eq">#</a></div>
 <div class="api-attrs"><div>#callsite(autofill(loc))</div></div>
 <div class="api-desc"><p>Assert equality directly without building an <code>Assertion</code>.</p></div>
 </article>
+<article class="api-entry" id="moontest-expect-extend">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] expect_extend(Map[String, Matcher[T]], String, Matcher[T]) -&gt; Unit</span><a class="anchor" href="#moontest-expect-extend" aria-label="Link to expect_extend">#</a></div>
+<div class="api-desc"><p>Register a custom named matcher for <code>expect_extend</code>.</p></div>
+</article>
+<article class="api-entry" id="moontest-expect-inline-snapshot">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn expect_inline_snapshot(String, String, normalizer? : &amp;Normalizer, loc~ : SourceLoc, args_loc~ : ArgsLoc) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-expect-inline-snapshot" aria-label="Link to expect_inline_snapshot">#</a></div>
+<div class="api-attrs"><div>#callsite(autofill(args_loc, loc))</div></div>
+<div class="api-desc"><p>Compare an inline value against <code>expected</code> string with optional normalization.</p></div>
+</article>
+<article class="api-entry" id="moontest-expect-json-snapshot">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn expect_json_snapshot(String, @json.Json, &amp;SnapshotStore, mode? : SnapshotMode, normalizer? : &amp;Normalizer, loc~ : SourceLoc, args_loc~ : ArgsLoc) -&gt; SnapshotOutcome raise TestError</span><a class="anchor" href="#moontest-expect-json-snapshot" aria-label="Link to expect_json_snapshot">#</a></div>
+<div class="api-attrs"><div>#callsite(autofill(args_loc, loc))</div></div>
+<div class="api-desc"><p>Compare a JSON value against a named snapshot using canonical sorted formatting.</p></div>
+</article>
 <article class="api-entry" id="moontest-expect-poll">
 <div class="api-sig"><span class="api-kind kind-value">async fn</span><span class="sig-text">pub async fn[T : Eq + @debug.Debug] expect_poll(async () -&gt; T, T, timeout_ms? : Int32, interval_ms? : Int32, clock? : FakeClock, loc~ : SourceLoc) -&gt; Unit</span><a class="anchor" href="#moontest-expect-poll" aria-label="Link to expect_poll">#</a></div>
 <div class="api-attrs"><div>#callsite(autofill(loc))</div></div>
 <div class="api-desc"><p>Poll an async probe until it equals <code>expected</code>, raising <code>TimeoutExceeded</code> on expiry.</p></div>
+</article>
+<article class="api-entry" id="moontest-expect-snapshot">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn expect_snapshot(String, String, &amp;SnapshotStore, mode? : SnapshotMode, normalizer? : &amp;Normalizer, loc~ : SourceLoc, args_loc~ : ArgsLoc) -&gt; SnapshotOutcome raise TestError</span><a class="anchor" href="#moontest-expect-snapshot" aria-label="Link to expect_snapshot">#</a></div>
+<div class="api-attrs"><div>#callsite(autofill(args_loc, loc))</div></div>
+<div class="api-desc"><p>Compare a named snapshot against <code>store</code>, applying <code>mode</code> and optional <code>normalizer</code>.</p></div>
 </article>
 <article class="api-entry" id="moontest-fixture">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] fixture(String, scope? : FixtureScope, () -&gt; T raise, teardown? : (T, Error?) -&gt; Unit) -&gt; Fixture[T]</span><a class="anchor" href="#moontest-fixture" aria-label="Link to fixture">#</a></div>
@@ -380,9 +530,17 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn float_tol(ulp? : Int64, abs_tol? : Double, rel_tol? : Double, nan_eq? : Bool) -&gt; &amp;Normalizer</span><a class="anchor" href="#moontest-float-tol" aria-label="Link to float_tol">#</a></div>
 <div class="api-desc"><p>Compare JSON numbers with ULP, absolute, and relative tolerances.</p></div>
 </article>
+<article class="api-entry" id="moontest-match-regex">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn match_regex(String, String) -&gt; Bool</span><a class="anchor" href="#moontest-match-regex" aria-label="Link to match_regex">#</a></div>
+<div class="api-desc"><p>Match a string against a lightweight regular expression (<code>.</code>, <code>*</code>, <code>?</code>, <code>^</code>, <code>$</code>).</p></div>
+</article>
 <article class="api-entry" id="moontest-matcher">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] matcher(String, (T) -&gt; Bool) -&gt; Matcher[T]</span><a class="anchor" href="#moontest-matcher" aria-label="Link to matcher">#</a></div>
 <div class="api-desc"><p>Build a matcher from a description and predicate.</p></div>
+</article>
+<article class="api-entry" id="moontest-patience-diff">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn patience_diff(String, String) -&gt; String</span><a class="anchor" href="#moontest-patience-diff" aria-label="Link to patience_diff">#</a></div>
+<div class="api-desc"><p>Render a Patience-style unified diff hunk between <code>expected</code> and <code>actual</code>.</p></div>
 </article>
 <article class="api-entry" id="moontest-require">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] require(T, loc~ : SourceLoc, args_loc~ : ArgsLoc) -&gt; Assertion[T]</span><a class="anchor" href="#moontest-require" aria-label="Link to require">#</a></div>
@@ -393,9 +551,18 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn scrub_dynamic(uuids? : Bool, timestamps? : Bool, paths? : Bool) -&gt; &amp;Normalizer</span><a class="anchor" href="#moontest-scrub-dynamic" aria-label="Link to scrub_dynamic">#</a></div>
 <div class="api-desc"><p>Mask UUIDs, ISO timestamps, and path separators with stable placeholders.</p></div>
 </article>
+<article class="api-entry" id="moontest-shard-lpt">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn shard_lpt(Array[(String, Double)], Int32) -&gt; LptShardPlan</span><a class="anchor" href="#moontest-shard-lpt" aria-label="Link to shard_lpt">#</a></div>
+<div class="api-desc"><p>Balance <code>(case_id, duration_ms)</code> items across <code>shard_total</code> shards via greedy LPT.</p></div>
+</article>
 <article class="api-entry" id="moontest-test-spec">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn test_spec(String) -&gt; TestSpec</span><a class="anchor" href="#moontest-test-spec" aria-label="Link to test_spec">#</a></div>
 <div class="api-desc"><p>Create a spec with default timeout and no tags, marks, or retries.</p></div>
+</article>
+<article class="api-entry" id="moontest-to-raise-class">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] to_raise_class(() -&gt; T raise, @moonward.ErrorClass, classify? : (Error) -&gt; @moonward.ErrorClass, loc~ : SourceLoc) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-to-raise-class" aria-label="Link to to_raise_class">#</a></div>
+<div class="api-attrs"><div>#callsite(autofill(loc))</div></div>
+<div class="api-desc"><p>Assert that a throwing thunk raises an error classified as <code>expected</code>.</p></div>
 </article>
 <article class="api-entry" id="moontest-unordered-bag">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn unordered_bag(json_pointer? : String) -&gt; &amp;Normalizer</span><a class="anchor" href="#moontest-unordered-bag" aria-label="Link to unordered_bag">#</a></div>
@@ -413,6 +580,10 @@
 <li><span class="m-name">loc : String</span></li>
 </ul>
 </article>
+<article class="api-entry is-method" id="moontest-assertion-to-approx-eq">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Assertion::to_approx_eq(Self[Double], Double, abs_tol? : Double, rel_tol? : Double, clue? : String) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-approx-eq" aria-label="Link to Assertion::to_approx_eq">#</a></div>
+<div class="api-desc"><p>Assert that a floating-point value is approximately equal to <code>expected</code>.</p></div>
+</article>
 <article class="api-entry is-method" id="moontest-assertion-to-be-false">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Assertion::to_be_false(Self[Bool], clue? : String) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-be-false" aria-label="Link to Assertion::to_be_false">#</a></div>
 <div class="api-desc"><p>Assert that a boolean assertion is false.</p></div>
@@ -421,13 +592,25 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Assertion::to_be_true(Self[Bool], clue? : String) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-be-true" aria-label="Link to Assertion::to_be_true">#</a></div>
 <div class="api-desc"><p>Assert that a boolean assertion is true.</p></div>
 </article>
+<article class="api-entry is-method" id="moontest-assertion-to-contain">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : Eq + @debug.Debug] Assertion::to_contain(Self[Array[T]], T, clue? : String) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-contain" aria-label="Link to Assertion::to_contain">#</a></div>
+<div class="api-desc"><p>Assert that an array contains <code>item</code>.</p></div>
+</article>
 <article class="api-entry is-method" id="moontest-assertion-to-eq">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : Eq + @debug.Debug] Assertion::to_eq(Self[T], T, clue? : String) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-eq" aria-label="Link to Assertion::to_eq">#</a></div>
 <div class="api-desc"><p>Assert equality with <code>expected</code>, raising <code>AssertionFailed</code> or <code>PreconditionFailed</code>.</p></div>
 </article>
+<article class="api-entry is-method" id="moontest-assertion-to-have-length">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] Assertion::to_have_length(Self[Array[T]], Int32, clue? : String) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-have-length" aria-label="Link to Assertion::to_have_length">#</a></div>
+<div class="api-desc"><p>Assert that an array has exact length <code>expected</code>.</p></div>
+</article>
 <article class="api-entry is-method" id="moontest-assertion-to-match">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : @debug.Debug] Assertion::to_match(Self[T], Matcher[T]) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-match" aria-label="Link to Assertion::to_match">#</a></div>
 <div class="api-desc"><p>Assert that a matcher accepts the asserted value.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-assertion-to-match-regex">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Assertion::to_match_regex(Self[String], String, clue? : String) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-match-regex" aria-label="Link to Assertion::to_match_regex">#</a></div>
+<div class="api-desc"><p>Assert that a string matches the regular expression <code>pattern</code>.</p></div>
 </article>
 <article class="api-entry is-method" id="moontest-assertion-to-ne">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : Eq + @debug.Debug] Assertion::to_ne(Self[T], T, clue? : String) -&gt; Unit raise TestError</span><a class="anchor" href="#moontest-assertion-to-ne" aria-label="Link to Assertion::to_ne">#</a></div>
@@ -439,7 +622,6 @@
 </article>
 <article class="api-entry" id="moontest-casereport">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct CaseReport {</span><a class="anchor" href="#moontest-casereport" aria-label="Link to CaseReport">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug, @json.ToJson)</div></div>
 <div class="api-desc"><p>Outcome record for a single test case.</p></div>
 <ul class="api-members">
 <li><span class="m-name">id : String</span></li>
@@ -470,13 +652,21 @@
 </article>
 <article class="api-entry" id="moontest-fixturescope">
 <div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum FixtureScope {</span><a class="anchor" href="#moontest-fixturescope" aria-label="Link to FixtureScope">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug)</div></div>
 <div class="api-desc"><p>Lifetime scope at which a fixture is created and torn down.</p></div>
 <ul class="api-members">
 <li><span class="m-name">Case</span></li>
 <li><span class="m-name">Suite</span></li>
 <li><span class="m-name">Module</span></li>
 <li><span class="m-name">Session</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-flakystatus">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum FlakyStatus {</span><a class="anchor" href="#moontest-flakystatus" aria-label="Link to FlakyStatus">#</a></div>
+<div class="api-desc"><p>Stability classification derived from initial and retry outcomes.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Stable</span></li>
+<li><span class="m-name">Flaky</span></li>
+<li><span class="m-name">Quarantined</span></li>
 </ul>
 </article>
 <article class="api-entry" id="moontest-jsonldiagreporter">
@@ -497,9 +687,21 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn JunitXmlReporter::new() -&gt; Self</span><a class="anchor" href="#moontest-junitxmlreporter-new" aria-label="Link to JunitXmlReporter::new">#</a></div>
 <div class="api-desc"><p>Create a JUnit XML reporter.</p></div>
 </article>
+<article class="api-entry" id="moontest-lptshardplan">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct LptShardPlan {</span><a class="anchor" href="#moontest-lptshardplan" aria-label="Link to LptShardPlan">#</a></div>
+<div class="api-desc"><p>Partitioned test plan produced by Longest-Processing-Time-first balancing.</p></div>
+<ul class="api-members">
+<li><span class="m-name">shards : Array[Array[String]]</span></li>
+<li><span class="m-name">loads : Array[Double]</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-lptshardplan-spread">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn LptShardPlan::spread(Self) -&gt; Double</span><a class="anchor" href="#moontest-lptshardplan-spread" aria-label="Link to LptShardPlan::spread">#</a></div>
+<div class="api-desc"><p>Return the difference between the heaviest and lightest shard loads.</p></div>
+</article>
 <article class="api-entry" id="moontest-ltpevent">
 <div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum LtpEvent {</span><a class="anchor" href="#moontest-ltpevent" aria-label="Link to LtpEvent">#</a></div>
-<div class="api-attrs"><div>#non_exhaustive</div><div>#derive(@debug.Debug, @json.ToJson)</div></div>
+<div class="api-attrs"><div>#non_exhaustive</div></div>
 <div class="api-desc"><p>Streaming lifecycle and diagnostic events in the LTP wire format.</p></div>
 <ul class="api-members">
 <li><span class="m-name">CaseStarted(id~ : String, file~ : String, line~ : Int32)</span></li>
@@ -511,7 +713,6 @@
 </article>
 <article class="api-entry" id="moontest-mark">
 <div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum Mark {</span><a class="anchor" href="#moontest-mark" aria-label="Link to Mark">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug)</div></div>
 <div class="api-desc"><p>Declarative test marks used for filtering and reporting.</p></div>
 <ul class="api-members">
 <li><span class="m-name">Slow</span></li>
@@ -541,13 +742,31 @@
 </article>
 <article class="api-entry" id="moontest-score">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct Score {</span><a class="anchor" href="#moontest-score" aria-label="Link to Score">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)</div></div>
 <div class="api-desc"><p>Machine-readable score entry for rubric and evaluator pipelines.</p></div>
 <ul class="api-members">
 <li><span class="m-name">name : String</span></li>
 <li><span class="m-name">value : Double</span></li>
 <li><span class="m-name">passed : Bool</span></li>
 <li><span class="m-name">reason : String?</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-snapshotmode">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum SnapshotMode {</span><a class="anchor" href="#moontest-snapshotmode" aria-label="Link to SnapshotMode">#</a></div>
+<div class="api-desc"><p>Snapshot comparison and update policy.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Check</span></li>
+<li><span class="m-name">Update</span></li>
+<li><span class="m-name">Review</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-snapshotoutcome">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum SnapshotOutcome {</span><a class="anchor" href="#moontest-snapshotoutcome" aria-label="Link to SnapshotOutcome">#</a></div>
+<div class="api-desc"><p>Result of comparing a rendered value against a golden snapshot.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Matched</span></li>
+<li><span class="m-name">Updated</span></li>
+<li><span class="m-name">PendingNew(diff~ : String)</span></li>
+<li><span class="m-name">Mismatch(diff~ : String)</span></li>
 </ul>
 </article>
 <article class="api-entry" id="moontest-tap14reporter">
@@ -558,6 +777,39 @@
 <article class="api-entry is-method" id="moontest-tap14reporter-new">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Tap14Reporter::new() -&gt; Self</span><a class="anchor" href="#moontest-tap14reporter-new" aria-label="Link to Tap14Reporter::new">#</a></div>
 <div class="api-desc"><p>Create a TAP 14 reporter.</p></div>
+</article>
+<article class="api-entry" id="moontest-testconfig">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct TestConfig {</span><a class="anchor" href="#moontest-testconfig" aria-label="Link to TestConfig">#</a></div>
+<div class="api-desc"><p>Three-layer test runtime configuration merged via <code>@moonknob.Merge</code>.</p></div>
+<ul class="api-members">
+<li><span class="m-name">seed : UInt64</span></li>
+<li><span class="m-name">prop_runs : Int32</span></li>
+<li><span class="m-name">max_shrink_steps : Int32</span></li>
+<li><span class="m-name">timeout_ms : Int32</span></li>
+<li><span class="m-name">snapshot_mode : SnapshotMode</span></li>
+<li><span class="m-name">fail_fast : Bool</span></li>
+<li><span class="m-name">shard_idx : Int32</span></li>
+<li><span class="m-name">shard_total : Int32</span></li>
+<li><span class="m-name">min_mutation_ratio : Double</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-testconfig-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn TestConfig::new(seed? : UInt64, prop_runs? : Int32, max_shrink_steps? : Int32, timeout_ms? : Int32, snapshot_mode? : SnapshotMode, fail_fast? : Bool, shard_idx? : Int32, shard_total? : Int32, min_mutation_ratio? : Double) -&gt; Self</span><a class="anchor" href="#moontest-testconfig-new" aria-label="Link to TestConfig::new">#</a></div>
+<div class="api-desc"><p>Construct a <code>TestConfig</code> overriding individual fields from the preset.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-testconfig-preset">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn TestConfig::preset() -&gt; Self</span><a class="anchor" href="#moontest-testconfig-preset" aria-label="Link to TestConfig::preset">#</a></div>
+<div class="api-desc"><p>Baseline preset defaults for <code>TestConfig</code>.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-testconfig-resolve">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn TestConfig::resolve(base? : Self, seed? : UInt64, prop_runs? : Int32, max_shrink_steps? : Int32, timeout_ms? : Int32, snapshot_mode? : SnapshotMode, fail_fast? : Bool, shard_idx? : Int32, shard_total? : Int32, min_mutation_ratio? : Double, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</span><a class="anchor" href="#moontest-testconfig-resolve" aria-label="Link to TestConfig::resolve">#</a></div>
+<div class="api-attrs"><div>#callsite(autofill(loc))</div></div>
+<div class="api-desc"><p>Resolve <code>Preset &lt; TestConfig &lt; Flat</code> layers using <code>@moonknob.Merge</code>.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-testconfig-resolve-with-provenance">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn TestConfig::resolve_with_provenance(base? : Self, seed? : UInt64, prop_runs? : Int32, timeout_ms? : Int32, wins? : @moonknob.Wins, loc~ : SourceLoc) -&gt; (Self, @moonknob.Provenance)</span><a class="anchor" href="#moontest-testconfig-resolve-with-provenance" aria-label="Link to TestConfig::resolve_with_provenance">#</a></div>
+<div class="api-attrs"><div>#callsite(autofill(loc))</div></div>
+<div class="api-desc"><p>Build a traced provenance table explaining which layer supplied each field.</p></div>
 </article>
 <article class="api-entry" id="moontest-testctx">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct TestCtx {</span><a class="anchor" href="#moontest-testctx" aria-label="Link to TestCtx">#</a></div>
@@ -636,7 +888,6 @@
 </article>
 <article class="api-entry" id="moontest-testspec">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct TestSpec {</span><a class="anchor" href="#moontest-testspec" aria-label="Link to TestSpec">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug)</div></div>
 <div class="api-desc"><p>Composable description of a test case: tags, marks, timeout, and retries.</p></div>
 <ul class="api-members">
 <li><span class="m-name">name : String</span></li>
@@ -672,7 +923,6 @@
 </article>
 <article class="api-entry" id="moontest-tracespan">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct TraceSpan {</span><a class="anchor" href="#moontest-tracespan" aria-label="Link to TraceSpan">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug, @json.ToJson)</div></div>
 <div class="api-desc"><p>Recorded time span for one step in a trace.</p></div>
 <ul class="api-members">
 <li><span class="m-name">name : String</span></li>
@@ -736,6 +986,22 @@
 <div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn format_report(Self, Array[CaseReport]) -&gt; String</span><a class="anchor" href="#moontest-reporter-format-report" aria-label="Link to Reporter::format_report">#</a></div>
 <div class="api-desc"><p>Render case reports in this reporter's protocol.</p></div>
 </article>
+<article class="api-entry" id="moontest-snapshotstore">
+<div class="api-sig"><span class="api-kind kind-type">trait</span><span class="sig-text">pub(open) trait SnapshotStore {</span><a class="anchor" href="#moontest-snapshotstore" aria-label="Link to SnapshotStore">#</a></div>
+<div class="api-desc"><p>Backend storage interface for named golden snapshots.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-snapshotstore-read-snapshot">
+<div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn read_snapshot(Self, String) -&gt; String?</span><a class="anchor" href="#moontest-snapshotstore-read-snapshot" aria-label="Link to SnapshotStore::read_snapshot">#</a></div>
+<div class="api-desc"><p>Read the accepted golden snapshot for <code>name</code>, if present.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-snapshotstore-write-pending">
+<div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn write_pending(Self, String, String) -&gt; Unit</span><a class="anchor" href="#moontest-snapshotstore-write-pending" aria-label="Link to SnapshotStore::write_pending">#</a></div>
+<div class="api-desc"><p>Write a pending <code>.snap.new</code> candidate for review.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-snapshotstore-write-snapshot">
+<div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn write_snapshot(Self, String, String) -&gt; Unit</span><a class="anchor" href="#moontest-snapshotstore-write-snapshot" aria-label="Link to SnapshotStore::write_snapshot">#</a></div>
+<div class="api-desc"><p>Write the accepted golden snapshot for <code>name</code>.</p></div>
+</article>
 <article class="api-entry" id="moontest-stephook">
 <div class="api-sig"><span class="api-kind kind-type">trait</span><span class="sig-text">pub(open) trait StepHook {</span><a class="anchor" href="#moontest-stephook" aria-label="Link to StepHook">#</a></div>
 <div class="api-desc"><p>Receives callbacks when a traced step starts passing or fails.</p></div>
@@ -759,20 +1025,28 @@
 </section>
 <section class="api-pkg" id="pkg-moontest-prop">
 <header class="pkg-head">
-<span class="plate-no">Plate II · 17 entries</span>
+<span class="plate-no">Plate II · 49 entries</span>
 <h2>moonbitstack/moontest/prop</h2>
 <div class="pkg-path">package "moonbitstack/moontest/prop" · src/prop/moon.pkg</div>
 <p>Generative property testing with choice-stream shrinking, state-machine model checking, algebraic laws, fault-point sweeps, and deterministic simulation with <code>SimClock</code>.</p>
 </header>
 <div class="api-group">
 <h3 class="api-group-title" id="moontest-prop-group-values">Values</h3>
+<article class="api-entry" id="moontest-prop-check-linearizable">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[State, In : @debug.Debug, Out : @debug.Debug] check_linearizable(SequentialSpec[State, In, Out], Array[HistoryOp[In, Out]]) -&gt; LinearResult</span><a class="anchor" href="#moontest-prop-check-linearizable" aria-label="Link to check_linearizable">#</a></div>
+<div class="api-desc"><p>Wing &amp; Gong linearizability search with bitset state memoization.</p></div>
+</article>
 <article class="api-entry" id="moontest-prop-check-prop">
-<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : @debug.Debug] check_prop(Gen[T], (T) -&gt; Bool raise, runs? : Int32, seed? : UInt64, target? : (T) -&gt; Double) -&gt; PropReport[T]</span><a class="anchor" href="#moontest-prop-check-prop" aria-label="Link to check_prop">#</a></div>
-<div class="api-desc"><p>Run a property over generated samples and shrink the first falsifying choice stream.</p></div>
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : @debug.Debug] check_prop(Gen[T], (T) -&gt; Bool raise, runs? : Int32, seed? : UInt64, max_shrink_steps? : Int32, target? : (T) -&gt; Double, corpus? : SeedCorpus) -&gt; PropReport[T]</span><a class="anchor" href="#moontest-prop-check-prop" aria-label="Link to check_prop">#</a></div>
+<div class="api-desc"><p>Run a property over generated samples and shrink the first falsifying choice tree.</p></div>
 </article>
 <article class="api-entry" id="moontest-prop-for-each-fault-point">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn for_each_fault_point(Int32, (Int32) -&gt; Bool raise) -&gt; Int32? raise</span><a class="anchor" href="#moontest-prop-for-each-fault-point" aria-label="Link to for_each_fault_point">#</a></div>
 <div class="api-desc"><p>Sweep fault points from 0 to <code>total_points - 1</code>, returning the first failure index.</p></div>
+</article>
+<article class="api-entry" id="moontest-prop-is-shortlex-smaller">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn is_shortlex_smaller(Array[Int32], Array[Int32]) -&gt; Bool</span><a class="anchor" href="#moontest-prop-is-shortlex-smaller" aria-label="Link to is_shortlex_smaller">#</a></div>
+<div class="api-desc"><p>Compare two choice sequences under shortlex ordering (length, then lexicographic).</p></div>
 </article>
 <article class="api-entry" id="moontest-prop-law-associative">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : Eq] law_associative((T, T) -&gt; T, T, T, T) -&gt; Bool</span><a class="anchor" href="#moontest-prop-law-associative" aria-label="Link to law_associative">#</a></div>
@@ -789,6 +1063,10 @@
 <article class="api-entry" id="moontest-prop-law-roundtrip">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[A : Eq, B] law_roundtrip((A) -&gt; B, (B) -&gt; A, A) -&gt; Bool</span><a class="anchor" href="#moontest-prop-law-roundtrip" aria-label="Link to law_roundtrip">#</a></div>
 <div class="api-desc"><p>Check that decoding an encoded value recovers the original value.</p></div>
+</article>
+<article class="api-entry" id="moontest-prop-render-timeline">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[In : @debug.Debug, Out : @debug.Debug] render_timeline(Array[HistoryOp[In, Out]]) -&gt; String</span><a class="anchor" href="#moontest-prop-render-timeline" aria-label="Link to render_timeline">#</a></div>
+<div class="api-desc"><p>Render an ASCII concurrent call/return interval timeline for diagnostics.</p></div>
 </article>
 <article class="api-entry" id="moontest-prop-run-state-machine">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[S : StateMachineSpec] run_state_machine(() -&gt; S, Int32, steps_per_run? : Int32, runs? : Int32, seed? : UInt64) -&gt; Bool</span><a class="anchor" href="#moontest-prop-run-state-machine" aria-label="Link to run_state_machine">#</a></div>
@@ -808,9 +1086,25 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] Gen::array(Self[T], max_len? : Int32) -&gt; Self[Array[T]]</span><a class="anchor" href="#moontest-prop-gen-array" aria-label="Link to Gen::array">#</a></div>
 <div class="api-desc"><p>Generate arrays of at most <code>max_len</code> elements.</p></div>
 </article>
+<article class="api-entry is-method" id="moontest-prop-gen-bind">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[A, B] Gen::bind(Self[A], (A) -&gt; Self[B]) -&gt; Self[B]</span><a class="anchor" href="#moontest-prop-gen-bind" aria-label="Link to Gen::bind">#</a></div>
+<div class="api-desc"><p>Monadic bind chaining dependent generators over the same choice stream.</p></div>
+</article>
 <article class="api-entry is-method" id="moontest-prop-gen-bool">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Gen::bool() -&gt; Self[Bool]</span><a class="anchor" href="#moontest-prop-gen-bool" aria-label="Link to Gen::bool">#</a></div>
 <div class="api-desc"><p>Generate booleans.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-gen-bytes">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Gen::bytes(max_len? : Int32) -&gt; Self[Bytes]</span><a class="anchor" href="#moontest-prop-gen-bytes" aria-label="Link to Gen::bytes">#</a></div>
+<div class="api-desc"><p>Generate byte buffers of length up to <code>max_len</code>.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-gen-filter">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] Gen::filter(Self[T], (T) -&gt; Bool, max_tries? : Int32) -&gt; Self[T]</span><a class="anchor" href="#moontest-prop-gen-filter" aria-label="Link to Gen::filter">#</a></div>
+<div class="api-desc"><p>Filter generated samples using a predicate, retrying up to <code>max_tries</code>.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-gen-frequency">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] Gen::frequency(Array[(Int32, Self[T])]) -&gt; Self[T]</span><a class="anchor" href="#moontest-prop-gen-frequency" aria-label="Link to Gen::frequency">#</a></div>
+<div class="api-desc"><p>Choose among weighted <code>(weight, gen)</code> generators.</p></div>
 </article>
 <article class="api-entry is-method" id="moontest-prop-gen-from-arbitrary">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T : @quickcheck.Arbitrary] Gen::from_arbitrary(size? : Int32) -&gt; Self[T]</span><a class="anchor" href="#moontest-prop-gen-from-arbitrary" aria-label="Link to Gen::from_arbitrary">#</a></div>
@@ -820,9 +1114,50 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Gen::int_range(Int32, Int32) -&gt; Self[Int32]</span><a class="anchor" href="#moontest-prop-gen-int-range" aria-label="Link to Gen::int_range">#</a></div>
 <div class="api-desc"><p>Generate integers uniformly in <code>[lo, hi]</code>.</p></div>
 </article>
+<article class="api-entry is-method" id="moontest-prop-gen-map">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[A, B] Gen::map(Self[A], (A) -&gt; B) -&gt; Self[B]</span><a class="anchor" href="#moontest-prop-gen-map" aria-label="Link to Gen::map">#</a></div>
+<div class="api-desc"><p>Transform generated values with a pure function.</p></div>
+</article>
 <article class="api-entry is-method" id="moontest-prop-gen-new">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] Gen::new((ChoiceStream) -&gt; T) -&gt; Self[T]</span><a class="anchor" href="#moontest-prop-gen-new" aria-label="Link to Gen::new">#</a></div>
 <div class="api-desc"><p>Build a generator from a draw function.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-gen-one-of">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] Gen::one_of(Array[Self[T]]) -&gt; Self[T]</span><a class="anchor" href="#moontest-prop-gen-one-of" aria-label="Link to Gen::one_of">#</a></div>
+<div class="api-desc"><p>Choose uniformly among non-empty candidate generators.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-gen-string">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Gen::string(max_len? : Int32) -&gt; Self[String]</span><a class="anchor" href="#moontest-prop-gen-string" aria-label="Link to Gen::string">#</a></div>
+<div class="api-desc"><p>Generate ASCII strings of length up to <code>max_len</code>.</p></div>
+</article>
+<article class="api-entry" id="moontest-prop-historyop">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct HistoryOp[In, Out] {</span><a class="anchor" href="#moontest-prop-historyop" aria-label="Link to HistoryOp">#</a></div>
+<div class="api-desc"><p>Recorded invocation and response interval for linearizability checking.</p></div>
+<ul class="api-members">
+<li><span class="m-name">call_tick : Int64</span></li>
+<li><span class="m-name">return_tick : Int64</span></li>
+<li><span class="m-name">client : Int32</span></li>
+<li><span class="m-name">input : In</span></li>
+<li><span class="m-name">output : Out</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prop-linearresult">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum LinearResult {</span><a class="anchor" href="#moontest-prop-linearresult" aria-label="Link to LinearResult">#</a></div>
+<div class="api-desc"><p>Outcome of checking whether a concurrent history is linearizable.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Linearizable</span></li>
+<li><span class="m-name">Violation(timeline~ : String)</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prop-netpacket">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct NetPacket {</span><a class="anchor" href="#moontest-prop-netpacket" aria-label="Link to NetPacket">#</a></div>
+<div class="api-desc"><p>Packet waiting in flight inside <code>SimNet</code>.</p></div>
+<ul class="api-members">
+<li><span class="m-name">from : String</span></li>
+<li><span class="m-name">to : String</span></li>
+<li><span class="m-name">payload : String</span></li>
+<li><span class="m-name">deliver_tick : Int64</span></li>
+</ul>
 </article>
 <article class="api-entry" id="moontest-prop-propreport">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct PropReport[T] {</span><a class="anchor" href="#moontest-prop-propreport" aria-label="Link to PropReport">#</a></div>
@@ -836,9 +1171,118 @@
 <li><span class="m-name">best_target : Double?</span></li>
 </ul>
 </article>
+<article class="api-entry" id="moontest-prop-rule">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct Rule[Model, Sut] {</span><a class="anchor" href="#moontest-prop-rule" aria-label="Link to Rule">#</a></div>
+<div class="api-desc"><p>Typed rule entry for <code>RuleBasedStateMachine</code> testing.</p></div>
+<ul class="api-members">
+<li><span class="m-name">name : String</span></li>
+<li><span class="m-name">precondition : (Model) -&gt; Bool</span></li>
+<li><span class="m-name">apply_model : (Model, Int32) -&gt; Unit</span></li>
+<li><span class="m-name">apply_sut : (Sut, Int32) -&gt; Unit raise</span></li>
+<li><span class="m-name">check_post : (Model, Sut) -&gt; Bool</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prop-rulereport">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct RuleReport {</span><a class="anchor" href="#moontest-prop-rulereport" aria-label="Link to RuleReport">#</a></div>
+<div class="api-desc"><p>Outcome of running a typed <code>RuleSuite</code> including the shrunk failing sequence.</p></div>
+<ul class="api-members">
+<li><span class="m-name">passed : Bool</span></li>
+<li><span class="m-name">runs : Int32</span></li>
+<li><span class="m-name">failing_steps : Array[RuleStep]</span></li>
+<li><span class="m-name">failure_msg : String?</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prop-rulestep">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct RuleStep {</span><a class="anchor" href="#moontest-prop-rulestep" aria-label="Link to RuleStep">#</a></div>
+<div class="api-desc"><p>Single executed rule step recorded in a failing trace.</p></div>
+<ul class="api-members">
+<li><span class="m-name">rule_idx : Int32</span></li>
+<li><span class="m-name">rule_name : String</span></li>
+<li><span class="m-name">arg : Int32</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prop-rulesuite">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct RuleSuite[Model, Sut] {</span><a class="anchor" href="#moontest-prop-rulesuite" aria-label="Link to RuleSuite">#</a></div>
+<div class="api-desc"><p>Collection of typed rules executed together with command-sequence shrinking.</p></div>
+<ul class="api-members">
+<li><span class="m-name">rules : Array[Rule[Model, Sut]]</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-prop-rulesuite-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[Model, Sut] RuleSuite::new(Array[Rule[Model, Sut]]) -&gt; Self[Model, Sut]</span><a class="anchor" href="#moontest-prop-rulesuite-new" aria-label="Link to RuleSuite::new">#</a></div>
+<div class="api-desc"><p>Create a new rule suite from a list of rules.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-rulesuite-run">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[Model, Sut] RuleSuite::run(Self[Model, Sut], () -&gt; Model, () -&gt; Sut, runs? : Int32, max_steps? : Int32, max_arg? : Int32, seed? : UInt64) -&gt; RuleReport</span><a class="anchor" href="#moontest-prop-rulesuite-run" aria-label="Link to RuleSuite::run">#</a></div>
+<div class="api-desc"><p>Run a typed rule suite and shrink any failing command sequence to minimal length.</p></div>
+</article>
+<article class="api-entry" id="moontest-prop-sequentialspec">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct SequentialSpec[State, In, Out] {</span><a class="anchor" href="#moontest-prop-sequentialspec" aria-label="Link to SequentialSpec">#</a></div>
+<div class="api-desc"><p>Sequential reference specification consumed by the Porcupine linearizability checker.</p></div>
+<ul class="api-members">
+<li><span class="m-name">init : () -&gt; State</span></li>
+<li><span class="m-name">step : (State, In, Out) -&gt; (Bool, State)</span></li>
+<li><span class="m-name">state_key : (State) -&gt; String</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prop-simscheduler">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct SimScheduler {</span><a class="anchor" href="#moontest-prop-simscheduler" aria-label="Link to SimScheduler">#</a></div>
+<div class="api-desc"><p>Deterministic event-priority-queue scheduler for DST simulation.</p></div>
+<ul class="api-members">
+<li><span class="m-name">clock : SimClock</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-prop-simscheduler-event-trace">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn SimScheduler::event_trace(Self) -&gt; Array[String]</span><a class="anchor" href="#moontest-prop-simscheduler-event-trace" aria-label="Link to SimScheduler::event_trace">#</a></div>
+<div class="api-desc"><p>Return a copy of executed event labels in deterministic order.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-simscheduler-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn SimScheduler::new(seed? : UInt64) -&gt; Self</span><a class="anchor" href="#moontest-prop-simscheduler-new" aria-label="Link to SimScheduler::new">#</a></div>
+<div class="api-desc"><p>Create a seeded deterministic scheduler.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-simscheduler-next-u32">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn SimScheduler::next_u32(Self) -&gt; UInt32</span><a class="anchor" href="#moontest-prop-simscheduler-next-u32" aria-label="Link to SimScheduler::next_u32">#</a></div>
+<div class="api-desc"><p>Draw a deterministic 32-bit random word from the scheduler RNG.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-simscheduler-run-until-idle">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn SimScheduler::run_until_idle(Self, max_events? : Int32) -&gt; Bool</span><a class="anchor" href="#moontest-prop-simscheduler-run-until-idle" aria-label="Link to SimScheduler::run_until_idle">#</a></div>
+<div class="api-desc"><p>Run scheduled events in deterministic <code>(at_tick, seeded_tie)</code> order until idle or step limit.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-simscheduler-schedule">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn SimScheduler::schedule(Self, String, Int64, () -&gt; Unit) -&gt; Unit</span><a class="anchor" href="#moontest-prop-simscheduler-schedule" aria-label="Link to SimScheduler::schedule">#</a></div>
+<div class="api-desc"><p>Schedule a callback after <code>delay_ticks</code> virtual ticks.</p></div>
+</article>
+<article class="api-entry" id="moontest-prop-var">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct Var[T] {</span><a class="anchor" href="#moontest-prop-var" aria-label="Link to Var">#</a></div>
+<div class="api-desc"><p>Symbolic handle referencing a value produced by an earlier state-machine rule.</p></div>
+<ul class="api-members">
+<li><span class="m-name">id : Int32</span></li>
+<li><span class="m-name">value : T</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-prop-var-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn[T] Var::new(Int32, T) -&gt; Self[T]</span><a class="anchor" href="#moontest-prop-var-new" aria-label="Link to Var::new">#</a></div>
+<div class="api-desc"><p>Create a symbolic variable bound to step <code>id</code>.</p></div>
+</article>
 </div>
 <div class="api-group">
 <h3 class="api-group-title" id="moontest-prop-group-traits">Traits</h3>
+<article class="api-entry" id="moontest-prop-faultinjector">
+<div class="api-sig"><span class="api-kind kind-type">trait</span><span class="sig-text">pub(open) trait FaultInjector {</span><a class="anchor" href="#moontest-prop-faultinjector" aria-label="Link to FaultInjector">#</a></div>
+<div class="api-desc"><p>Open fault injection hook for DST network and storage simulators.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-faultinjector-delay-ticks">
+<div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn delay_ticks(Self, UInt32) -&gt; Int64</span><a class="anchor" href="#moontest-prop-faultinjector-delay-ticks" aria-label="Link to FaultInjector::delay_ticks">#</a></div>
+<div class="api-desc"><p>Return the delivery delay in virtual ticks.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-faultinjector-inject-io-error">
+<div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn inject_io_error(Self, String, UInt32) -&gt; String?</span><a class="anchor" href="#moontest-prop-faultinjector-inject-io-error" aria-label="Link to FaultInjector::inject_io_error">#</a></div>
+<div class="api-desc"><p>Return whether a storage write should suffer an I/O fault.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prop-faultinjector-should-drop">
+<div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn should_drop(Self, String, String, UInt32) -&gt; Bool</span><a class="anchor" href="#moontest-prop-faultinjector-should-drop" aria-label="Link to FaultInjector::should_drop">#</a></div>
+<div class="api-desc"><p>Return whether a network packet from <code>src</code> to <code>dst</code> should be dropped.</p></div>
+</article>
 <article class="api-entry" id="moontest-prop-statemachinespec">
 <div class="api-sig"><span class="api-kind kind-type">trait</span><span class="sig-text">pub(open) trait StateMachineSpec {</span><a class="anchor" href="#moontest-prop-statemachinespec" aria-label="Link to StateMachineSpec">#</a></div>
 <div class="api-desc"><p>Step-and-invariant contract for stateful model checking.</p></div>
@@ -855,7 +1299,7 @@
 </section>
 <section class="api-pkg" id="pkg-moontest-diff">
 <header class="pkg-head">
-<span class="plate-no">Plate III · 26 entries</span>
+<span class="plate-no">Plate III · 56 entries</span>
 <h2>moonbitstack/moontest/diff</h2>
 <div class="pkg-path">package "moonbitstack/moontest/diff" · src/diff/moon.pkg</div>
 <p>Four-dimensional differential arbitration over named <code>Subject</code> implementations: oracle, quorum, pairwise, and metamorphic topologies, plus <code>RefModel</code> scoreboards, deviation ledgers, cassettes, and functional coverage groups.</p>
@@ -866,9 +1310,55 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn classify_subject_error(Error) -&gt; @moonward.ErrorClass</span><a class="anchor" href="#moontest-diff-classify-subject-error" aria-label="Link to classify_subject_error">#</a></div>
 <div class="api-desc"><p>Map a subject execution error onto <code>moonward</code> error classes.</p></div>
 </article>
+<article class="api-entry" id="moontest-diff-merge-dual-coverage">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn merge_dual_coverage(Double, Double, min_functional? : Double, min_line? : Double) -&gt; DualCoverageReport</span><a class="anchor" href="#moontest-diff-merge-dual-coverage" aria-label="Link to merge_dual_coverage">#</a></div>
+<div class="api-desc"><p>Evaluate whether both functional and line coverage meet their minimum thresholds.</p></div>
+</article>
 </div>
 <div class="api-group">
 <h3 class="api-group-title" id="moontest-diff-group-types">Types</h3>
+<article class="api-entry" id="moontest-diff-agentmode">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum AgentMode {</span><a class="anchor" href="#moontest-diff-agentmode" aria-label="Link to AgentMode">#</a></div>
+<div class="api-desc"><p>Operating mode for a <code>UvmAgent</code>.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Active</span></li>
+<li><span class="m-name">Passive</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-diff-binkind">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum BinKind {</span><a class="anchor" href="#moontest-diff-binkind" aria-label="Link to BinKind">#</a></div>
+<div class="api-desc"><p>Bin classification for typed <code>CoverPoint</code>.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Value(Int32)</span></li>
+<li><span class="m-name">Range(lo~ : Int32, hi~ : Int32)</span></li>
+<li><span class="m-name">Transition(from~ : Int32, to~ : Int32)</span></li>
+<li><span class="m-name">Ignore(Int32)</span></li>
+<li><span class="m-name">Illegal(Int32)</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-diff-bundle">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct Bundle {</span><a class="anchor" href="#moontest-diff-bundle" aria-label="Link to Bundle">#</a></div>
+<div class="api-desc"><p>Named signal bundle abstraction modeled after UVM / <code>pytoffee</code> interfaces.</p></div>
+<ul class="api-members">
+<li><span class="m-name">name : String</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-diff-bundle-get">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Bundle::get(Self, String) -&gt; @json.Json?</span><a class="anchor" href="#moontest-diff-bundle-get" aria-label="Link to Bundle::get">#</a></div>
+<div class="api-desc"><p>Sample a signal value from the bundle.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-bundle-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Bundle::new(String) -&gt; Self</span><a class="anchor" href="#moontest-diff-bundle-new" aria-label="Link to Bundle::new">#</a></div>
+<div class="api-desc"><p>Create an empty signal bundle.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-bundle-set">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Bundle::set(Self, String, @json.Json) -&gt; Unit</span><a class="anchor" href="#moontest-diff-bundle-set" aria-label="Link to Bundle::set">#</a></div>
+<div class="api-desc"><p>Drive a signal value on the bundle.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-bundle-snapshot">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Bundle::snapshot(Self) -&gt; @json.Json</span><a class="anchor" href="#moontest-diff-bundle-snapshot" aria-label="Link to Bundle::snapshot">#</a></div>
+<div class="api-desc"><p>Snapshot the bundle as a JSON object.</p></div>
+</article>
 <article class="api-entry" id="moontest-diff-cassette">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct Cassette {</span><a class="anchor" href="#moontest-diff-cassette" aria-label="Link to Cassette">#</a></div>
 <div class="api-desc"><p>Recorded input-output table usable as a replayable <code>Subject</code>.</p></div>
@@ -892,7 +1382,6 @@
 </article>
 <article class="api-entry" id="moontest-diff-cassettemode">
 <div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum CassetteMode {</span><a class="anchor" href="#moontest-diff-cassettemode" aria-label="Link to CassetteMode">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug)</div></div>
 <div class="api-desc"><p>Recording or replay policy for a cassette.</p></div>
 <ul class="api-members">
 <li><span class="m-name">Record</span></li>
@@ -903,7 +1392,6 @@
 </article>
 <article class="api-entry" id="moontest-diff-comparetopology">
 <div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum CompareTopology {</span><a class="anchor" href="#moontest-diff-comparetopology" aria-label="Link to CompareTopology">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug)</div></div>
 <div class="api-desc"><p>Four differential comparison topologies over candidate subjects.</p></div>
 <ul class="api-members">
 <li><span class="m-name">OracleVsCandidates(oracle~ : String)</span></li>
@@ -930,6 +1418,56 @@
 <article class="api-entry is-method" id="moontest-diff-covgroup-sample">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn CovGroup::sample(Self, String) -&gt; Unit</span><a class="anchor" href="#moontest-diff-covgroup-sample" aria-label="Link to CovGroup::sample">#</a></div>
 <div class="api-desc"><p>Record one hit for <code>bin_name</code>.</p></div>
+</article>
+<article class="api-entry" id="moontest-diff-coverpoint">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct CoverPoint {</span><a class="anchor" href="#moontest-diff-coverpoint" aria-label="Link to CoverPoint">#</a></div>
+<div class="api-desc"><p>Typed functional coverpoint supporting value, range, transition, ignore, and illegal bins.</p></div>
+<ul class="api-members">
+<li><span class="m-name">name : String</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-diff-coverpoint-coverage-ratio">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn CoverPoint::coverage_ratio(Self) -&gt; Double</span><a class="anchor" href="#moontest-diff-coverpoint-coverage-ratio" aria-label="Link to CoverPoint::coverage_ratio">#</a></div>
+<div class="api-desc"><p>Ratio of coverable bins hit at least once.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-coverpoint-illegal-hits">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn CoverPoint::illegal_hits(Self) -&gt; Array[String]</span><a class="anchor" href="#moontest-diff-coverpoint-illegal-hits" aria-label="Link to CoverPoint::illegal_hits">#</a></div>
+<div class="api-desc"><p>Return any illegal bin hits recorded so far.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-coverpoint-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn CoverPoint::new(String, Array[(String, BinKind)]) -&gt; Self</span><a class="anchor" href="#moontest-diff-coverpoint-new" aria-label="Link to CoverPoint::new">#</a></div>
+<div class="api-desc"><p>Create a coverpoint with named bin definitions.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-coverpoint-sample">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn CoverPoint::sample(Self, Int32) -&gt; Array[String]</span><a class="anchor" href="#moontest-diff-coverpoint-sample" aria-label="Link to CoverPoint::sample">#</a></div>
+<div class="api-desc"><p>Sample an integer value against all bins, recording transitions and illegal hits.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-coverpoint-uncovered-bins">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn CoverPoint::uncovered_bins(Self) -&gt; Array[String]</span><a class="anchor" href="#moontest-diff-coverpoint-uncovered-bins" aria-label="Link to CoverPoint::uncovered_bins">#</a></div>
+<div class="api-desc"><p>Return names of coverable (non-ignore, non-illegal) bins with zero hits.</p></div>
+</article>
+<article class="api-entry" id="moontest-diff-cross">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct Cross {</span><a class="anchor" href="#moontest-diff-cross" aria-label="Link to Cross">#</a></div>
+<div class="api-desc"><p>Two-dimensional Cartesian cross coverage between two sets of bin labels.</p></div>
+<ul class="api-members">
+<li><span class="m-name">name : String</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-diff-cross-coverage-ratio">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Cross::coverage_ratio(Self) -&gt; Double</span><a class="anchor" href="#moontest-diff-cross-coverage-ratio" aria-label="Link to Cross::coverage_ratio">#</a></div>
+<div class="api-desc"><p>Fraction of Cartesian pairs hit at least once.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-cross-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Cross::new(String, Array[String], Array[String]) -&gt; Self</span><a class="anchor" href="#moontest-diff-cross-new" aria-label="Link to Cross::new">#</a></div>
+<div class="api-desc"><p>Create a cross coverage table over <code>bins_a x bins_b</code>.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-cross-sample">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Cross::sample(Self, String, String) -&gt; Unit</span><a class="anchor" href="#moontest-diff-cross-sample" aria-label="Link to Cross::sample">#</a></div>
+<div class="api-desc"><p>Record a simultaneous hit of <code>(a, b)</code>.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-cross-uncovered-pairs">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn Cross::uncovered_pairs(Self) -&gt; Array[String]</span><a class="anchor" href="#moontest-diff-cross-uncovered-pairs" aria-label="Link to Cross::uncovered_pairs">#</a></div>
+<div class="api-desc"><p>List every Cartesian pair <code>(a, b)</code> that has not yet been hit.</p></div>
 </article>
 <article class="api-entry" id="moontest-diff-deviationentry">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct DeviationEntry {</span><a class="anchor" href="#moontest-diff-deviationentry" aria-label="Link to DeviationEntry">#</a></div>
@@ -972,15 +1510,60 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn DiffRunner::run_classified(Self, Array[&amp;Subject], @json.Json, classify? : (Error) -&gt; @moonward.ErrorClass) -&gt; (DiffOutcome, Array[SubjectFault]) raise</span><a class="anchor" href="#moontest-diff-diffrunner-run-classified" aria-label="Link to DiffRunner::run_classified">#</a></div>
 <div class="api-desc"><p>Run subjects while classifying and waiving per-subject faults.</p></div>
 </article>
+<article class="api-entry" id="moontest-diff-dualcoveragereport">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct DualCoverageReport {</span><a class="anchor" href="#moontest-diff-dualcoveragereport" aria-label="Link to DualCoverageReport">#</a></div>
+<div class="api-desc"><p>Merged dual-dimensional coverage report combining functional and line coverage.</p></div>
+<ul class="api-members">
+<li><span class="m-name">functional_ratio : Double</span></li>
+<li><span class="m-name">line_ratio : Double</span></li>
+<li><span class="m-name">combined_ok : Bool</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-diff-phase">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum Phase {</span><a class="anchor" href="#moontest-diff-phase" aria-label="Link to Phase">#</a></div>
+<div class="api-desc"><p>UVM verification lifecycle phase.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Build</span></li>
+<li><span class="m-name">Connect</span></li>
+<li><span class="m-name">Run</span></li>
+<li><span class="m-name">Check</span></li>
+<li><span class="m-name">Report</span></li>
+</ul>
+</article>
 <article class="api-entry" id="moontest-diff-subjectfault">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct SubjectFault {</span><a class="anchor" href="#moontest-diff-subjectfault" aria-label="Link to SubjectFault">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug)</div></div>
 <div class="api-desc"><p>Typed execution fault attributed to one subject.</p></div>
 <ul class="api-members">
 <li><span class="m-name">subject : String</span></li>
 <li><span class="m-name">kind : @moonward.ErrorClass</span></li>
 <li><span class="m-name">detail : String</span></li>
 </ul>
+</article>
+<article class="api-entry" id="moontest-diff-uvmagent">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct UvmAgent {</span><a class="anchor" href="#moontest-diff-uvmagent" aria-label="Link to UvmAgent">#</a></div>
+<div class="api-desc"><p>Composite UVM verification agent pairing an optional driver with a monitor.</p></div>
+<ul class="api-members">
+<li><span class="m-name">name : String</span></li>
+<li><span class="m-name">mode : AgentMode</span></li>
+<li><span class="m-name">driver : &amp;UvmDriver?</span></li>
+<li><span class="m-name">monitor : &amp;UvmMonitor</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-diff-uvmagent-active">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn UvmAgent::active(String, &amp;UvmDriver, &amp;UvmMonitor) -&gt; Self</span><a class="anchor" href="#moontest-diff-uvmagent-active" aria-label="Link to UvmAgent::active">#</a></div>
+<div class="api-desc"><p>Construct an active agent containing both driver and monitor.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-uvmagent-drive">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn UvmAgent::drive(Self, @json.Json) -&gt; Bool raise</span><a class="anchor" href="#moontest-diff-uvmagent-drive" aria-label="Link to UvmAgent::drive">#</a></div>
+<div class="api-desc"><p>Drive <code>stim</code> when the agent is active.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-uvmagent-observe">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn UvmAgent::observe(Self) -&gt; @json.Json? raise</span><a class="anchor" href="#moontest-diff-uvmagent-observe" aria-label="Link to UvmAgent::observe">#</a></div>
+<div class="api-desc"><p>Sample one observation from the agent monitor.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-uvmagent-passive">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn UvmAgent::passive(String, &amp;UvmMonitor) -&gt; Self</span><a class="anchor" href="#moontest-diff-uvmagent-passive" aria-label="Link to UvmAgent::passive">#</a></div>
+<div class="api-desc"><p>Construct a passive observe-only agent.</p></div>
 </article>
 </div>
 <div class="api-group">
@@ -1018,11 +1601,27 @@
 <div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn reset(Self) -&gt; Unit = _</span><a class="anchor" href="#moontest-diff-subject-reset" aria-label="Link to Subject::reset">#</a></div>
 <div class="api-desc"><p>Reset any per-run state before a fresh comparison.</p></div>
 </article>
+<article class="api-entry" id="moontest-diff-uvmdriver">
+<div class="api-sig"><span class="api-kind kind-type">trait</span><span class="sig-text">pub(open) trait UvmDriver {</span><a class="anchor" href="#moontest-diff-uvmdriver" aria-label="Link to UvmDriver">#</a></div>
+<div class="api-desc"><p>UVM-style driver interface converting stimulus transactions into bus/bundle activity.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-uvmdriver-drive">
+<div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn drive(Self, @json.Json) -&gt; Unit raise</span><a class="anchor" href="#moontest-diff-uvmdriver-drive" aria-label="Link to UvmDriver::drive">#</a></div>
+<div class="api-desc"><p>Drive one stimulus transaction onto the target interface.</p></div>
+</article>
+<article class="api-entry" id="moontest-diff-uvmmonitor">
+<div class="api-sig"><span class="api-kind kind-type">trait</span><span class="sig-text">pub(open) trait UvmMonitor {</span><a class="anchor" href="#moontest-diff-uvmmonitor" aria-label="Link to UvmMonitor">#</a></div>
+<div class="api-desc"><p>UVM-style monitor interface observing completed transactions.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-diff-uvmmonitor-sample">
+<div class="api-sig"><span class="api-kind kind-value">method</span><span class="sig-text">fn sample(Self) -&gt; @json.Json? raise</span><a class="anchor" href="#moontest-diff-uvmmonitor-sample" aria-label="Link to UvmMonitor::sample">#</a></div>
+<div class="api-desc"><p>Sample one observed transaction if available.</p></div>
+</article>
 </div>
 </section>
 <section class="api-pkg" id="pkg-moontest-prove">
 <header class="pkg-head">
-<span class="plate-no">Plate IV · 7 entries</span>
+<span class="plate-no">Plate IV · 24 entries</span>
 <h2>moonbitstack/moontest/prove</h2>
 <div class="pkg-path">package "moonbitstack/moontest/prove" · src/prove/moon.pkg</div>
 <p>The isolated formal layer: <code>moon prove</code> report parsing, SMT-LIB refutation and counterexample checks through <code>moonsmt</code>, compile-fail diagnostics, mutation kill gates, and benchmark regression gates.</p>
@@ -1049,16 +1648,111 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn find_counterexample(StringView) -&gt; Bool raise</span><a class="anchor" href="#moontest-prove-find-counterexample" aria-label="Link to find_counterexample">#</a></div>
 <div class="api-desc"><p>Solve an SMT-LIB script and return whether the final answer is <code>sat</code>.</p></div>
 </article>
+<article class="api-entry" id="moontest-prove-mann-whitney-u">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn mann_whitney_u(BenchSample, BenchSample) -&gt; Double</span><a class="anchor" href="#moontest-prove-mann-whitney-u" aria-label="Link to mann_whitney_u">#</a></div>
+<div class="api-desc"><p>Non-parametric Mann-Whitney U test comparing <code>current</code> against <code>baseline</code>.</p></div>
+</article>
 <article class="api-entry" id="moontest-prove-parse-prove-json">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn parse_prove_json(StringView) -&gt; ProveReport raise</span><a class="anchor" href="#moontest-prove-parse-prove-json" aria-label="Link to parse_prove_json">#</a></div>
 <div class="api-desc"><p>Parse the JSON report emitted by <code>moon prove</code> in commented JSON mode.</p></div>
 </article>
+<article class="api-entry" id="moontest-prove-parse-smt-model">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn parse_smt_model(Array[String]) -&gt; Map[String, String]</span><a class="anchor" href="#moontest-prove-parse-smt-model" aria-label="Link to parse_smt_model">#</a></div>
+<div class="api-desc"><p>Extract <code>(name -&gt; value)</code> assignments from SMT-LIB <code>(get-model)</code> output lines.</p></div>
+</article>
+<article class="api-entry" id="moontest-prove-solve-with-model">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn solve_with_model(StringView) -&gt; (String, Map[String, String]) raise</span><a class="anchor" href="#moontest-prove-solve-with-model" aria-label="Link to solve_with_model">#</a></div>
+<div class="api-desc"><p>Run an SMT-LIB script appending <code>(get-model)</code> and return <code>(status, model_map)</code>.</p></div>
+</article>
+<article class="api-entry" id="moontest-prove-verify-invariant">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn verify_invariant(StringView, StringView, prop_witness? : () -&gt; String?) -&gt; ProveOutcome</span><a class="anchor" href="#moontest-prove-verify-invariant" aria-label="Link to verify_invariant">#</a></div>
+<div class="api-desc"><p>Three-track verifier: deductive report, bounded SMT search, then optional property witness.</p></div>
+</article>
+<article class="api-entry" id="moontest-prove-welch-t-test">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn welch_t_test(BenchSample, BenchSample, t_critical? : Double) -&gt; WelchResult</span><a class="anchor" href="#moontest-prove-welch-t-test" aria-label="Link to welch_t_test">#</a></div>
+<div class="api-desc"><p>Run a one-sided Welch's t-test checking whether <code>current</code> is significantly slower than <code>baseline</code>.</p></div>
+</article>
 </div>
 <div class="api-group">
 <h3 class="api-group-title" id="moontest-prove-group-types">Types</h3>
+<article class="api-entry" id="moontest-prove-benchsample">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct BenchSample {</span><a class="anchor" href="#moontest-prove-benchsample" aria-label="Link to BenchSample">#</a></div>
+<div class="api-desc"><p>Statistical summary of repeated benchmark latency observations (nanoseconds).</p></div>
+<ul class="api-members">
+<li><span class="m-name">samples : Array[Double]</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-prove-benchsample-mean">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn BenchSample::mean(Self) -&gt; Double</span><a class="anchor" href="#moontest-prove-benchsample-mean" aria-label="Link to BenchSample::mean">#</a></div>
+<div class="api-desc"><p>Sample mean.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prove-benchsample-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn BenchSample::new(Array[Double]) -&gt; Self</span><a class="anchor" href="#moontest-prove-benchsample-new" aria-label="Link to BenchSample::new">#</a></div>
+<div class="api-desc"><p>Build a benchmark sample set.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prove-benchsample-variance">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn BenchSample::variance(Self) -&gt; Double</span><a class="anchor" href="#moontest-prove-benchsample-variance" aria-label="Link to BenchSample::variance">#</a></div>
+<div class="api-desc"><p>Unbiased sample variance (<code>n - 1</code> denominator).</p></div>
+</article>
+<article class="api-entry" id="moontest-prove-compilefailexpect">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct CompileFailExpect {</span><a class="anchor" href="#moontest-prove-compilefailexpect" aria-label="Link to CompileFailExpect">#</a></div>
+<div class="api-desc"><p>Expected diagnostic specification modeled after <code>trybuild</code> negative compile tests.</p></div>
+<ul class="api-members">
+<li><span class="m-name">case_name : String</span></li>
+<li><span class="m-name">error_code : String</span></li>
+<li><span class="m-name">line_hint : Int32</span></li>
+<li><span class="m-name">expected_msg : String</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prove-compilefailsuite">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct CompileFailSuite {</span><a class="anchor" href="#moontest-prove-compilefailsuite" aria-label="Link to CompileFailSuite">#</a></div>
+<div class="api-desc"><p>Suite verifying stderr diagnostics against expected error codes, lines, and messages.</p></div>
+<ul class="api-members">
+<li><span class="m-name">cases : Array[CompileFailExpect]</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-prove-compilefailsuite-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn CompileFailSuite::new(Array[CompileFailExpect]) -&gt; Self</span><a class="anchor" href="#moontest-prove-compilefailsuite-new" aria-label="Link to CompileFailSuite::new">#</a></div>
+<div class="api-desc"><p>Create a <code>CompileFailSuite</code> from expected diagnostic cases.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-prove-compilefailsuite-verify-case">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn CompileFailSuite::verify_case(Self, String, String) -&gt; Array[String]</span><a class="anchor" href="#moontest-prove-compilefailsuite-verify-case" aria-label="Link to CompileFailSuite::verify_case">#</a></div>
+<div class="api-desc"><p>Verify one case's stderr output, returning any mismatch descriptions.</p></div>
+</article>
+<article class="api-entry" id="moontest-prove-mutationkind">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum MutationKind {</span><a class="anchor" href="#moontest-prove-mutationkind" aria-label="Link to MutationKind">#</a></div>
+<div class="api-desc"><p>Category of source-level mutation operator audited by <code>MutationPlan</code>.</p></div>
+<ul class="api-members">
+<li><span class="m-name">ArithSwap</span></li>
+<li><span class="m-name">RelBoundary</span></li>
+<li><span class="m-name">BoolNegate</span></li>
+<li><span class="m-name">EarlyReturn</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prove-mutationsite">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct MutationSite {</span><a class="anchor" href="#moontest-prove-mutationsite" aria-label="Link to MutationSite">#</a></div>
+<div class="api-desc"><p>One concrete mutation site discovered in source text.</p></div>
+<ul class="api-members">
+<li><span class="m-name">id : String</span></li>
+<li><span class="m-name">file : String</span></li>
+<li><span class="m-name">line : Int32</span></li>
+<li><span class="m-name">kind : MutationKind</span></li>
+<li><span class="m-name">original : String</span></li>
+<li><span class="m-name">mutated : String</span></li>
+<li><span class="m-name">killed_by : String?</span></li>
+</ul>
+</article>
+<article class="api-entry" id="moontest-prove-proveoutcome">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum ProveOutcome {</span><a class="anchor" href="#moontest-prove-proveoutcome" aria-label="Link to ProveOutcome">#</a></div>
+<div class="api-desc"><p>Combined certificate produced by the three-track <code>verify_invariant</code> orchestrator.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Proved(track~ : String)</span></li>
+<li><span class="m-name">Counterexample(track~ : String, witness~ : String)</span></li>
+<li><span class="m-name">Unknown(reason~ : String)</span></li>
+</ul>
+</article>
 <article class="api-entry" id="moontest-prove-provereport">
 <div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct ProveReport {</span><a class="anchor" href="#moontest-prove-provereport" aria-label="Link to ProveReport">#</a></div>
-<div class="api-attrs"><div>#derive(Eq, @debug.Debug)</div></div>
 <div class="api-desc"><p>Summary parsed from <code>moon prove --output-json</code>.</p></div>
 <ul class="api-members">
 <li><span class="m-name">total : Int32</span></li>
@@ -1066,17 +1760,31 @@
 <li><span class="m-name">failed : Int32</span></li>
 </ul>
 </article>
+<article class="api-entry" id="moontest-prove-welchresult">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub(all) struct WelchResult {</span><a class="anchor" href="#moontest-prove-welchresult" aria-label="Link to WelchResult">#</a></div>
+<div class="api-desc"><p>Result of Welch's unequal-variance t-test comparing baseline vs current samples.</p></div>
+<ul class="api-members">
+<li><span class="m-name">t_stat : Double</span></li>
+<li><span class="m-name">baseline_mean : Double</span></li>
+<li><span class="m-name">current_mean : Double</span></li>
+<li><span class="m-name">regressed : Bool</span></li>
+</ul>
+</article>
 </div>
 </section>
 <section class="api-pkg" id="pkg-moontest-bare">
 <header class="pkg-head">
-<span class="plate-no">Plate V · 4 entries</span>
+<span class="plate-no">Plate V · 15 entries</span>
 <h2>moonbitstack/moontest/bare</h2>
 <div class="pkg-path">package "moonbitstack/moontest/bare" · src/bare/moon.pkg</div>
 <p>Zero-OS and bare-metal harness pieces: <code>BareCase</code> suites, line-oriented <code>ConsoleSink</code> implementations, and an in-memory ring sink for exit-code and TAP assertions.</p>
 </header>
 <div class="api-group">
 <h3 class="api-group-title" id="moontest-bare-group-values">Values</h3>
+<article class="api-entry" id="moontest-bare-run-bare-qemu">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn run_bare_qemu(Array[BareCase], MmioUartSink, SifiveFinisher) -&gt; Int32</span><a class="anchor" href="#moontest-bare-run-bare-qemu" aria-label="Link to run_bare_qemu">#</a></div>
+<div class="api-desc"><p>Run bare cases over <code>MmioUartSink</code>, signal <code>SifiveFinisher</code>, and return exit code.</p></div>
+</article>
 <article class="api-entry" id="moontest-bare-run-bare-suite">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn run_bare_suite(Array[BareCase], &amp;ConsoleSink) -&gt; Int32</span><a class="anchor" href="#moontest-bare-run-bare-suite" aria-label="Link to run_bare_suite">#</a></div>
 <div class="api-desc"><p>Run bare cases, write a TAP report to <code>sink</code>, and return a process exit code.</p></div>
@@ -1091,6 +1799,64 @@
 <li><span class="m-name">name : String</span></li>
 <li><span class="m-name">run : () -&gt; Bool</span></li>
 </ul>
+</article>
+<article class="api-entry" id="moontest-bare-mmiouartsink">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct MmioUartSink {</span><a class="anchor" href="#moontest-bare-mmiouartsink" aria-label="Link to MmioUartSink">#</a></div>
+<div class="api-desc"><p>Bare-metal console sink writing UTF-8 bytes to an <code>@moonreg.MmioBus</code> UART register.</p></div>
+<ul class="api-members">
+<li><span class="m-name">bus : &amp;@spec.MmioBus</span></li>
+<li><span class="m-name">base : UInt64</span></li>
+<li><span class="m-name">kind : UartKind</span></li>
+</ul>
+<div class="api-impls">Implements: <span>@moontest.Reporter</span>, <span>ConsoleSink</span></div>
+</article>
+<article class="api-entry is-method" id="moontest-bare-mmiouartsink-bytes-written">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn MmioUartSink::bytes_written(Self) -&gt; Int32</span><a class="anchor" href="#moontest-bare-mmiouartsink-bytes-written" aria-label="Link to MmioUartSink::bytes_written">#</a></div>
+<div class="api-desc"><p>Number of bytes written through the UART THR/DR register.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-bare-mmiouartsink-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn MmioUartSink::new(&amp;@spec.MmioBus, kind? : UartKind, base? : UInt64) -&gt; Self</span><a class="anchor" href="#moontest-bare-mmiouartsink-new" aria-label="Link to MmioUartSink::new">#</a></div>
+<div class="api-desc"><p>Create a UART console sink bound to <code>bus</code> at <code>base</code> (defaults to QEMU <code>virt</code> address).</p></div>
+</article>
+<article class="api-entry" id="moontest-bare-semihostcall">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum SemihostCall {</span><a class="anchor" href="#moontest-bare-semihostcall" aria-label="Link to SemihostCall">#</a></div>
+<div class="api-desc"><p>Semihosting trap call identifier for RISC-V (<code>ebreak</code>) and ARM64 (<code>HLT #0xF000</code>).</p></div>
+<ul class="api-members">
+<li><span class="m-name">SysWrite0</span></li>
+<li><span class="m-name">SysExitExtended</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-bare-semihostcall-opcode">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn SemihostCall::opcode(Self) -&gt; UInt32</span><a class="anchor" href="#moontest-bare-semihostcall-opcode" aria-label="Link to SemihostCall::opcode">#</a></div>
+<div class="api-desc"><p>Numeric ABI opcode for a semihosting call.</p></div>
+</article>
+<article class="api-entry" id="moontest-bare-sifivefinisher">
+<div class="api-sig"><span class="api-kind kind-type">struct</span><span class="sig-text">pub struct SifiveFinisher {</span><a class="anchor" href="#moontest-bare-sifivefinisher" aria-label="Link to SifiveFinisher">#</a></div>
+<div class="api-desc"><p>SiFive <code>test</code> finisher MMIO device used by QEMU <code>virt</code> to report pass/fail exit codes.</p></div>
+<ul class="api-members">
+<li><span class="m-name">bus : &amp;@spec.MmioBus</span></li>
+<li><span class="m-name">addr : UInt64</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-bare-sifivefinisher-exit">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn SifiveFinisher::exit(Self, Int32) -&gt; UInt32</span><a class="anchor" href="#moontest-bare-sifivefinisher-exit" aria-label="Link to SifiveFinisher::exit">#</a></div>
+<div class="api-desc"><p>Emit <code>0x5555</code> for exit code <code>0</code>, or <code>(code &lt;&lt; 16) | 0x3333</code> for failure.</p></div>
+</article>
+<article class="api-entry is-method" id="moontest-bare-sifivefinisher-new">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn SifiveFinisher::new(&amp;@spec.MmioBus, addr? : UInt64) -&gt; Self</span><a class="anchor" href="#moontest-bare-sifivefinisher-new" aria-label="Link to SifiveFinisher::new">#</a></div>
+<div class="api-desc"><p>Bind a SiFive finisher at <code>addr</code> (QEMU RISC-V <code>virt</code> default: <code>0x10_0000</code>).</p></div>
+</article>
+<article class="api-entry" id="moontest-bare-uartkind">
+<div class="api-sig"><span class="api-kind kind-type">enum</span><span class="sig-text">pub(all) enum UartKind {</span><a class="anchor" href="#moontest-bare-uartkind" aria-label="Link to UartKind">#</a></div>
+<div class="api-desc"><p>Hardware UART register map supported by <code>MmioUartSink</code>.</p></div>
+<ul class="api-members">
+<li><span class="m-name">Ns16550a</span></li>
+<li><span class="m-name">ArmPl011</span></li>
+</ul>
+</article>
+<article class="api-entry is-method" id="moontest-bare-uartkind-default-base">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn UartKind::default_base(Self) -&gt; UInt64</span><a class="anchor" href="#moontest-bare-uartkind-default-base" aria-label="Link to UartKind::default_base">#</a></div>
+<div class="api-desc"><p>Default MMIO base address for the given QEMU <code>virt</code> UART peripheral.</p></div>
 </article>
 </div>
 <div class="api-group">
@@ -1107,7 +1873,7 @@
 </section>
 <section class="api-pkg" id="pkg-moontest-laws">
 <header class="pkg-head">
-<span class="plate-no">Plate VI · 3 entries</span>
+<span class="plate-no">Plate VI · 7 entries</span>
 <h2>moonbitstack/moontest/laws</h2>
 <div class="pkg-path">package "moonbitstack/moontest/laws" · src/laws/moon.pkg</div>
 <p>Formal laws for quorum thresholds and bisection shrinking, accepted by <code>moon prove</code> and exercised by ordinary tests as well.</p>
@@ -1118,13 +1884,29 @@
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn has_quorum(Int32, Int32) -&gt; Bool</span><a class="anchor" href="#moontest-laws-has-quorum" aria-label="Link to has_quorum">#</a></div>
 <div class="api-desc"><p>Return whether <code>agree</code> of <code>total</code> votes reaches quorum.</p></div>
 </article>
+<article class="api-entry" id="moontest-laws-normalizer-transitive">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn normalizer_transitive(Int32, Int32, Int32) -&gt; Bool</span><a class="anchor" href="#moontest-laws-normalizer-transitive" aria-label="Link to normalizer_transitive">#</a></div>
+<div class="api-desc"><p>Canonical normalizer equivalence is transitive over integer canonical codes.</p></div>
+</article>
+<article class="api-entry" id="moontest-laws-quorum-intersection">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn quorum_intersection(Int32, Int32, Int32) -&gt; Bool</span><a class="anchor" href="#moontest-laws-quorum-intersection" aria-label="Link to quorum_intersection">#</a></div>
+<div class="api-desc"><p>Any two strict majority quorums overlap (their sum strictly exceeds <code>total</code>).</p></div>
+</article>
 <article class="api-entry" id="moontest-laws-quorum-threshold">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn quorum_threshold(Int32) -&gt; Int32</span><a class="anchor" href="#moontest-laws-quorum-threshold" aria-label="Link to quorum_threshold">#</a></div>
 <div class="api-desc"><p>Minimum majority threshold for <code>total</code> voters: <code>total / 2 + 1</code>.</p></div>
 </article>
+<article class="api-entry" id="moontest-laws-shortlex-decreases">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn shortlex_decreases(Int32, Int32, Int32, Int32) -&gt; Bool</span><a class="anchor" href="#moontest-laws-shortlex-decreases" aria-label="Link to shortlex_decreases">#</a></div>
+<div class="api-desc"><p>Conjecture shortlex shrink strictly decreases length or preserves length with smaller head.</p></div>
+</article>
 <article class="api-entry" id="moontest-laws-shrink-step">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn shrink_step(Int32, Int32) -&gt; Int32</span><a class="anchor" href="#moontest-laws-shrink-step" aria-label="Link to shrink_step">#</a></div>
 <div class="api-desc"><p>Bisect <code>current</code> toward <code>target</code>, never crossing below <code>target</code>.</p></div>
+</article>
+<article class="api-entry" id="moontest-laws-sim-clock-monotonic">
+<div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn sim_clock_monotonic(Int32, Int32, Int32) -&gt; Bool</span><a class="anchor" href="#moontest-laws-sim-clock-monotonic" aria-label="Link to sim_clock_monotonic">#</a></div>
+<div class="api-desc"><p>SimClock advances monotonically for any non-negative tick delta.</p></div>
 </article>
 </div>
 </section>
@@ -1139,7 +1921,7 @@
 <h3 class="api-group-title" id="moontest-cmd-test-group-values">Values</h3>
 <article class="api-entry" id="moontest-cmd-test-expand-test-attr">
 <div class="api-sig"><span class="api-kind kind-value">fn</span><span class="sig-text">pub fn expand_test_attr(attr : String, fn_name : String) -&gt; String</span><a class="anchor" href="#moontest-cmd-test-expand-test-attr" aria-label="Link to expand_test_attr">#</a></div>
-<div class="api-desc"><p>Expand a supported <code>#test.*</code> annotation name into the source comment emitted for a function.</p></div>
+<div class="api-desc"><p>Expand a supported <code>#test.*</code> annotation name into executable MoonBit source code.</p></div>
 </article>
 </div>
 </section>

@@ -2,10 +2,14 @@
 package "moonbitstack/moontest/bare"
 
 import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonreg/spec",
   "moonbitstack/moontest",
 }
 
 // Values
+pub fn run_bare_qemu(Array[BareCase], MmioUartSink, SifiveFinisher) -> Int32
+
 pub fn run_bare_suite(Array[BareCase], &ConsoleSink) -> Int32
 
 // Errors
@@ -16,11 +20,43 @@ pub(all) struct BareCase {
   run : () -> Bool
 }
 
+pub struct MmioUartSink {
+  bus : &@spec.MmioBus
+  base : UInt64
+  kind : UartKind
+  // private fields
+}
+pub fn MmioUartSink::bytes_written(Self) -> Int32
+pub fn MmioUartSink::new(&@spec.MmioBus, kind? : UartKind, base? : UInt64) -> Self
+pub impl @moontest.Reporter for MmioUartSink
+pub impl ConsoleSink for MmioUartSink
+
 type RingConsoleSink
 pub fn RingConsoleSink::new() -> Self
 pub fn RingConsoleSink::snapshot(Self) -> Array[String]
 pub impl @moontest.Reporter for RingConsoleSink
 pub impl ConsoleSink for RingConsoleSink
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SemihostCall {
+  SysWrite0
+  SysExitExtended
+}
+pub fn SemihostCall::opcode(Self) -> UInt32
+
+pub struct SifiveFinisher {
+  bus : &@spec.MmioBus
+  addr : UInt64
+}
+pub fn SifiveFinisher::exit(Self, Int32) -> UInt32
+pub fn SifiveFinisher::new(&@spec.MmioBus, addr? : UInt64) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UartKind {
+  Ns16550a
+  ArmPl011
+}
+pub fn UartKind::default_base(Self) -> UInt64
 
 // Type aliases
 

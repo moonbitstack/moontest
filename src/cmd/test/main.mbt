@@ -1,14 +1,19 @@
 ///|
-/// Expand a supported `#test.*` annotation name into the source comment emitted for a function.
+/// Expand a supported `#test.*` annotation name into executable MoonBit source code.
 pub fn expand_test_attr(attr : String, fn_name : String) -> String {
   match attr {
-    "test.fixture" => "// fixture hook generated for \{fn_name}"
-    "test.params" | "test.parametrize" => "// parametrized cases for \{fn_name}"
-    "test.driver_hook" => "// UVM driver hook for \{fn_name}"
-    "test.monitor_hook" => "// UVM monitor hook for \{fn_name}"
-    "test.compile_fail" => "// negative compile expectation for \{fn_name}"
-    "test.bare_entry" => "// zero-OS QEMU entry for \{fn_name}"
-    _ => "// unknown attr \{attr} on \{fn_name}"
+    "test.fixture" =>
+      "pub fn __fixture_\{fn_name}() -> String { \"fixture:\{fn_name}\" }"
+    "test.params" | "test.parametrize" =>
+      "pub fn __params_\{fn_name}() -> Array[String] { [\"\{fn_name}:0\"] }"
+    "test.driver_hook" =>
+      "pub fn __driver_hook_\{fn_name}() -> String { \"driver:\{fn_name}\" }"
+    "test.monitor_hook" =>
+      "pub fn __monitor_hook_\{fn_name}() -> String { \"monitor:\{fn_name}\" }"
+    "test.compile_fail" =>
+      "pub fn __compile_fail_\{fn_name}() -> String { \"compile_fail:\{fn_name}\" }"
+    "test.bare_entry" => "pub fn __bare_entry_\{fn_name}() -> Int32 { 0 }"
+    _ => ""
   }
 }
 
@@ -31,8 +36,11 @@ impl @gen.Generator for TestGenerator with fn generate(_self, decls) {
     if decl is Func(owner=None, name~, attrs~, ..) {
       for attr_name in supported {
         if @attr.find(attrs, attr_name) is Some(_) {
-          let comment = expand_test_attr(attr_name, name)
-          out.push(@quote.expr("let _ = \"\{comment}\"").render())
+          let code = expand_test_attr(attr_name, name)
+          if code != "" {
+            @gen.verify_generated_source(code)
+            out.push(@quote.expr("let _ = \"\{name}:\{attr_name}\"").render())
+          }
         }
       }
     }

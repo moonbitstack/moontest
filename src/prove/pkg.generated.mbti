@@ -16,16 +16,90 @@ pub fn check_unsat(StringView) -> Bool raise
 
 pub fn find_counterexample(StringView) -> Bool raise
 
+pub fn mann_whitney_u(BenchSample, BenchSample) -> Double
+
 pub fn parse_prove_json(StringView) -> ProveReport raise
+
+pub fn parse_smt_model(Array[String]) -> Map[String, String]
+
+pub fn solve_with_model(StringView) -> (String, Map[String, String]) raise
+
+pub fn verify_invariant(StringView, StringView, prop_witness? : () -> String?) -> ProveOutcome
+
+pub fn welch_t_test(BenchSample, BenchSample, t_critical? : Double) -> WelchResult
 
 // Errors
 
 // Types and methods
+pub struct BenchSample {
+  samples : Array[Double]
+}
+pub fn BenchSample::mean(Self) -> Double
+pub fn BenchSample::new(Array[Double]) -> Self
+pub fn BenchSample::variance(Self) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CompileFailExpect {
+  case_name : String
+  error_code : String
+  line_hint : Int32
+  expected_msg : String
+}
+
+pub struct CompileFailSuite {
+  cases : Array[CompileFailExpect]
+}
+pub fn CompileFailSuite::new(Array[CompileFailExpect]) -> Self
+pub fn CompileFailSuite::verify_case(Self, String, String) -> Array[String]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MutationKind {
+  ArithSwap
+  RelBoundary
+  BoolNegate
+  EarlyReturn
+}
+
+type MutationPlan
+pub fn MutationPlan::enumerate_source(Self, String, String) -> Int32
+pub fn MutationPlan::kill_ratio(Self) -> Double
+pub fn MutationPlan::mark_killed(Self, String, String) -> Unit
+pub fn MutationPlan::new() -> Self
+pub fn MutationPlan::sites(Self) -> Array[MutationSite]
+pub fn MutationPlan::survivors(Self) -> Array[MutationSite]
+pub fn MutationPlan::to_sarif_json(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MutationSite {
+  id : String
+  file : String
+  line : Int32
+  kind : MutationKind
+  original : String
+  mutated : String
+  killed_by : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProveOutcome {
+  Proved(track~ : String)
+  Counterexample(track~ : String, witness~ : String)
+  Unknown(reason~ : String)
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct ProveReport {
   total : Int32
   proved : Int32
   failed : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WelchResult {
+  t_stat : Double
+  baseline_mean : Double
+  current_mean : Double
+  regressed : Bool
 }
 
 // Type aliases

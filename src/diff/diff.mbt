@@ -45,13 +45,6 @@ impl Subject with fn invoke_async(self, input) {
 }
 
 ///|
-/// Stateful authoritative reference model stepped per stimulus.
-pub(open) trait RefModel: Subject {
-  /// Advance the reference model by one stimulus and return its expected output.
-  fn step_model(Self, Json) -> Json raise
-}
-
-///|
 /// Recording or replay policy for a cassette.
 #derive(Eq, @debug.Debug)
 pub(all) enum CassetteMode {
@@ -164,11 +157,41 @@ pub fn DeviationRegistry::is_known(
 }
 
 ///|
+/// Return whether `(id, subject)` has an unresolved known deviation entry.
+pub fn DeviationRegistry::is_known_for(
+  self : DeviationRegistry,
+  id : String,
+  subject : String,
+) -> Bool {
+  for e in self.entries {
+    if e.id == id && e.subject == subject && !e.resolved {
+      return true
+    }
+  }
+  false
+}
+
+///|
 /// Return a copy of all registered deviation entries.
 pub fn DeviationRegistry::entries(
   self : DeviationRegistry,
 ) -> Array[DeviationEntry] {
   self.entries.copy()
+}
+
+///|
+/// Detect subjects that passed despite having unresolved entries in the deviation ledger.
+pub fn DeviationRegistry::unexpected_passes(
+  self : DeviationRegistry,
+  passing_subjects : Array[String],
+) -> Array[String] {
+  let out : Array[String] = []
+  for name in passing_subjects {
+    if self.is_known(name) {
+      out.push(name)
+    }
+  }
+  out
 }
 
 ///|
@@ -354,161 +377,4 @@ pub fn DiffRunner::run(
       }
     }
   }
-}
-
-///|
-/// pytoffee/UVM transaction-level scoreboard & functional coverage primitives.
-
-///|
-/// Transaction scoreboard comparing device output against a `RefModel`.
-struct Scoreboard {
-  ref_model : &RefModel
-  mut checked : Int32
-  mismatches : Array[String]
-}
-
-///|
-/// Create a scoreboard bound to `ref_model`.
-pub fn Scoreboard::new(ref_model : &RefModel) -> Scoreboard {
-  { ref_model, checked: 0, mismatches: [], }
-}
-
-///|
-/// Step the reference model on `stimulus` and compare its output with `dut_out`.
-pub fn Scoreboard::check_tx(
-  self : Scoreboard,
-  stimulus : Json,
-  dut_out : Json,
-) -> Bool raise {
-  let expected = self.ref_model.step_model(stimulus)
-  self.checked = self.checked + 1
-  if @moonjson.dumps(expected) != @moonjson.dumps(dut_out) {
-    self.mismatches.push(
-      "tx #\{self.checked}: expected \{@moonjson.dumps(expected)}, got \{@moonjson.dumps(dut_out)}",
-    )
-    return false
-  }
-  true
-}
-
-///|
-/// Return a copy of recorded mismatch descriptions.
-pub fn Scoreboard::mismatches(self : Scoreboard) -> Array[String] {
-  self.mismatches.copy()
-}
-
-///|
-/// Functional coverage group counting samples per named bin.
-pub struct CovGroup {
-  name : String
-  priv bins : Map[String, Int32]
-}
-
-///|
-/// Create an empty coverage group.
-pub fn CovGroup::new(name : String) -> CovGroup {
-  { name, bins: Map([]), }
-}
-
-///|
-/// Record one hit for `bin_name`.
-pub fn CovGroup::sample(self : CovGroup, bin_name : String) -> Unit {
-  let prev = self.bins.get(bin_name).unwrap_or(0)
-  self.bins[bin_name] = prev + 1
-}
-
-///|
-/// Fraction of `expected_bins` that have at least one sample.
-pub fn CovGroup::hit_ratio(
-  self : CovGroup,
-  expected_bins : Array[String],
-) -> Double {
-  if expected_bins.length() == 0 {
-    return 1.0
-  }
-  let mut hit = 0
-  for b in expected_bins {
-    if self.bins.get(b).unwrap_or(0) > 0 {
-      hit = hit + 1
-    }
-  }
-  hit.to_double() / expected_bins.length().to_double()
-}
-
-///|
-/// Typed execution fault attributed to one subject.
-#derive(Eq, @debug.Debug)
-pub(all) struct SubjectFault {
-  subject : String
-  kind : @moonward.ErrorClass
-  detail : String
-}
-
-///|
-/// Map a subject execution error onto `moonward`'s tri-state `ErrorClass`.
-
-///|
-/// Map a subject execution error onto `moonward` error classes.
-pub fn classify_subject_error(err : Error) -> @moonward.ErrorClass {
-  match err {
-    @moontest.AssertionFailed(_) => @moonward.Refused
-    @moonward.Unavailable => @moonward.Broken
-    _ => @moonward.Broken
-  }
-}
-
-///|
-/// Run differential comparison while classifying per-subject execution errors via `@moonward.ErrorClass`.
-
-///|
-/// Run subjects while classifying and waiving per-subject faults.
-pub fn DiffRunner::run_classified(
-  self : DiffRunner,
-  subjects : Array[&Subject],
-  input : Json,
-  classify~ : (Error) -> @moonward.ErrorClass = classify_subject_error,
-) -> (DiffOutcome, Array[SubjectFault]) raise {
-  let ok_subjects : Array[&Subject] = []
-  let faults : Array[SubjectFault] = []
-  let mismatches : Array[String] = []
-  let waived : Array[String] = []
-  let is_waived = (name : String) => {
-    match self.deviations {
-      Some(reg) => reg.is_known(name)
-      None => false
-    }
-  }
-  for s in subjects {
-    try {
-      let _ = s.invoke(input)
-      ok_subjects.push(s)
-    } catch {
-      err => {
-        let kind = classify(err)
-        faults.push({ subject: s.name(), kind, detail: "\{err}", })
-        if is_waived(s.name()) {
-          waived.push(s.name())
-        } else {
-          mismatches.push("\{s.name()} fault(\{kind})")
-        }
-      }
-    }
-  }
-  if ok_subjects.length() == 0 {
-    return ({ passed: false, consensus: None, mismatches, waived, }, faults)
-  }
-  let base_res = self.run(ok_subjects, input)
-  for m in base_res.mismatches {
-    mismatches.push(m)
-  }
-  for w in base_res.waived {
-    waived.push(w)
-  }
-  let outcome : DiffOutcome = {
-    passed: mismatches.length() == 0 && base_res.passed,
-    consensus: base_res.consensus,
-    mismatches,
-    waived,
-  }
-  (outcome, faults)
 }

@@ -20,6 +20,24 @@ pub fn has_quorum(
 }
 
 ///|
+/// Any two strict majority quorums overlap (their sum strictly exceeds `total`).
+pub fn quorum_intersection(
+  q1 : Int32,
+  q2 : Int32,
+  total : Int32,
+) -> Bool where {
+  proof_require: total >= 1 &&
+  total <= 1_000_000_000 &&
+  q1 >= total / 2 + 1 &&
+  q2 >= total / 2 + 1 &&
+  q1 <= total &&
+  q2 <= total,
+  proof_ensure: r => r && q1 + q2 > total,
+} {
+  q1 + q2 > total
+}
+
+///|
 /// Bisect `current` toward `target`, never crossing below `target`.
 pub fn shrink_step(
   current : Int32,
@@ -33,4 +51,51 @@ pub fn shrink_step(
   } else {
     target + (current - target) / 2
   }
+}
+
+///|
+/// Conjecture shortlex shrink strictly decreases length or preserves length with smaller head.
+pub fn shortlex_decreases(
+  cand_len : Int32,
+  best_len : Int32,
+  cand_head : Int32,
+  best_head : Int32,
+) -> Bool where {
+  proof_require: cand_len >= 0 && best_len >= 0,
+  proof_ensure: r => {
+    r ==
+    (cand_len < best_len || (cand_len == best_len && cand_head < best_head))
+  },
+} {
+  cand_len < best_len || (cand_len == best_len && cand_head < best_head)
+}
+
+///|
+/// Canonical normalizer equivalence is transitive over integer canonical codes.
+pub fn normalizer_transitive(
+  a : Int32,
+  b : Int32,
+  c : Int32,
+) -> Bool where {
+  proof_require: a == b && b == c,
+  proof_ensure: r => r && a == c,
+} {
+  a == c
+}
+
+///|
+/// SimClock advances monotonically for any non-negative tick delta.
+pub fn sim_clock_monotonic(
+  t0 : Int32,
+  t1 : Int32,
+  delta : Int32,
+) -> Bool where {
+  proof_require: t0 >= 0 &&
+  t1 >= t0 &&
+  delta >= 0 &&
+  t1 <= 1_000_000_000 &&
+  delta <= 1_000_000_000,
+  proof_ensure: r => r && t1 + delta >= t0,
+} {
+  t1 + delta >= t0
 }

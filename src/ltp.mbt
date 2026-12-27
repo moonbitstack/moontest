@@ -188,3 +188,80 @@ pub impl Reporter for SarifReporter with fn format_report(_self, cases) {
   root["runs"] = Json::array([Json::object(run)])
   @moonjson.dumps(Json::object(root), indent=2)
 }
+
+///|
+/// Stability classification derived from initial and retry outcomes.
+#derive(Eq, @debug.Debug, ToJson, FromJson)
+pub(all) enum FlakyStatus {
+  Stable
+  Flaky
+  Quarantined
+}
+
+///|
+/// Classify whether a case is stable or flaky based on retry behavior.
+pub fn classify_flaky(passed_first : Bool, passed_retry : Bool) -> FlakyStatus {
+  if !passed_first && passed_retry {
+    Flaky
+  } else {
+    Stable
+  }
+}
+
+///|
+/// Partitioned test plan produced by Longest-Processing-Time-first balancing.
+pub(all) struct LptShardPlan {
+  shards : Array[Array[String]]
+  loads : Array[Double]
+}
+
+///|
+/// Balance `(case_id, duration_ms)` items across `shard_total` shards via greedy LPT.
+pub fn shard_lpt(
+  cases : Array[(String, Double)],
+  shard_total : Int32,
+) -> LptShardPlan {
+  let n = if shard_total <= 0 { 1 } else { shard_total }
+  let sorted = cases.copy()
+  sorted.sort_by((a, b) => {
+    if a.1 > b.1 {
+      -1
+    } else if a.1 < b.1 {
+      1
+    } else {
+      a.0.compare(b.0)
+    }
+  })
+  let shards : Array[Array[String]] = Array::makei(n, _ => [])
+  let loads : Array[Double] = Array::make(n, 0.0)
+  for item in sorted {
+    let mut best = 0
+    for i = 1; i < n; i = i + 1 {
+      if loads[i] < loads[best] {
+        best = i
+      }
+    }
+    shards[best].push(item.0)
+    loads[best] = loads[best] + (if item.1 < 0.0 { 0.0 } else { item.1 })
+  }
+  { shards, loads, }
+}
+
+///|
+/// Return the difference between the heaviest and lightest shard loads.
+pub fn LptShardPlan::spread(self : LptShardPlan) -> Double {
+  if self.loads.length() == 0 {
+    return 0.0
+  }
+  let mut hi = self.loads[0]
+  let mut lo = self.loads[0]
+  for x in self.loads {
+    if x > hi {
+      hi = x
+    }
+    if x < lo {
+      lo = x
+    }
+  }
+  hi - lo
+}

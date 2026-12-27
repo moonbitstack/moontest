@@ -1,17 +1,19 @@
 name = "moonbitstack/moontest"
 
-version = "0.2.3"
+version = "0.3.0"
 
 import {
-  "moonbitstack/moondi@0.2.1",
+  "moonbitstack/moondi@0.3.0",
   "moonbitstack/moonsmt@0.1.7",
   "moonbitstack/moonjson@0.7.0",
-  "moonbitstack/moonnum@0.6.1",
+  "moonbitstack/moonnum@0.7.0",
   "moonbitstack/moontoml@0.4.0",
-  "moonbitstack/moonglob@0.3.0",
+  "moonbitstack/moonglob@0.4.0",
   "moonbitstack/moonrand@0.4.0",
-  "moonbitstack/moonast@0.5.0",
-  "moonbitstack/moonward@0.4.2",
+  "moonbitstack/moonast@0.6.0",
+  "moonbitstack/moonknob@0.5.0",
+  "moonbitstack/moonreg@0.3.0",
+  "moonbitstack/moonward@0.5.0",
   "moonbitlang/async@0.22.11",
 }
 

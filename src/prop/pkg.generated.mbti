@@ -7,9 +7,13 @@ import {
 }
 
 // Values
-pub fn[T : @debug.Debug] check_prop(Gen[T], (T) -> Bool raise, runs? : Int32, seed? : UInt64, target? : (T) -> Double) -> PropReport[T]
+pub fn[State, In : @debug.Debug, Out : @debug.Debug] check_linearizable(SequentialSpec[State, In, Out], Array[HistoryOp[In, Out]]) -> LinearResult
+
+pub fn[T : @debug.Debug] check_prop(Gen[T], (T) -> Bool raise, runs? : Int32, seed? : UInt64, max_shrink_steps? : Int32, target? : (T) -> Double, corpus? : SeedCorpus) -> PropReport[T]
 
 pub fn for_each_fault_point(Int32, (Int32) -> Bool raise) -> Int32? raise
+
+pub fn is_shortlex_smaller(Array[Int32], Array[Int32]) -> Bool
 
 pub fn[T : Eq] law_associative((T, T) -> T, T, T, T) -> Bool
 
@@ -19,6 +23,8 @@ pub fn[T : Eq] law_idempotent((T) -> T, T) -> Bool
 
 pub fn[A : Eq, B] law_roundtrip((A) -> B, (B) -> A, A) -> Bool
 
+pub fn[In : @debug.Debug, Out : @debug.Debug] render_timeline(Array[HistoryOp[In, Out]]) -> String
+
 pub fn[S : StateMachineSpec] run_state_machine(() -> S, Int32, steps_per_run? : Int32, runs? : Int32, seed? : UInt64) -> Bool
 
 // Errors
@@ -26,6 +32,7 @@ pub fn[S : StateMachineSpec] run_state_machine(() -> S, Int32, steps_per_run? : 
 // Types and methods
 type ChoiceStream
 pub fn ChoiceStream::draw_range(Self, Int32, Int32) -> Int32
+pub fn ChoiceStream::from_replay(Array[Int32]) -> Self
 pub fn ChoiceStream::from_seed(UInt64) -> Self
 pub fn ChoiceStream::recorded(Self) -> Array[Int32]
 
@@ -33,10 +40,39 @@ pub struct Gen[T] {
   draw : (ChoiceStream) -> T
 }
 pub fn[T] Gen::array(Self[T], max_len? : Int32) -> Self[Array[T]]
+pub fn[A, B] Gen::bind(Self[A], (A) -> Self[B]) -> Self[B]
 pub fn Gen::bool() -> Self[Bool]
+pub fn Gen::bytes(max_len? : Int32) -> Self[Bytes]
+pub fn[T] Gen::filter(Self[T], (T) -> Bool, max_tries? : Int32) -> Self[T]
+pub fn[T] Gen::frequency(Array[(Int32, Self[T])]) -> Self[T]
 pub fn[T : @quickcheck.Arbitrary] Gen::from_arbitrary(size? : Int32) -> Self[T]
 pub fn Gen::int_range(Int32, Int32) -> Self[Int32]
+pub fn[A, B] Gen::map(Self[A], (A) -> B) -> Self[B]
 pub fn[T] Gen::new((ChoiceStream) -> T) -> Self[T]
+pub fn[T] Gen::one_of(Array[Self[T]]) -> Self[T]
+pub fn Gen::string(max_len? : Int32) -> Self[String]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HistoryOp[In, Out] {
+  call_tick : Int64
+  return_tick : Int64
+  client : Int32
+  input : In
+  output : Out
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LinearResult {
+  Linearizable
+  Violation(timeline~ : String)
+}
+
+pub(all) struct NetPacket {
+  from : String
+  to : String
+  payload : String
+  deliver_tick : Int64
+}
 
 pub(all) struct PropReport[T] {
   passed : Bool
@@ -47,8 +83,49 @@ pub(all) struct PropReport[T] {
   best_target : Double?
 }
 
+pub(all) struct Rule[Model, Sut] {
+  name : String
+  precondition : (Model) -> Bool
+  apply_model : (Model, Int32) -> Unit
+  apply_sut : (Sut, Int32) -> Unit raise
+  check_post : (Model, Sut) -> Bool
+}
+
+pub(all) struct RuleReport {
+  passed : Bool
+  runs : Int32
+  failing_steps : Array[RuleStep]
+  failure_msg : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RuleStep {
+  rule_idx : Int32
+  rule_name : String
+  arg : Int32
+}
+
+pub struct RuleSuite[Model, Sut] {
+  rules : Array[Rule[Model, Sut]]
+}
+pub fn[Model, Sut] RuleSuite::new(Array[Rule[Model, Sut]]) -> Self[Model, Sut]
+pub fn[Model, Sut] RuleSuite::run(Self[Model, Sut], () -> Model, () -> Sut, runs? : Int32, max_steps? : Int32, max_arg? : Int32, seed? : UInt64) -> RuleReport
+
+type SeedCorpus
+pub fn SeedCorpus::entries(Self) -> Array[(String, Array[Int32])]
+pub fn SeedCorpus::new() -> Self
+pub fn SeedCorpus::save(Self, String, Array[Int32]) -> Unit
+
+pub(all) struct SequentialSpec[State, In, Out] {
+  init : () -> State
+  step : (State, In, Out) -> (Bool, State)
+  state_key : (State) -> String
+}
+
 type SimClock
 pub fn SimClock::advance(Self, Int64) -> Unit
+pub fn SimClock::always(Self, String, Bool) -> Unit
+pub fn SimClock::always_held(Self, String) -> Bool
 pub fn SimClock::new() -> Self
 pub fn SimClock::now(Self) -> Int64
 pub fn SimClock::set_pending(Self, Int32) -> Unit
@@ -56,9 +133,48 @@ pub fn SimClock::sometimes(Self, String, Bool) -> Unit
 pub fn SimClock::wait_idle(Self, max_steps? : Int32) -> Bool
 pub fn SimClock::was_reached(Self, String) -> Bool
 
+type SimFs
+pub fn SimFs::crash_power_loss(Self) -> Unit
+pub fn SimFs::fsync(Self, String) -> Unit
+pub fn SimFs::new() -> Self
+pub fn SimFs::read(Self, String) -> String?
+pub fn SimFs::set_error(Self, String?) -> Unit
+pub fn SimFs::tear_write(Self, String, Int32) -> Unit
+pub fn SimFs::write(Self, String, String) -> Result[Unit, String]
+
+type SimNet
+pub fn SimNet::deliver_ready(Self, Int64) -> Array[NetPacket]
+pub fn SimNet::heal(Self, String, String) -> Unit
+pub fn SimNet::new(seed? : UInt64, drop_pct? : Int32, max_jitter? : Int64) -> Self
+pub fn SimNet::partition(Self, String, String) -> Unit
+pub fn SimNet::send(Self, String, String, String, Int64) -> Bool
+
+pub struct SimScheduler {
+  clock : SimClock
+  // private fields
+}
+pub fn SimScheduler::event_trace(Self) -> Array[String]
+pub fn SimScheduler::new(seed? : UInt64) -> Self
+pub fn SimScheduler::next_u32(Self) -> UInt32
+pub fn SimScheduler::run_until_idle(Self, max_events? : Int32) -> Bool
+pub fn SimScheduler::schedule(Self, String, Int64, () -> Unit) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Var[T] {
+  id : Int32
+  value : T
+}
+pub fn[T] Var::new(Int32, T) -> Self[T]
+
 // Type aliases
 
 // Traits
+pub(open) trait FaultInjector {
+  fn should_drop(Self, String, String, UInt32) -> Bool
+  fn delay_ticks(Self, UInt32) -> Int64
+  fn inject_io_error(Self, String, UInt32) -> String?
+}
+
 pub(open) trait StateMachineSpec {
   fn step(Self, Int32) -> Unit raise
   fn invariant(Self) -> Bool

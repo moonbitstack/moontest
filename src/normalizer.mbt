@@ -325,9 +325,6 @@ impl Normalizer for Dd128TolNormalizer with fn equivalent(self, a, b) {
 }
 
 ///|
-/// High-precision numerical tolerance normalizer backed by `@fp.DD128` compensated arithmetic.
-
-///|
 /// Compare JSON numbers using DD128 compensated arithmetic tolerances.
 pub fn dd128_tol(
   abs_tol~ : Double = 1.0e-12,
@@ -336,9 +333,6 @@ pub fn dd128_tol(
 ) -> &Normalizer {
   ({ abs_tol, rel_tol, nan_eq, } : Dd128TolNormalizer)
 }
-
-///|
-/// Exact rational equivalence over string-encoded fractions via `@moonnum.parse_fraction`.
 
 ///|
 /// Compare two rational strings by exact value.

@@ -3,9 +3,11 @@ import {
   "moonbitlang/core/json",
   "moonbitstack/moondi",
   "moonbitstack/moonjson",
+  "moonbitstack/moonknob",
   "moonbitstack/moonnum",
   "moonbitstack/moonnum/fp",
   "moonbitstack/moonglob",
+  "moonbitstack/moonward",
 }
 
 import {

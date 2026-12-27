@@ -193,7 +193,8 @@ def parse_mbti(text):
         if line.startswith("//"):
             continue
         if line.startswith("#"):
-            pending_attrs.append(line)
+            if not line.startswith("#derive"):
+                pending_attrs.append(line)
             continue
         if line.startswith("pub impl ") or line.startswith("impl "):
             if line.startswith("pub impl "):

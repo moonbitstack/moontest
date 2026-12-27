@@ -57,3 +57,27 @@ pub fn TraceRecorder::to_json_string(self : TraceRecorder) -> String {
   let items = self.spans.map(s => @json.ToJson::to_json(s))
   @moonjson.dumps(Json::array(items), indent=2)
 }
+
+///|
+/// Export spans as a waterfall trace JSON document for visualization tools.
+pub fn TraceRecorder::to_waterfall_json(
+  self : TraceRecorder,
+  suite_name~ : String = "moontest",
+) -> String {
+  let events : Array[Json] = []
+  for s in self.spans {
+    let obj : Map[String, Json] = Map([])
+    obj["name"] = Json::string(s.name)
+    obj["path"] = Json::string(s.path.join("/"))
+    obj["start"] = Json::number(s.start_tick.to_double())
+    obj["duration"] = Json::number((s.end_tick - s.start_tick).to_double())
+    obj["ok"] = Json::boolean(s.ok)
+    obj["clue"] = Json::string(s.clue)
+    events.push(Json::object(obj))
+  }
+  let root : Map[String, Json] = Map([])
+  root["suite"] = Json::string(suite_name)
+  root["format"] = Json::string("moontest-waterfall-v1")
+  root["spans"] = Json::array(events)
+  @moonjson.dumps(Json::object(root), indent=2)
+}
