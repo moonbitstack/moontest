@@ -10,7 +10,7 @@ pub(all) struct ProveReport {
 ///|
 /// Parse the JSON report emitted by `moon prove` in commented JSON mode.
 pub fn parse_prove_json(raw : StringView) -> ProveReport raise {
-  let doc = @moonjson.loads(raw, @moonjson.commented)
+  let doc = @moonjson.loads(raw, flavor=@moonjson.commented)
   let total = @moonjson.dig(doc, ["total"]).bind(@moonjson.as_int).unwrap_or(0)
   let proved = @moonjson.dig(doc, ["proved"])
     .bind(@moonjson.as_int)

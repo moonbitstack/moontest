@@ -5,7 +5,7 @@ version = "0.3.0"
 import {
   "moonbitstack/moondi@0.3.0",
   "moonbitstack/moonsmt@0.1.7",
-  "moonbitstack/moonjson@0.7.0",
+  "moonbitstack/moonjson@0.8.0",
   "moonbitstack/moonnum@0.7.0",
   "moonbitstack/moontoml@0.4.0",
   "moonbitstack/moonglob@0.4.0",

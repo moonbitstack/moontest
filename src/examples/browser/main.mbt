@@ -477,7 +477,7 @@ pub fn demo_shrink(
 #export_name("demo_normalize")
 pub fn demo_normalize(mode : String, payload : String) -> String {
   let norm = normalizer_of(mode)
-  let parsed = @moonjson.loads(payload, @moonjson.commented) catch {
+  let parsed = @moonjson.loads(payload, flavor=@moonjson.commented) catch {
     _ =>
       return @moonjson.dumps(
         Json::object({
